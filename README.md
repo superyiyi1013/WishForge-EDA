@@ -88,22 +88,9 @@ AI 已经能画 PCB 了，但"能画"和"用得上的那一档"之间隔着一�
 
 **研究中** —— 2026-12-04 立项，周期约 2 个月。
 
-这是探索，不是成品。**不预支结论。**
+还在探索，不是成品。**不预支结论。**
+目前完成了buck电源的设计。
 
 ## 文档
 
-- [立项探索版 v0.1](docs/proposal-v0.1.md) —— 完整论证、范围与验证方案
-- [历史草稿 v0](docs/project-vision-v0.md) —— 早期技术路线设想，已被 v0.1 取代
-- [开发记录](EDA_Agent/docs/devlog) —— 从第一天起连续保留
-
-## 许可
-
-[MIT](LICENSE)
-
-## 参考
-
-产业现状：[PCB-Bench (ICLR 2026)](https://digailab.github.io/PCB-Bench) ·
-[AI in PCB design: what actually works](https://adityachilka.com/writing/ai-in-pcb-design-what-actually-works.html)
-
-模型数据：[Artificial Analysis](https://www.linkedin.com/posts/artificial-analysis_deepseek-v41-flash-overtakes-deepseek-v4-activity-7503914824276267008-Le7K) ·
-[Command Code model index](https://commandcode.ai/models/deepseek-v4-1-flash)
+- [项目规划](docs/00_智能体从零跑一个PCB工程-项目规划.md)
