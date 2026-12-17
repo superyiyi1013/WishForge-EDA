@@ -1,0 +1,16 @@
+{
+  "decision_id": "D-TOPOLOGY",
+  "requirement_refs": [
+    "R-VIN",
+    "R-VOUT",
+    "R-IOUT"
+  ],
+  "choice": "同步降压拓扑",
+  "basis": "输入11.1–12.6V 输出3.3–5V 2A，降压比明确",
+  "affects": [
+    "M-POWER",
+    "L1",
+    "COUT"
+  ],
+  "version": 1
+}

@@ -1,0 +1,64 @@
+import _bootstrap  # noqa: F401
+import tempfile
+import unittest
+from pathlib import Path
+
+from wishwright.artifacts import store
+from wishwright.checks import gates
+from wishwright.runtime import init_project
+
+
+class TestInitGates(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory(prefix="wf-test-")
+        self.root = Path(self.tmp.name)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_init_structure(self):
+        board = init_project.init_board("b1", root=self.root, interaction="auto",
+                                        envelope={"cost_cap_cny": 2})
+        for sub in ["baseline/requirement", "baseline/design", "baseline/decisions",
+                    "evidence/research", "evidence/refs", "eda", "releases",
+                    "tasks/b1-t1/stages", "tasks/b1-t1/build", "tasks/b1-t1/journal"]:
+            self.assertTrue((board / sub).exists(), sub)
+        self.assertTrue((board / "board.json").exists())
+        self.assertTrue((board / "tasks/b1-t1/state.json").exists())
+
+    def test_same_name_refused(self):
+        init_project.init_board("b2", root=self.root)
+        with self.assertRaises(FileExistsError):
+            init_project.init_board("b2", root=self.root)
+        b = init_project.init_board("b2", root=self.root, open_existing=True)
+        self.assertTrue((b / "board.json").exists())
+
+    def test_prereq_and_locks(self):
+        board = init_project.init_board("b3", root=self.root)
+        ok, reason = gates.check_prereq(board, "P4")
+        self.assertFalse(ok)
+        req = store.read_json(Path(__file__).parent / "fixtures/requirement-buck.json")
+        gates.h1(board, req, auto=True)
+        self.assertIsNotNone(gates.requirement_lock(board))
+        ok, _ = gates.check_prereq(board, "P2")
+        self.assertTrue(ok)
+        ok, reason = gates.check_prereq(board, "P4")
+        self.assertFalse(ok)  # 还缺方案锁
+        scheme = store.read_json(Path(__file__).parent / "fixtures/scheme-buck.json")
+        gates.h2s(board, scheme, auto=True)
+        ok, _ = gates.check_prereq(board, "P4")
+        self.assertTrue(ok)
+        ok, _ = gates.check_prereq(board, "P5")
+        self.assertFalse(ok)  # 缺设计锁+H4
+
+    def test_envelope(self):
+        env = {"cost_cap_cny": 2, "max_layers": 4, "destructive_allowed": False}
+        self.assertTrue(gates.envelope_allows(env, {"cost_cny": 1, "layers": 2})[0])
+        self.assertFalse(gates.envelope_allows(env, {"cost_cny": 5})[0])
+        self.assertFalse(gates.envelope_allows(env, {"layers": 6})[0])
+        self.assertFalse(gates.envelope_allows(env, {"destructive": True})[0])
+        self.assertFalse(gates.envelope_allows({}, {})[0])
+
+
+if __name__ == "__main__":
+    unittest.main()

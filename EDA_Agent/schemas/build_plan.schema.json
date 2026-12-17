@@ -1,0 +1,14 @@
+{
+  "$id": "build_plan",
+  "type": "object",
+  "required": ["plan_id", "project_identity", "design_version", "authorization", "batches"],
+  "properties": {
+    "plan_id": {"type": "string"},
+    "project_identity": {"type": "string"},
+    "page_uuid": {"type": "string"},
+    "design_version": {"type": "integer"},
+    "authorization": {"type": "object"},
+    "batches": {"type": "array"},
+    "action_cursor": {"type": "integer"}
+  }
+}

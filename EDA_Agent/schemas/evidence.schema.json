@@ -1,0 +1,14 @@
+{
+  "$id": "evidence",
+  "type": "object",
+  "required": ["evidence_id", "source", "kind", "excerpt"],
+  "properties": {
+    "evidence_id": {"type": "string"},
+    "source": {"type": "string"},
+    "source_version": {"type": "string"},
+    "hash": {"type": "string"},
+    "kind": {"type": "string", "enum": ["library", "datasheet", "reference", "research", "measurement"]},
+    "excerpt": {"type": "string"},
+    "locator": {"type": "string"}
+  }
+}

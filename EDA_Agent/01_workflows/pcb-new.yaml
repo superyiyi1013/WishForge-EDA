@@ -1,0 +1,65 @@
+# 新建流程（首版主线：Buck 数字闭环）
+workflow: pcb-new
+mode: new
+stages_order: [P0, P1, P2, P3, P4, P5, P6, P7]
+conditional_stages: [P3]
+
+work_packages:
+  P0:
+    role: leader
+    skill: common/requirement-clarify
+    inputs: [user_wish]
+    output_schema: intake
+  P1:
+    role: requirements
+    skill: common/requirement-clarify
+    inputs: [intake.json, case_requirements]
+    output_schema: requirement
+    gate: H1
+    merge_to: baseline/requirement
+  P2:
+    role: system-design
+    skill: domain/power/buck-digital-loop
+    inputs: [requirement_lock, evidence_slice]
+    output_schema: design
+    gate: H2S
+    merge_to: baseline/design
+  P3:
+    role: simulation
+    skill: domain/power/buck-digital-loop
+    inputs: [scheme_lock, params]
+    output_schema: verification
+    gate: simulation_signoff
+    feedback_to: P2
+  P4:
+    role: hardware-design
+    skill: domain/power/buck-digital-loop
+    inputs: [scheme_lock, device_evidence]
+    output_schema: design
+    work_unit: per_module
+    merge_to: baseline/design
+  P5:
+    role: schematic
+    skill: common/handoff
+    inputs: [design_lock, H4_authorization]
+    output_schema: build_plan
+    gate: H4
+    executor: eda/adapter (disabled_phase2)
+  P6:
+    role: pcb
+    skill: domain/power/buck-digital-loop
+    inputs: [schematic_baseline, physical_constraints]
+    output_schema: layout
+  P7:
+    role: executor
+    skill: common/result-grading
+    inputs: [project, check_evidence]
+    output_schema: receipt
+    gate: H5
+    merge_to: releases
+
+routing:
+  pass: 下一工作包
+  return_upstream: 定向返工单（指明缺口字段/证据/责任阶段）
+  verify_gap: 只派查证任务补证据，补齐后重校验相关字段
+  blocked: 暂停该分支，记录现场，独立工作继续

@@ -1,0 +1,12 @@
+{
+  "$id": "intake",
+  "type": "object",
+  "required": ["wish_text", "entry_type", "interaction", "envelope_draft"],
+  "properties": {
+    "wish_text": {"type": "string"},
+    "entry_type": {"type": "string", "enum": ["wish", "inspiration", "partial", "spec"]},
+    "interaction": {"type": "string", "enum": ["interactive", "auto"]},
+    "envelope_draft": {"type": "object"},
+    "explicit_constraints": {"type": "array"}
+  }
+}

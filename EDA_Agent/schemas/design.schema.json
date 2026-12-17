@@ -1,0 +1,32 @@
+{
+  "$id": "design",
+  "type": "object",
+  "required": ["design_id", "version", "requirement_refs", "architecture", "expected_netlist", "devices"],
+  "properties": {
+    "design_id": {"type": "string"},
+    "version": {"type": "integer"},
+    "requirement_refs": {"type": "array", "items": {"type": "string"}},
+    "decision_refs": {"type": "array", "items": {"type": "string"}},
+    "architecture": {
+      "type": "object",
+      "required": ["modules", "budget"],
+      "properties": {
+        "modules": {"type": "array"},
+        "budget": {"type": "object"},
+        "board_size_recommendation": {"type": "object"},
+        "route_choice": {"type": "string"}
+      }
+    },
+    "control_chain": {
+      "type": "object",
+      "properties": {
+        "required": {"type": "boolean"},
+        "links": {"type": "array"}
+      }
+    },
+    "expected_netlist": {"type": "array"},
+    "devices": {"type": "array"},
+    "protection_matrix": {"type": "array"},
+    "open_items": {"type": "array"}
+  }
+}

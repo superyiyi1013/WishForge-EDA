@@ -1,0 +1,214 @@
+{
+  "_fixture": true,
+  "design_id": "DES-BUCK-C1",
+  "version": 1,
+  "requirement_refs": [
+    "R-VIN",
+    "R-VOUT",
+    "R-IOUT",
+    "R-LOOP",
+    "R-PROT",
+    "R-UI"
+  ],
+  "decision_refs": [
+    "D-TOPOLOGY",
+    "D-SAMPLING",
+    "D-CONTROL",
+    "D-PROTECTION"
+  ],
+  "architecture": {
+    "modules": [
+      {
+        "module_id": "M-POWER",
+        "function": "降压功率级"
+      },
+      {
+        "module_id": "M-SENSE",
+        "function": "采样"
+      },
+      {
+        "module_id": "M-CONTROL",
+        "function": "数字闭环"
+      },
+      {
+        "module_id": "M-UI",
+        "function": "按键OLED"
+      },
+      {
+        "module_id": "M-PROT",
+        "function": "保护"
+      }
+    ],
+    "budget": {
+      "power_w": 12,
+      "cost_cny": 35,
+      "area_cm2": 36,
+      "layers": 2
+    },
+    "board_size_recommendation": {
+      "x_cm": 6,
+      "y_cm": 6,
+      "basis": "布局估算，可改"
+    },
+    "route_choice": "MCU直接调制（样例选定，真实工程待器件证据）"
+  },
+  "control_chain": {
+    "required": true,
+    "links": [
+      {
+        "step": "sense",
+        "from": "VOUT",
+        "to": "ADC",
+        "net": "SENSE_VOUT",
+        "device_ref": "U2"
+      },
+      {
+        "step": "compare",
+        "from": "ADC",
+        "to": "MCU",
+        "net": "SENSE_VOUT",
+        "device_ref": "U1"
+      },
+      {
+        "step": "compute",
+        "from": "MCU",
+        "to": "PWM",
+        "net": "INTERNAL",
+        "device_ref": "U1"
+      },
+      {
+        "step": "actuate",
+        "from": "PWM",
+        "to": "GATE",
+        "net": "GATE_DRV",
+        "device_ref": "U1",
+        "actuator": true
+      },
+      {
+        "step": "resample",
+        "from": "VOUT",
+        "to": "ADC",
+        "net": "SENSE_VOUT",
+        "device_ref": "U2"
+      }
+    ]
+  },
+  "expected_netlist": [
+    {
+      "net": "SENSE_VOUT",
+      "pins": [
+        {
+          "device": "U2",
+          "pin": "1"
+        },
+        {
+          "device": "U1",
+          "pin": "ADC0"
+        }
+      ],
+      "decision_refs": [
+        "D-SAMPLING"
+      ]
+    },
+    {
+      "net": "GATE_DRV",
+      "pins": [
+        {
+          "device": "U1",
+          "pin": "PWM0"
+        }
+      ],
+      "decision_refs": [
+        "D-CONTROL"
+      ]
+    },
+    {
+      "net": "VOUT",
+      "pins": [
+        {
+          "device": "L1",
+          "pin": "2"
+        },
+        {
+          "device": "COUT",
+          "pin": "1"
+        }
+      ],
+      "decision_refs": [
+        "D-TOPOLOGY"
+      ]
+    }
+  ],
+  "devices": [
+    {
+      "refdes": "U1",
+      "mpn": "FIXTURE-BUCK-CTRL",
+      "lib_id": "FIXTURE-LIB-U1",
+      "package": "QFN-32",
+      "evidence_ref": "E-U1",
+      "pins": {
+        "PWM0": "GATE_DRV",
+        "ADC0": "SENSE_VOUT"
+      }
+    },
+    {
+      "refdes": "L1",
+      "mpn": "FIXTURE-PWR-IND",
+      "lib_id": "FIXTURE-LIB-L1",
+      "package": "1210",
+      "evidence_ref": "E-L1",
+      "pins": {
+        "1": "SW",
+        "2": "VOUT"
+      }
+    },
+    {
+      "refdes": "COUT",
+      "mpn": "FIXTURE-COUT",
+      "lib_id": "FIXTURE-LIB-COUT",
+      "package": "1210",
+      "evidence_ref": "E-COUT",
+      "pins": {
+        "1": "VOUT",
+        "2": "GND"
+      }
+    },
+    {
+      "refdes": "U2",
+      "mpn": "FIXTURE-SENSE",
+      "lib_id": "FIXTURE-LIB-U2",
+      "package": "SOT-23-5",
+      "evidence_ref": "E-SENSE",
+      "pins": {
+        "1": "SENSE_VOUT"
+      }
+    }
+  ],
+  "protection_matrix": [
+    {
+      "fault": "overcurrent",
+      "detect": "采样电阻+比较器",
+      "shutdown": "关断PWM",
+      "auto_recovery": false
+    },
+    {
+      "fault": "overvoltage",
+      "detect": "输出分压监测",
+      "shutdown": "关断PWM",
+      "auto_recovery": false
+    },
+    {
+      "fault": "short",
+      "detect": "电流突变",
+      "shutdown": "立即关断",
+      "auto_recovery": false
+    },
+    {
+      "fault": "overtemp",
+      "detect": "NTC",
+      "shutdown": "降额/关断",
+      "auto_recovery": true
+    }
+  ],
+  "open_items": []
+}

@@ -1,0 +1,77 @@
+"""工程初始化：按总规划 §9 新结构建板目录（真相/过程/证据/发布/工程五区）。
+
+新建默认 Output/<slug>/，可指定 root；同名走显式打开或另取目录，不覆盖。
+"""
+from pathlib import Path
+
+from ..artifacts import store
+from ..paths import board_dir, task_dir, OUTPUT_ROOT
+from ..checks import contract
+from . import state as st
+
+SUBDIRS = [
+    "baseline/requirement", "baseline/design", "baseline/decisions",
+    "evidence/research", "evidence/refs",
+    "eda", "releases",
+]
+TASK_SUBDIRS = ["stages", "build", "review", "journal"]
+
+
+def init_board(slug: str, mode: str = "new", task_id: str | None = None,
+               root: Path | None = None, interaction: str = "interactive",
+               envelope: dict | None = None, name: str | None = None,
+               open_existing: bool = False) -> Path:
+    board = board_dir(slug, root)
+    task_id = task_id or f"{slug}-t1"
+    if board.exists():
+        if not open_existing:
+            raise FileExistsError(f"板目录已存在: {board}（显式 open_existing=True 打开，或另取 slug）")
+        return board
+    for sub in SUBDIRS:
+        (board / sub).mkdir(parents=True, exist_ok=True)
+    for sub in ("eda", "releases", "evidence/research"):
+        (board / sub / ".gitkeep").touch()
+    board_obj = {
+        "board_id": slug, "name": name or slug, "mode": mode,
+        "baseline_version": 0, "active_task": task_id,
+        "eda_path": "eda/", "interaction": interaction,
+        "envelope": envelope or {},
+    }
+    errs = contract.validate(board_obj, contract.load_schema("board"))
+    if errs:
+        raise ValueError(f"board.json 契约不过: {errs}")
+    store.write_json(board / "board.json", board_obj)
+    init_task(board, task_id, mode, goal=f"{name or slug} 首版设计",
+              input_baseline_version=0, budget={"cost_cap_cny": (envelope or {}).get("cost_cap_cny", 2.0)})
+    return board
+
+
+def init_task(board: Path, task_id: str, mode: str, goal: str,
+              input_baseline_version: int, budget: dict, changes_ref=None) -> Path:
+    td = task_dir(board, task_id)
+    for sub in TASK_SUBDIRS:
+        (td / sub).mkdir(parents=True, exist_ok=True)
+        (td / sub / ".gitkeep").touch()
+    board_obj = store.read_json(board / "board.json")
+    task_obj = {"task_id": task_id, "board_id": board_obj["board_id"], "mode": mode,
+                "goal": goal, "input_baseline_version": input_baseline_version,
+                "budget": budget, "changes_ref": changes_ref}
+    errs = contract.validate(task_obj, contract.load_schema("task"))
+    if errs:
+        raise ValueError(f"task.json 契约不过: {errs}")
+    store.write_json(td / "task.json", task_obj)
+    state = st.init_state(task_id)
+    errs = contract.validate(state, contract.load_schema("state"))
+    if errs:
+        raise ValueError(f"state.json 契约不过: {errs}")
+    st.save_state(board, task_id, state)
+    board_obj["active_task"] = task_id
+    store.write_json(board / "board.json", board_obj)
+    return td
+
+
+def open_board(slug: str, root: Path | None = None) -> Path:
+    board = board_dir(slug, root)
+    if not (board / "board.json").exists():
+        raise FileNotFoundError(f"非有效板目录（缺 board.json）: {board}")
+    return board

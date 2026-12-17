@@ -1,0 +1,16 @@
+{
+  "$id": "state",
+  "type": "object",
+  "required": ["task_id", "stage", "status", "checkpoints", "heartbeat"],
+  "properties": {
+    "task_id": {"type": "string"},
+    "stage": {"type": "string"},
+    "status": {"type": "string", "enum": ["pending", "running", "awaiting_confirm", "blocked", "done"]},
+    "work_packages": {"type": "array"},
+    "checkpoints": {"type": "array"},
+    "blocked_reason": {"type": ["string", "null"]},
+    "stale": {"type": "array"},
+    "heartbeat": {"type": "string"},
+    "next_action": {"type": ["string", "null"]}
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "$id": "board",
+  "type": "object",
+  "required": ["board_id", "name", "mode", "baseline_version", "active_task", "eda_path", "interaction"],
+  "properties": {
+    "board_id": {"type": "string"},
+    "name": {"type": "string"},
+    "mode": {"type": "string", "enum": ["new", "revise"]},
+    "baseline_version": {"type": "integer"},
+    "active_task": {"type": ["string", "null"]},
+    "eda_path": {"type": "string"},
+    "interaction": {"type": "string", "enum": ["interactive", "auto"]},
+    "envelope": {"type": "object"}
+  }
+}

@@ -1,0 +1,89 @@
+# WishForge 工具能力契约（静态版）
+# 本文件描述每个能力的输入/输出/确定性等级/验证状态，供编排时读取，不进模型常驻上下文。
+# 静态施工期：status=available 的仅限 wishwright 离线检查器；官方技能与真机操作 status=disabled_phase2。
+# 真机验证未跑不得记为通过（AGENTS.md 第三条硬杠）。
+
+schema_version: 1
+phase: static-construction
+
+official_skills:
+  - id: easyeda-cli
+    path: 03_skills/easyeda-cli-skill
+    upstream: true            # 官方克隆，只读引用，不改不执行
+    scope: 通过内置 CLI 驱动嘉立创EDA专业版客户端（detect/Source API/工程创建修改/导出 netlist BOM Gerber STEP 截图/doc 查询）
+    authority: 以安装客户端 --help 与 doc 输出为准，本技能文档可能滞后
+    determinism: tool-executed
+    status: disabled_phase2
+    note: 需运行客户端；静态期禁止执行，含 detect 探针。二期作为真机适配层入口。
+  - id: easyeda-eprj3
+    path: 03_skills/easyeda-eprj3-skill
+    upstream: true
+    scope: 离线构造/编辑/校验 .eprj3 工程（build --geometry/--plan/--report、netlist --audit、drc routed、netcheck、intake、recipe）
+    determinism: tool-executed
+    status: disabled_phase2
+    note: Node.js 脚本直接写工程文件并做本地 DRC/网表比对；属 EDA 施工与验证，静态期禁止执行。二期作为离线工程执行器。
+    local_verified_vs_client: 本地脚本证明网表一致/连通/间距/过孔/设计意图；回流/铺铜/真实DRC/叠层阻抗/3D/载流热必须客户端复核，不得声称已验证。
+
+wishwright_checks:
+  - id: contract_check
+    entry: src/wishwright/checks/contract.py
+    scope: 按 schemas/ 校验交接产物结构（type/required/enum/引用）
+    determinism: deterministic
+    status: available
+  - id: gate_check
+    entry: src/wishwright/checks/gates.py
+    scope: H1/H2S/H4/H5/H2R 前置与授权信封校验
+    determinism: deterministic
+    status: available
+  - id: id_chain_check
+    entry: src/wishwright/checks/id_chain.py
+    scope: 需求→决策→模块→预期网络→批次→读回 引用完整性
+    determinism: deterministic
+    status: available
+  - id: design_check
+    entry: src/wishwright/checks/design_check.py
+    scope: 控制链是否到达执行器、器件证据是否带官方库来源、保护矩阵完整性
+    determinism: deterministic
+    status: available
+  - id: budget_ledger
+    entry: src/wishwright/runtime/budget.py
+    scope: 调用计量、费用上限、同输入同失败不重复付费
+    determinism: deterministic
+    status: available
+
+eda_operations:               # 二期真机/离线工程操作契约（静态期仅定义，不执行）
+  - id: project_create_verify
+    io: {in: 工程名/目录, out: project-verify.json 工程归属证据}
+    determinism: tool-executed
+    status: disabled_phase2
+  - id: page_info_profile
+    io: {in: 页UUID, out: 页图幅/原始回读}
+    determinism: tool-executed
+    status: disabled_phase2
+  - id: library_resolve
+    io: {in: 器件型号/LCSC编号, out: 符号/封装/真实引脚/库存价格}
+    determinism: tool-executed
+    status: disabled_phase2
+  - id: schematic_batch_write
+    io: {in: 批次计划+H4授权, out: 动作回执/游标}
+    determinism: tool-executed
+    status: disabled_phase2
+  - id: netlist_readback
+    io: {in: 工程, out: 实际网表/diff}
+    determinism: tool-executed
+    status: disabled_phase2
+  - id: drc_export
+    io: {in: 工程, out: DRC报告/制造文件}
+    determinism: tool-executed
+    status: disabled_phase2
+
+scaffolds_planned:            # 复盘后按需建造（进化系统产出）
+  - id: curve_array_geometry
+    scope: 轮廓曲线/等弧长布点/朝向/封装碰撞（心形灯首个来源）
+    status: planned
+  - id: impact_analyzer
+    scope: ID 链图遍历影响分析（P8 核心）
+    status: planned
+  - id: context_slicer
+    scope: 按工作包取证据子图
+    status: planned

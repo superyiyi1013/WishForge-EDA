@@ -1,0 +1,14 @@
+{
+  "$id": "task",
+  "type": "object",
+  "required": ["task_id", "board_id", "mode", "goal", "input_baseline_version", "budget"],
+  "properties": {
+    "task_id": {"type": "string"},
+    "board_id": {"type": "string"},
+    "mode": {"type": "string", "enum": ["new", "revise"]},
+    "goal": {"type": "string"},
+    "input_baseline_version": {"type": "integer"},
+    "budget": {"type": "object"},
+    "changes_ref": {"type": ["string", "null"]}
+  }
+}

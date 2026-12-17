@@ -1,0 +1,14 @@
+{
+  "board_id": "buck-digital-loop",
+  "name": "Buck 数字闭环降压电源（静态 fixture 演示）",
+  "mode": "new",
+  "baseline_version": 0,
+  "active_task": "buck-digital-loop-t1",
+  "eda_path": "eda/",
+  "interaction": "auto",
+  "envelope": {
+    "cost_cap_cny": 2.0,
+    "max_layers": 4,
+    "destructive_allowed": false
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "wp_id": "buck-digital-loop-t1-P4-01",
+  "task_id": "buck-digital-loop-t1",
+  "stage": "P4",
+  "role": "hardware-design",
+  "goal": "Buck 完整设计交接（fixture）",
+  "input_versions": {
+    "scheme": 1
+  },
+  "read_slice": [],
+  "skill": "domain/power/buck-digital-loop",
+  "skill_version": "0.1.0",
+  "expected_output": "design",
+  "budget_cap": {
+    "cost_cap_cny": 0.5
+  }
+}

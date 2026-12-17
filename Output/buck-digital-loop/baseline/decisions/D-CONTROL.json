@@ -1,0 +1,14 @@
+{
+  "decision_id": "D-CONTROL",
+  "requirement_refs": [
+    "R-LOOP"
+  ],
+  "choice": "数字修正量作用到功率级控制入口",
+  "basis": "控制链必须到达执行器，仅显示不构成闭环",
+  "affects": [
+    "M-CONTROL",
+    "U1",
+    "GATE_DRV"
+  ],
+  "version": 1
+}

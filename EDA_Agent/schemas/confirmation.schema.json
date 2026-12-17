@@ -1,0 +1,23 @@
+{
+  "$id": "confirmation",
+  "type": "object",
+  "required": ["gate", "questions"],
+  "properties": {
+    "gate": {"type": "string", "enum": ["H1", "H2S", "H2R", "H4", "H5", "exception"]},
+    "questions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["question", "recommendation", "default", "impact"],
+        "properties": {
+          "question": {"type": "string"},
+          "recommendation": {"type": "string"},
+          "default": {"type": "string"},
+          "impact": {"type": "string"}
+        }
+      }
+    },
+    "answers": {"type": "array"},
+    "auto_resolved": {"type": "boolean"}
+  }
+}

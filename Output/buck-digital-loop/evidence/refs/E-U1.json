@@ -1,0 +1,9 @@
+{
+  "evidence_id": "E-U1",
+  "source": "fixture-official-lib-snapshot",
+  "source_version": "static-demo",
+  "hash": "fixture",
+  "kind": "library",
+  "excerpt": "静态样例证据（非真实器件）：控制器符号/封装/引脚占位，二期以官方库查表替换",
+  "locator": "fixture"
+}

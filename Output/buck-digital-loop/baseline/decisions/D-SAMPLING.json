@@ -1,0 +1,15 @@
+{
+  "decision_id": "D-SAMPLING",
+  "requirement_refs": [
+    "R-LOOP",
+    "R-UI"
+  ],
+  "choice": "输出分压采样+运放缓冲进MCU ADC",
+  "basis": "闭环需可信采样，量程覆盖3.3–5V",
+  "affects": [
+    "M-SENSE",
+    "U2",
+    "SENSE_VOUT"
+  ],
+  "version": 1
+}

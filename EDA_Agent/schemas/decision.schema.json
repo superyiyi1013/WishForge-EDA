@@ -1,0 +1,13 @@
+{
+  "$id": "decision",
+  "type": "object",
+  "required": ["decision_id", "requirement_refs", "choice", "basis", "affects"],
+  "properties": {
+    "decision_id": {"type": "string"},
+    "requirement_refs": {"type": "array", "items": {"type": "string"}},
+    "choice": {"type": "string"},
+    "basis": {"type": "string"},
+    "affects": {"type": "array", "items": {"type": "string"}},
+    "version": {"type": "integer"}
+  }
+}

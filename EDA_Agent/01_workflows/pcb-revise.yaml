@@ -1,0 +1,24 @@
+# 改版流程（P8：沿 ID 链最小变更）
+workflow: pcb-revise
+mode: revise
+entry: P8
+stages_order: [P8, P1, P2, P4, P5, P6, P7]   # 按影响分析结果只重入受影响阶段
+
+work_packages:
+  P8:
+    role: leader
+    skill: common/handoff
+    inputs: [release_N, changes.json, baseline/decisions]
+    output_schema: impact_analysis
+    steps:
+      - 沿 decisions ID 链遍历受影响对象（需求→决策→模块→网络→批次）
+      - 生成最小变更清单与受影响阶段集合
+      - 新 taskId 引用 release_N + 改动前基线
+  reentry:
+    rule: 只启动受影响工作包；未涉及页/网络零变化
+    judge: diff_equals_expected AND untouched_zero_change
+    merge_to: releases/<new_version>
+
+routing:
+  scope_expanded: 先更新影响分析，超原授权范围重新确认
+  pass: 新 release，旧版保留可回看恢复

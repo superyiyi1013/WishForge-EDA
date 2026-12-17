@@ -1,0 +1,35 @@
+{
+  "_fixture": true,
+  "_note": "反例：采样只进OLED显示，修正量未到达执行器 → 应定向退回（return_upstream）",
+  "design_id": "DES-BUCK-C1-DISPLAY",
+  "version": 1,
+  "requirement_refs": ["R-VIN", "R-VOUT", "R-IOUT", "R-LOOP", "R-PROT", "R-UI"],
+  "decision_refs": ["D-TOPOLOGY", "D-SAMPLING", "D-CONTROL", "D-PROTECTION"],
+  "architecture": {
+    "modules": [{"module_id": "M-POWER"}, {"module_id": "M-SENSE"}, {"module_id": "M-UI"}],
+    "budget": {"power_w": 12, "cost_cny": 35, "area_cm2": 36, "layers": 2}
+  },
+  "control_chain": {
+    "required": true,
+    "links": [
+      {"step": "sense", "from": "VOUT", "to": "ADC", "net": "SENSE_VOUT", "device_ref": "U2"},
+      {"step": "display", "from": "ADC", "to": "OLED", "net": "I2C_SDA", "device_ref": "U1"}
+    ]
+  },
+  "expected_netlist": [
+    {"net": "SENSE_VOUT", "pins": [{"device": "U2", "pin": "1"}], "decision_refs": ["D-SAMPLING"]},
+    {"net": "VOUT", "pins": [{"device": "L1", "pin": "2"}], "decision_refs": ["D-TOPOLOGY"]}
+  ],
+  "devices": [
+    {"refdes": "U1", "mpn": "FIXTURE-BUCK-CTRL", "lib_id": "FIXTURE-LIB-U1", "package": "QFN-32", "evidence_ref": "E-U1", "pins": {}},
+    {"refdes": "L1", "mpn": "FIXTURE-PWR-IND", "lib_id": "FIXTURE-LIB-L1", "package": "1210", "evidence_ref": "E-L1", "pins": {"2": "VOUT"}},
+    {"refdes": "U2", "mpn": "FIXTURE-SENSE", "lib_id": "FIXTURE-LIB-U2", "package": "SOT-23-5", "evidence_ref": "E-SENSE", "pins": {"1": "SENSE_VOUT"}}
+  ],
+  "protection_matrix": [
+    {"fault": "overcurrent", "detect": "x", "shutdown": "x", "auto_recovery": false},
+    {"fault": "overvoltage", "detect": "x", "shutdown": "x", "auto_recovery": false},
+    {"fault": "short", "detect": "x", "shutdown": "x", "auto_recovery": false},
+    {"fault": "overtemp", "detect": "x", "shutdown": "x", "auto_recovery": true}
+  ],
+  "open_items": ["控制链断点：修正量无控制入口"]
+}

@@ -1,0 +1,9 @@
+{
+  "evidence_id": "E-L1",
+  "source": "fixture-official-lib-snapshot",
+  "source_version": "static-demo",
+  "hash": "fixture",
+  "kind": "library",
+  "excerpt": "静态样例证据：功率电感占位，饱和电流≥1.3×峰值待真实BOM核算",
+  "locator": "fixture"
+}

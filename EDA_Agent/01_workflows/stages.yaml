@@ -1,0 +1,103 @@
+# 阶段机 P0–P8（编排时读取；阶段=组织单位，工作包=调用单位）
+# 每阶段专注 ≤3 件事；退出判据由脚本把关；前置不满足拒派。
+schema_version: 1
+
+stages:
+  - id: P0
+    name: 愿望受理
+    focus: [识别入口类型, 提取显式约束, 确定交互模式与授权信封草案]
+    inputs: [user_wish]
+    outputs: [intake.json]
+    exit: [mode_set, envelope_fields_complete_or_questions]
+    gates: []
+    rollback: null
+  - id: P1
+    name: 需求归一与冻结
+    focus: [拆必需与偏好, 发现矛盾与隐含条件, 出问题单]
+    inputs: [intake.json, case_requirements]
+    outputs: [requirement.md, requirement.json, questions.json]
+    exit: [every_metric_has_id_source_assumption, contradictions_resolved_or_waived]
+    gates: [H1]
+    prerequisites: []
+    rollback: P0
+  - id: P2
+    name: 系统方案与预算
+    focus: [功能分块与技术路线, 整板预算闭合, 关键节点问答]
+    inputs: [requirement_lock, evidence_slice]
+    outputs: [architecture.json, budget.json, decisions.json]
+    exit: [every_function_has_module, budget_closed, key_tradeoffs_have_basis]
+    gates: [H2S]
+    prerequisites: [requirement_lock]
+    rollback: P1
+  - id: P3
+    name: 早期验证与回环
+    focus: [挑≤3个方案级风险做计算或仿真, 结论回写方案]
+    inputs: [scheme_lock, params]
+    outputs: [verification.json, scheme_revision_proposal]
+    exit: [each_risk_passed_failed_or_not_required_with_conditions]
+    gates: [simulation_signoff]
+    prerequisites: [scheme_lock]
+    rollback: P2          # 修订后方案锁版本+1，下游标记待重算
+    conditional: true
+  - id: P4
+    name: 电路设计与选型
+    focus: [按模块设计电路与参数, 官方库选型核实, 保护与故障行为]
+    inputs: [scheme_lock_with_p3, device_evidence]
+    outputs: [module_design.json, expected_netlist.json, bom_draft.json, device_evidence.json, feasibility.json]
+    exit: [pins_footprints_traceable, params_closed, cross_module_interfaces_consistent]
+    gates: []
+    prerequisites: [scheme_lock]
+    rollback: P2
+    work_unit: per_module
+  - id: P5
+    name: 原理图组织与施工
+    focus: [页块图幅组织, 批次施工与读回]
+    inputs: [design_lock, H4_authorization, project_identity]
+    outputs: [build_ledger.json, receipts.json, netlist_diff.json]
+    exit: [diff_zero_or_expected, identity_fingerprint_gate_passed]
+    gates: [H4]
+    prerequisites: [design_lock, H4]
+    rollback: P4
+  - id: P6
+    name: PCB 布局布线
+    focus: [板框叠层布局意图, 功率与关键布线, 规则检查]
+    inputs: [schematic_baseline, physical_constraints]
+    outputs: [layout.json, drc_report.json, readability_evidence.json]
+    exit: [drc_actually_run, key_power_sampling_constraints_reviewed]
+    gates: []
+    prerequisites: [schematic_baseline]
+    rollback: P4
+  - id: P7
+    name: 检查保存与交付
+    focus: [保存后导出, 终验报告, 发布]
+    inputs: [project, all_check_evidence]
+    outputs: [releases/<version>/, final_report.md]
+    exit: [saved_export_consistent, report_four_state_honest, acceptance_scope_declared]
+    gates: [H5]
+    prerequisites: [schematic_baseline, layout]
+    rollback: P5
+  - id: P8
+    name: 增量改版
+    focus: [ID链影响分析, 最小变更, 复验]
+    inputs: [release_N, changes.json]
+    outputs: [new_task, new_release]
+    exit: [untouched_pages_nets_zero_change, diff_equals_expected]
+    gates: [H4, H5]
+    prerequisites: [release_N]
+    rollback: by_impact
+
+gates:
+  H1: {scope: 需求/约束/nonGoals/验收, writes: false, auto: 推荐值落定+假设记录}
+  H2S: {scope: 方案/预算/板尺寸/层数工艺/关键取舍, writes: false, auto: 推荐值落定+假设记录}
+  H2R: {scope: 外部参考获取/登录/许可, writes: reference_only, auto: never_exempt}
+  H4: {scope: 最终设计/页块/网表/选型/体检/风险/破坏性清单, writes: true, auto: 信封内预授权}
+  H5: {scope: saved-export哈希/终验报告/验收范围, writes: delivery, auto: 自动发布+通知可叫停}
+  simulation_signoff: {scope: 仿真执行条件人工签认, writes: false, auto: never_exempt}
+
+dispatch_rules:
+  normal: state_machine_script
+  exception: leader_model        # 仅需求冲突/设计分支/无法归类返工
+  context_budget: {target_input_tokens: 30000, hard_cap: 60000, note: 工程默认值，首跑后实测校准}
+  load_per_call: [role_card, one_primary_skill, minimal_evidence_slice, current_question]
+  parallel_allowed: [[firmware_interface, pcb_routing]]
+  mutex: single_writer_per_project

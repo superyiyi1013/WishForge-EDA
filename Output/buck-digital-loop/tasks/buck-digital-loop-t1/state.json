@@ -1,0 +1,28 @@
+{
+  "task_id": "buck-digital-loop-t1",
+  "stage": "P4",
+  "status": "done",
+  "work_packages": [
+    {
+      "wp_id": "buck-digital-loop-t1-P4-01",
+      "stage": "P4",
+      "role": "hardware-design",
+      "path": "tasks/buck-digital-loop-t1/stages/P4/buck-digital-loop-t1-P4-01.wp.json",
+      "status": "pass"
+    }
+  ],
+  "checkpoints": [
+    {
+      "label": "buck-digital-loop-t1-P4-01",
+      "at": "2026-12-17T05:14:25+00:00",
+      "data": {
+        "status": "pass",
+        "result": "tasks/buck-digital-loop-t1/stages/P4/buck-digital-loop-t1-P4-01.result.json"
+      }
+    }
+  ],
+  "blocked_reason": null,
+  "stale": [],
+  "heartbeat": "2026-12-17T05:14:25+00:00",
+  "next_action": "下一工作包"
+}

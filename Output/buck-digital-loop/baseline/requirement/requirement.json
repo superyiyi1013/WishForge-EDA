@@ -1,0 +1,77 @@
+{
+  "_fixture": true,
+  "requirement_id": "REQ-BUCK-C1",
+  "version": 1,
+  "metrics": [
+    {
+      "id": "R-VIN",
+      "text": "输入电压 11.1–12.6V",
+      "kind": "must",
+      "source": "题库C1",
+      "assumption": false
+    },
+    {
+      "id": "R-VOUT",
+      "text": "输出 3.3–5V 按键可调",
+      "kind": "must",
+      "source": "题库C1",
+      "assumption": false
+    },
+    {
+      "id": "R-IOUT",
+      "text": "额定输出电流 2A",
+      "kind": "must",
+      "source": "题库C1",
+      "assumption": false
+    },
+    {
+      "id": "R-EFF",
+      "text": "峰值效率≥85%",
+      "kind": "must",
+      "source": "题库C1",
+      "assumption": false
+    },
+    {
+      "id": "R-RIPPLE",
+      "text": "输出纹波≤30mVpp",
+      "kind": "must",
+      "source": "题库C1",
+      "assumption": false
+    },
+    {
+      "id": "R-PROT",
+      "text": "过流/过压/短路/过温保护",
+      "kind": "must",
+      "source": "题库C1",
+      "assumption": false
+    },
+    {
+      "id": "R-UI",
+      "text": "OLED 显示输出电压电流，按键设定",
+      "kind": "must",
+      "source": "题库C1",
+      "assumption": false
+    },
+    {
+      "id": "R-LOOP",
+      "text": "数字闭环：采样→比较→修正→作用→再采样",
+      "kind": "must",
+      "source": "总规划增补",
+      "assumption": false
+    }
+  ],
+  "non_goals": [
+    "射频",
+    "高速串行",
+    "机械结构件",
+    "EMC预认证",
+    "量产DFT"
+  ],
+  "contradictions": [],
+  "acceptance": [
+    "控制链五问完整",
+    "器件可溯源官方库",
+    "保护矩阵齐全",
+    "效率/纹波按证据四态"
+  ]
+}

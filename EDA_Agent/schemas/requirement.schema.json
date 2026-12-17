@@ -1,0 +1,26 @@
+{
+  "$id": "requirement",
+  "type": "object",
+  "required": ["requirement_id", "version", "metrics"],
+  "properties": {
+    "requirement_id": {"type": "string"},
+    "version": {"type": "integer"},
+    "metrics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "text", "kind", "source"],
+        "properties": {
+          "id": {"type": "string"},
+          "text": {"type": "string"},
+          "kind": {"type": "string", "enum": ["must", "prefer"]},
+          "source": {"type": "string"},
+          "assumption": {"type": "boolean"}
+        }
+      }
+    },
+    "non_goals": {"type": "array"},
+    "contradictions": {"type": "array"},
+    "acceptance": {"type": "array"}
+  }
+}

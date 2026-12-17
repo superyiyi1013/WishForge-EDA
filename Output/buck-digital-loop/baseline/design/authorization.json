@@ -1,0 +1,13 @@
+{
+  "gate": "H4",
+  "scope": "schematic+pcb",
+  "design_version": 1,
+  "envelope": {
+    "cost_cap_cny": 2.0,
+    "max_layers": 4,
+    "destructive_allowed": false
+  },
+  "auto_preauthorized": true,
+  "destructive_allowed": false,
+  "answers": []
+}

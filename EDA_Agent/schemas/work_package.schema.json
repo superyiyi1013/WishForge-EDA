@@ -1,0 +1,18 @@
+{
+  "$id": "work_package",
+  "type": "object",
+  "required": ["wp_id", "task_id", "stage", "role", "goal", "input_versions", "skill", "expected_output", "budget_cap"],
+  "properties": {
+    "wp_id": {"type": "string"},
+    "task_id": {"type": "string"},
+    "stage": {"type": "string"},
+    "role": {"type": "string"},
+    "goal": {"type": "string"},
+    "input_versions": {"type": "object"},
+    "read_slice": {"type": "array"},
+    "skill": {"type": "string"},
+    "skill_version": {"type": "string"},
+    "expected_output": {"type": "string"},
+    "budget_cap": {"type": "object"}
+  }
+}

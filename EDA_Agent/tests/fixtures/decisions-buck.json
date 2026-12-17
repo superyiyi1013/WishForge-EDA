@@ -1,0 +1,6 @@
+[
+  {"decision_id": "D-TOPOLOGY", "requirement_refs": ["R-VIN", "R-VOUT", "R-IOUT"], "choice": "同步降压拓扑", "basis": "输入11.1–12.6V 输出3.3–5V 2A，降压比明确", "affects": ["M-POWER", "L1", "COUT"], "version": 1},
+  {"decision_id": "D-SAMPLING", "requirement_refs": ["R-LOOP", "R-UI"], "choice": "输出分压采样+运放缓冲进MCU ADC", "basis": "闭环需可信采样，量程覆盖3.3–5V", "affects": ["M-SENSE", "U2", "SENSE_VOUT"], "version": 1},
+  {"decision_id": "D-CONTROL", "requirement_refs": ["R-LOOP"], "choice": "数字修正量作用到功率级控制入口", "basis": "控制链必须到达执行器，仅显示不构成闭环", "affects": ["M-CONTROL", "U1", "GATE_DRV"], "version": 1},
+  {"decision_id": "D-PROTECTION", "requirement_refs": ["R-PROT"], "choice": "四保护逐项检测关断，采样失效/复位时限制输出", "basis": "异常工况不损坏", "affects": ["M-PROT"], "version": 1}
+]

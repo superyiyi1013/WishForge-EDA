@@ -1,0 +1,16 @@
+{
+  "wp_id": "buck-digital-loop-t1-P4-01",
+  "status": "pass",
+  "stage": "P4",
+  "artifacts": [
+    "baseline/design/design.json"
+  ],
+  "evidence_refs": [
+    "E-U1",
+    "E-L1",
+    "E-COUT",
+    "E-SENSE"
+  ],
+  "unresolved": [],
+  "next_suggestion": "交原理图岗位（P5 需 H4，已授权；真机施工二期）"
+}

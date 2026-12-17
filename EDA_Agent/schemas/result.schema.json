@@ -1,0 +1,14 @@
+{
+  "$id": "result",
+  "type": "object",
+  "required": ["wp_id", "status", "artifacts", "evidence_refs", "unresolved", "next_suggestion"],
+  "properties": {
+    "wp_id": {"type": "string"},
+    "status": {"type": "string", "enum": ["pass", "return_upstream", "verify_gap", "blocked"]},
+    "artifacts": {"type": "array", "items": {"type": "string"}},
+    "evidence_refs": {"type": "array", "items": {"type": "string"}},
+    "unresolved": {"type": "array"},
+    "next_suggestion": {"type": "string"},
+    "gap": {"type": "object"}
+  }
+}

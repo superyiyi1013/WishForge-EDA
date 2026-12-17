@@ -1,0 +1,9 @@
+{
+  "evidence_id": "E-SENSE",
+  "source": "fixture-official-lib-snapshot",
+  "source_version": "static-demo",
+  "hash": "fixture",
+  "kind": "library",
+  "excerpt": "静态样例证据：采样ADC/运放占位",
+  "locator": "fixture"
+}

@@ -1,0 +1,7 @@
+# 豆包宿主转接（B 级：无文件级规则入口，靠开场任务书 + 按需贴技能）
+display_name: Buck 数字闭环设计
+version: 0.1.0
+entry: briefs/session-brief.md
+load: on_demand
+body: ../SKILL.md
+note: 豆包/WorkBuddy 每次会话贴 session-brief，命中 Buck 工作包再贴本技能正文。

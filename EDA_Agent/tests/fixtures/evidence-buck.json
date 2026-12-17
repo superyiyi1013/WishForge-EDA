@@ -1,0 +1,6 @@
+[
+  {"evidence_id": "E-U1", "source": "fixture-official-lib-snapshot", "source_version": "static-demo", "hash": "fixture", "kind": "library", "excerpt": "静态样例证据（非真实器件）：控制器符号/封装/引脚占位，二期以官方库查表替换", "locator": "fixture"},
+  {"evidence_id": "E-L1", "source": "fixture-official-lib-snapshot", "source_version": "static-demo", "hash": "fixture", "kind": "library", "excerpt": "静态样例证据：功率电感占位，饱和电流≥1.3×峰值待真实BOM核算", "locator": "fixture"},
+  {"evidence_id": "E-COUT", "source": "fixture-official-lib-snapshot", "source_version": "static-demo", "hash": "fixture", "kind": "library", "excerpt": "静态样例证据：输出电容占位，耐压/DC-bias降容待核算", "locator": "fixture"},
+  {"evidence_id": "E-SENSE", "source": "fixture-official-lib-snapshot", "source_version": "static-demo", "hash": "fixture", "kind": "library", "excerpt": "静态样例证据：采样ADC/运放占位", "locator": "fixture"}
+]

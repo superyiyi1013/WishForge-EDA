@@ -1,0 +1,12 @@
+{
+  "decision_id": "D-PROTECTION",
+  "requirement_refs": [
+    "R-PROT"
+  ],
+  "choice": "四保护逐项检测关断，采样失效/复位时限制输出",
+  "basis": "异常工况不损坏",
+  "affects": [
+    "M-PROT"
+  ],
+  "version": 1
+}

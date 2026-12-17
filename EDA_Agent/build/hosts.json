@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "note": "平台→目录→能力→降级 的数据矩阵。加平台不改逻辑。hosts/ 为生成物，勿手改。",
+  "source": {
+    "agents": "AGENTS.md",
+    "roles": "02_agents",
+    "skills": "03_skills",
+    "workflows": "01_workflows",
+    "brief": "briefs/session-brief.md"
+  },
+  "platforms": {
+    "trae": {"tier": "A", "rule_dir": ".trae/rules", "entry": "AGENTS.md", "subagent": true},
+    "qoder": {"tier": "A", "rule_dir": ".qoder/rules", "entry": "AGENTS.md", "subagent": true},
+    "dsh": {"tier": "A", "rule_dir": ".dsh/skills", "entry": "AGENTS.md", "subagent": true},
+    "doubao": {"tier": "B", "rule_dir": null, "entry": "brief", "skills_dir": ".skills", "subagent": true},
+    "workbuddy": {"tier": "B", "rule_dir": null, "entry": "brief", "skills_dir": ".codebuddy/skills", "subagent": false}
+  }
+}
