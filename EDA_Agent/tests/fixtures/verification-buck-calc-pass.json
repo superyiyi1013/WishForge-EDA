@@ -1,0 +1,8 @@
+{
+  "_fixture": true,
+  "verification_id": "V-BUCK-CALC",
+  "risks": [
+    {"risk_id": "RK-LOOP", "result": "passed", "method": "calculation",
+     "conditions": "Vin 11.1–12.6V / Vout 3.3–5V / 2A / fsw 200kHz；电感与纹波按 scaffold/buck 计算，静态期不跑仿真"}
+  ]
+}

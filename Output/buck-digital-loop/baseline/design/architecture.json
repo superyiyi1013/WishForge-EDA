@@ -6,7 +6,9 @@
       "requirement_refs": [
         "R-VIN",
         "R-VOUT",
-        "R-IOUT"
+        "R-IOUT",
+        "R-EFF",
+        "R-RIPPLE"
       ]
     },
     {
@@ -43,7 +45,34 @@
     "power_w": 12,
     "cost_cny": 35,
     "area_cm2": 36,
-    "layers": 2
+    "layers": 2,
+    "allocations": [
+      {
+        "module_id": "M-POWER",
+        "cost_cny": 18,
+        "power_w": 10
+      },
+      {
+        "module_id": "M-SENSE",
+        "cost_cny": 4,
+        "power_w": 0.5
+      },
+      {
+        "module_id": "M-CONTROL",
+        "cost_cny": 8,
+        "power_w": 0.5
+      },
+      {
+        "module_id": "M-UI",
+        "cost_cny": 3,
+        "power_w": 0.5
+      },
+      {
+        "module_id": "M-PROT",
+        "cost_cny": 2,
+        "power_w": 0.5
+      }
+    ]
   },
   "board_size_recommendation": {
     "x_cm": 6,

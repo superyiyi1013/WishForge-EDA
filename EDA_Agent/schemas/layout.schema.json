@@ -1,0 +1,25 @@
+{
+  "$id": "layout",
+  "type": "object",
+  "required": ["layout_id", "placements", "drc_state"],
+  "properties": {
+    "layout_id": {"type": "string"},
+    "board_outline": {"type": "object"},
+    "stackup": {"type": "array", "items": {"type": "string"}},
+    "placements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["refdes"],
+        "properties": {
+          "refdes": {"type": "string"},
+          "x_mm": {"type": "number"},
+          "y_mm": {"type": "number"},
+          "rotation": {"type": "number"}
+        }
+      }
+    },
+    "drc_state": {"type": "string", "enum": ["passed", "failed", "not_executed", "not_applicable"]},
+    "readability_evidence": {"type": "array"}
+  }
+}

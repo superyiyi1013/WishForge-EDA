@@ -2,7 +2,7 @@
 name: buck-digital-loop
 scope: domain/power
 type: text
-version: 0.1.0
+version: 0.2.0
 loads: [system-design, hardware-design, simulation, schematic, pcb, firmware]
 ---
 
@@ -24,13 +24,15 @@ loads: [system-design, hardware-design, simulation, schematic, pcb, firmware]
 - 启动状态：上电默认输出、使能时序、软启动。
 
 ## 4 确定性计算（脚本承担，模型不手算）
+入口 `src/wishwright/scaffold/buck.py`（available，纯算术非仿真，非法输入抛错不静默给数）：
+- `duty_cycle` / `inductor_min` / `inductor_peak` / `saturation_required` / `feedback_r_top` / `ripple_estimate`。
 - 分压反馈：Vout = Vref×(1+R_top/R_bottom)；换基准必须重算。
 - 电感：L = (Vin−Vout)×D/(fsw×ΔI_L)；饱和电流 ≥1.3×峰值。
-- 输出电容/纹波估算；效率损耗分项；载流压降。
-- 静态期这些计算以 fixture 参数演示，不跑仿真。
+- 纹波估算 ΔV ≈ ΔI·ESR + ΔI/(8·fsw·C)，不含 DC-bias 降容，真实 BOM 需另核。
+- 效率损耗分项、载流压降计算尚未建脚本（待建，不冒充已有）；静态期以 fixture 参数演示，不跑仿真。
 
 ## 5 工具能力
-library_resolve 查官方库真实引脚/封装/库存价格（disabled_phase2，静态期用 fixture 证据）；netlist 比对；DRC（二期）。
+library_resolve 查官方库真实引脚/封装/库存价格（disabled_phase2，静态期用 fixture 证据）；scaffold/buck 参数计算（available）；design_check/id_chain 结构与语义校验（available）；netlist 比对、DRC（二期）。
 
 ## 6 决策方法
 候选路线（MCU 直接调制 vs 数字外环）按器件证据、控制带宽、启动/故障状态、稳定性依据取舍，不预锁芯片。尺寸/损耗/成本/温升/裕量权衡留依据。
@@ -46,9 +48,9 @@ library_resolve 查官方库真实引脚/封装/库存价格（disabled_phase2�
 - EN 常开 vs MCU 使能需明确下拉与时序。
 
 ## 9 验收方法
-- 控制链五问完整且到达执行器网络（design_check 脚本校验）。
-- 每条需求 R-ID 可追到决策 D-ID→预期网络→批次→读回。
-- 器件引脚/封装可溯源官方库；保护矩阵四保护齐全。
+- 控制链五问完整且到达执行器网络（design_check 脚本校验，缺一问即退回）。
+- 每条需求 R-ID 可追到决策 D-ID→预期网络→批次→读回；设计必须覆盖工作包与全部必需指标。
+- 器件引脚/封装可溯源官方库；保护矩阵四保护逐项检测/关断/恢复齐全（缺项即退回，不只记待决）。
 - 效率/纹波/保护结论按证据四态填写，未测直说。
 
 ## ID 链示例

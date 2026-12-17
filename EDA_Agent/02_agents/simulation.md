@@ -10,7 +10,10 @@
 方案参数、风险清单、签认记录。
 
 ## 输出契约
-verification.json：每个风险 passed/failed/not-required + 条件与适用范围；方案修订建议。
+verification（verification schema）：每个风险 passed/failed/not_required/unsupported + 条件与适用范围；method=calculation/simulation/measurement。
+- method=simulation 必须附 signoff（approved_by/conditions/scope），缺签认脚本阻断，任何模式不自动豁免。
+- failed/unsupported 无书面 waiver → 阻断并回环 P2；scheme_revision → 定向退回 P2 重过 H2S（版本+1，下游待重算）。
+- 静态期计算类结论可走 scaffold/buck 确定性脚本；仿真执行属二期。
 
 ## 权限边界
 结论不替代实测；failed/unsupported 必须阻断或书面豁免，不得冒充通过。
@@ -22,4 +25,4 @@ verification.json：每个风险 passed/failed/not-required + 条件与适用范
 domain/power/buck-digital-loop、common/result-grading
 
 ## 工具白名单
-checks/contract、artifacts/store（仿真执行器 disabled_phase2）
+checks/contract、scaffold/buck、artifacts/store（仿真执行器 disabled_phase2）

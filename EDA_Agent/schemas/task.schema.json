@@ -7,8 +7,13 @@
     "board_id": {"type": "string"},
     "mode": {"type": "string", "enum": ["new", "revise"]},
     "goal": {"type": "string"},
-    "input_baseline_version": {"type": "integer"},
-    "budget": {"type": "object"},
+    "input_baseline_version": {"type": "integer", "minimum": 0},
+    "budget": {
+      "type": "object",
+      "properties": {
+        "model_cost_cap_cny": {"type": "number", "minimum": 0}
+      }
+    },
     "changes_ref": {"type": ["string", "null"]}
   }
 }

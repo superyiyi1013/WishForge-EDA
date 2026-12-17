@@ -18,7 +18,9 @@ from wishwright.runtime import dispatch, init_project, state as st  # noqa: E402
 
 FIX = AGENT_ROOT / "tests" / "fixtures"
 SLUG = "buck-digital-loop"
-ENV = {"cost_cap_cny": 2.0, "max_layers": 4, "destructive_allowed": False}
+ENV = {"board_cost_cap_cny": 50, "model_cost_cap_cny": 2, "max_layers": 4,
+       "destructive_allowed": False, "non_goals": ["射频", "高速串行", "机械结构件", "EMC预认证", "量产DFT"],
+       "external_fetch": "ask", "board_size_max_cm": {"x_cm": 10, "y_cm": 10}}
 
 
 def main():
@@ -30,7 +32,8 @@ def main():
     board = init_project.init_board(SLUG, interaction="auto", envelope=ENV,
                                     name="Buck 数字闭环降压电源（静态 fixture 演示）")
     task = store.read_json(board / "board.json")["active_task"]
-    gates.h1(board, store.read_json(FIX / "requirement-buck.json"), auto=True)
+    req = store.read_json(FIX / "requirement-buck.json")
+    gates.h1(board, req, auto=True)
     gates.h2s(board, store.read_json(FIX / "scheme-buck.json"), auto=True)
     for d in store.read_json(FIX / "decisions-buck.json"):
         store.write_json(board / "baseline" / "decisions" / f"{d['decision_id']}.json", d)
@@ -38,7 +41,8 @@ def main():
         store.write_json(board / "evidence" / "refs" / f"{e['evidence_id']}.json", e)
     sv = gates.scheme_lock(board)["version"]
     wp = dispatch.make_wp(board, task, "P4", "hardware-design", "Buck 完整设计交接（fixture）",
-                          "domain/power/buck-digital-loop", {"scheme": sv}, "design")
+                          "domain/power/buck-digital-loop", {"scheme": sv}, "design",
+                          requirement_refs=[m["id"] for m in req["metrics"]])
     result = {"wp_id": wp["wp_id"], "status": "pass", "stage": "P4",
               "artifacts": ["baseline/design/design.json"], "evidence_refs": ["E-U1", "E-L1", "E-COUT", "E-SENSE"],
               "unresolved": [], "next_suggestion": "交原理图岗位（P5 需 H4，已授权；真机施工二期）"}

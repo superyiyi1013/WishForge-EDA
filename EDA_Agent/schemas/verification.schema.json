@@ -1,11 +1,12 @@
 {
   "$id": "verification",
   "type": "object",
-  "required": ["verification_id", "risks", "signoff"],
+  "required": ["verification_id", "risks"],
   "properties": {
     "verification_id": {"type": "string"},
     "risks": {
       "type": "array",
+      "minItems": 1,
       "items": {
         "type": "object",
         "required": ["risk_id", "result", "conditions"],
@@ -13,11 +14,35 @@
           "risk_id": {"type": "string"},
           "result": {"type": "string", "enum": ["passed", "failed", "not_required", "unsupported"]},
           "conditions": {"type": "string"},
-          "method": {"type": "string", "enum": ["calculation", "simulation", "measurement"]}
+          "method": {"type": "string", "enum": ["calculation", "simulation", "measurement"]},
+          "waiver": {
+            "type": "object",
+            "required": ["waived_by", "basis"],
+            "properties": {
+              "waived_by": {"type": "string"},
+              "basis": {"type": "string"}
+            }
+          }
         }
       }
     },
-    "signoff": {"type": "object"},
-    "scheme_revision": {"type": "object"}
+    "signoff": {
+      "type": "object",
+      "required": ["approved_by", "conditions", "scope"],
+      "properties": {
+        "approved_by": {"type": "string"},
+        "conditions": {"type": "string"},
+        "scope": {"type": "string"}
+      }
+    },
+    "scheme_revision": {
+      "type": "object",
+      "required": ["summary", "affected_decisions"],
+      "properties": {
+        "summary": {"type": "string"},
+        "affected_decisions": {"type": "array", "items": {"type": "string"}},
+        "evidence_refs": {"type": "array", "items": {"type": "string"}}
+      }
+    }
   }
 }

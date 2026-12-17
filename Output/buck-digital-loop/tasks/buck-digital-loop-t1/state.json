@@ -8,13 +8,26 @@
       "stage": "P4",
       "role": "hardware-design",
       "path": "tasks/buck-digital-loop-t1/stages/P4/buck-digital-loop-t1-P4-01.wp.json",
-      "status": "pass"
+      "status": "pass",
+      "input_versions": {
+        "scheme": 1
+      },
+      "requirement_refs": [
+        "R-VIN",
+        "R-VOUT",
+        "R-IOUT",
+        "R-EFF",
+        "R-RIPPLE",
+        "R-PROT",
+        "R-UI",
+        "R-LOOP"
+      ]
     }
   ],
   "checkpoints": [
     {
       "label": "buck-digital-loop-t1-P4-01",
-      "at": "2026-12-17T05:14:25+00:00",
+      "at": "2026-12-17T06:04:52+00:00",
       "data": {
         "status": "pass",
         "result": "tasks/buck-digital-loop-t1/stages/P4/buck-digital-loop-t1-P4-01.result.json"
@@ -23,6 +36,6 @@
   ],
   "blocked_reason": null,
   "stale": [],
-  "heartbeat": "2026-12-17T05:14:25+00:00",
+  "heartbeat": "2026-12-17T06:04:52+00:00",
   "next_action": "下一工作包"
 }

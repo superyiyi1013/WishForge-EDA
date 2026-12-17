@@ -1,7 +1,7 @@
 """最小 JSON 契约校验器（stdlib，无 jsonschema 依赖）。
 
-支持 schemas/ 中使用的关键字：type（含类型数组）、required、properties、enum、items。
-返回错误列表；空列表即通过。结构先于语义把关。
+支持 schemas/ 中使用的关键字：type（含类型数组）、required、properties、enum、items、
+minItems、minimum。返回错误列表；空列表即通过。结构先于语义把关。
 """
 import json
 from pathlib import Path
@@ -48,9 +48,15 @@ def validate(obj, schema: dict, path: str = "$") -> list[str]:
         for key, sub in props.items():
             if key in obj:
                 errors.extend(validate(obj[key], sub, f"{path}.{key}"))
-    if isinstance(obj, list) and "items" in schema:
-        for i, item in enumerate(obj):
-            errors.extend(validate(item, schema["items"], f"{path}[{i}]"))
+    if isinstance(obj, list):
+        if "minItems" in schema and len(obj) < schema["minItems"]:
+            errors.append(f"{path}: 元素数 {len(obj)} < minItems {schema['minItems']}")
+        if "items" in schema:
+            for i, item in enumerate(obj):
+                errors.extend(validate(item, schema["items"], f"{path}[{i}]"))
+    if isinstance(obj, (int, float)) and not isinstance(obj, bool):
+        if "minimum" in schema and obj < schema["minimum"]:
+            errors.append(f"{path}: 值 {obj} < minimum {schema['minimum']}")
     return errors
 
 

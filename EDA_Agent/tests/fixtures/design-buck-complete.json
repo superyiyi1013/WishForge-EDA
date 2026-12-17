@@ -2,7 +2,8 @@
   "_fixture": true,
   "design_id": "DES-BUCK-C1",
   "version": 1,
-  "requirement_refs": ["R-VIN", "R-VOUT", "R-IOUT", "R-LOOP", "R-PROT", "R-UI"],
+  "scheme_version": 1,
+  "requirement_refs": ["R-VIN", "R-VOUT", "R-IOUT", "R-EFF", "R-RIPPLE", "R-PROT", "R-UI", "R-LOOP"],
   "decision_refs": ["D-TOPOLOGY", "D-SAMPLING", "D-CONTROL", "D-PROTECTION"],
   "architecture": {
     "modules": [
@@ -43,5 +44,5 @@
     {"fault": "short", "detect": "电流突变", "shutdown": "立即关断", "auto_recovery": false},
     {"fault": "overtemp", "detect": "NTC", "shutdown": "降额/关断", "auto_recovery": true}
   ],
-  "open_items": []
+  "open_items": ["效率/纹波结论按证据四态：静态期未执行，二期仿真/实测补齐"]
 }

@@ -6,10 +6,27 @@
     "board_id": {"type": "string"},
     "name": {"type": "string"},
     "mode": {"type": "string", "enum": ["new", "revise"]},
-    "baseline_version": {"type": "integer"},
+    "baseline_version": {"type": "integer", "minimum": 0},
     "active_task": {"type": ["string", "null"]},
     "eda_path": {"type": "string"},
     "interaction": {"type": "string", "enum": ["interactive", "auto"]},
-    "envelope": {"type": "object"}
+    "envelope": {
+      "type": "object",
+      "properties": {
+        "board_cost_cap_cny": {"type": "number", "minimum": 0},
+        "model_cost_cap_cny": {"type": "number", "minimum": 0},
+        "max_layers": {"type": "integer", "minimum": 2},
+        "board_size_max_cm": {
+          "type": "object",
+          "properties": {
+            "x_cm": {"type": "number", "minimum": 0},
+            "y_cm": {"type": "number", "minimum": 0}
+          }
+        },
+        "destructive_allowed": {"type": "boolean"},
+        "non_goals": {"type": "array", "items": {"type": "string"}},
+        "external_fetch": {"type": "string", "enum": ["ask", "deny"]}
+      }
+    }
   }
 }

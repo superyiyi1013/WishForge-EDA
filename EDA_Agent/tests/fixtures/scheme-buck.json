@@ -2,13 +2,20 @@
   "_fixture": true,
   "architecture": {
     "modules": [
-      {"module_id": "M-POWER", "function": "降压功率级", "requirement_refs": ["R-VIN", "R-VOUT", "R-IOUT"]},
+      {"module_id": "M-POWER", "function": "降压功率级", "requirement_refs": ["R-VIN", "R-VOUT", "R-IOUT", "R-EFF", "R-RIPPLE"]},
       {"module_id": "M-SENSE", "function": "输出电压电流采样", "requirement_refs": ["R-LOOP", "R-UI"]},
       {"module_id": "M-CONTROL", "function": "数字闭环调节", "requirement_refs": ["R-LOOP"]},
       {"module_id": "M-UI", "function": "按键与OLED", "requirement_refs": ["R-UI"]},
       {"module_id": "M-PROT", "function": "保护与故障关断", "requirement_refs": ["R-PROT"]}
     ],
-    "budget": {"power_w": 12, "cost_cny": 35, "area_cm2": 36, "layers": 2},
+    "budget": {"power_w": 12, "cost_cny": 35, "area_cm2": 36, "layers": 2,
+      "allocations": [
+        {"module_id": "M-POWER", "cost_cny": 18, "power_w": 10},
+        {"module_id": "M-SENSE", "cost_cny": 4, "power_w": 0.5},
+        {"module_id": "M-CONTROL", "cost_cny": 8, "power_w": 0.5},
+        {"module_id": "M-UI", "cost_cny": 3, "power_w": 0.5},
+        {"module_id": "M-PROT", "cost_cny": 2, "power_w": 0.5}
+      ]},
     "board_size_recommendation": {"x_cm": 6, "y_cm": 6, "basis": "功率回路+采样+UI 布局估算，可改"},
     "route_choice": "候选：MCU直接调制 / 数字外环+功率级内部调节；待器件证据定"
   },

@@ -4,12 +4,13 @@
   "required": ["requirement_id", "version", "metrics"],
   "properties": {
     "requirement_id": {"type": "string"},
-    "version": {"type": "integer"},
+    "version": {"type": "integer", "minimum": 1},
     "metrics": {
       "type": "array",
+      "minItems": 1,
       "items": {
         "type": "object",
-        "required": ["id", "text", "kind", "source"],
+        "required": ["id", "text", "kind", "source", "assumption"],
         "properties": {
           "id": {"type": "string"},
           "text": {"type": "string"},
@@ -19,8 +20,21 @@
         }
       }
     },
-    "non_goals": {"type": "array"},
-    "contradictions": {"type": "array"},
-    "acceptance": {"type": "array"}
+    "non_goals": {"type": "array", "items": {"type": "string"}},
+    "contradictions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "text", "status"],
+        "properties": {
+          "id": {"type": "string"},
+          "text": {"type": "string"},
+          "status": {"type": "string", "enum": ["resolved", "waived", "open"]},
+          "resolution": {"type": "string"},
+          "waiver_basis": {"type": "string"}
+        }
+      }
+    },
+    "acceptance": {"type": "array", "items": {"type": "string"}}
   }
 }

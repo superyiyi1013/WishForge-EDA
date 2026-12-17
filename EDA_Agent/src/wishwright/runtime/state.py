@@ -49,7 +49,9 @@ def mark_stale(state: dict, ids: list[str]) -> dict:
 def resume(board: Path, task_id: str) -> dict:
     """关会话重开：从 state.json 读待办继续，不依赖会话记忆。"""
     state = load_state(board, task_id)
+    pending = [w for w in state.get("work_packages", [])
+               if w.get("status") in ("pending", "running", "stale")]
     return {"task_id": task_id, "stage": state["stage"], "status": state["status"],
             "next_action": state.get("next_action"), "blocked_reason": state.get("blocked_reason"),
             "last_checkpoint": state["checkpoints"][-1] if state["checkpoints"] else None,
-            "stale": state.get("stale", [])}
+            "pending_wps": pending, "stale": state.get("stale", [])}

@@ -2,7 +2,7 @@
 name: requirement-clarify
 scope: common
 type: text
-version: 0.1.0
+version: 0.2.0
 ---
 
 # 需求澄清与归一
@@ -16,13 +16,14 @@ version: 0.1.0
 ## 方法
 1. 拆必需项（会改变方案可行性）与偏好（可默认）。
 2. 找隐含条件：使用场景、工况、成本/尺寸/外观约束、安全与保护。
-3. 找矛盾：两条要求不能同时满足时，列为待裁决，不自行取舍。
-4. 每条关键指标分配稳定 ID（R-xxx），标来源（用户原话/题库/默认假设）。
-5. 假设单独标明，不得冒充已确认。
+3. 找矛盾：两条要求不能同时满足时列为矛盾项（status=open），不自行取舍；裁决后 resolved，豁免须留依据 waived。
+4. 每条关键指标分配稳定且唯一的 ID（R-xxx），标来源（用户原话/题库/默认假设）。
+5. 假设标记（assumption）必填，不得冒充已确认。
 6. 问题集中成单：每问带推荐值、默认值、影响、不答后果。
 
 ## 输出
-requirement.md/json + questions.json；过 H1 后 requirement-lock.json。
+requirement.md/json + questions.json；过 H1 后 requirement-lock.json（metric_ids/must_ids/hash）。
+**H1 脚本拒收：空指标、重复 ID、open 矛盾未裁决。**
 
 ## 失败处理
 矛盾无法默认 → 升级集中确认单；全自动模式按推荐值落定并记录假设，超信封暂停。

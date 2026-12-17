@@ -1,0 +1,59 @@
+"""ID 链影响分析回归：P8 改版的最小变更范围必须由脚本沿链算出，不靠模型通读整板。
+
+反例来源：00-codex §4.1（影响分析）/ §5.2 P8 / §8.3（ID 链影响分析器）。
+"""
+import _bootstrap  # noqa: F401
+import _helpers as H
+import tempfile
+import unittest
+from pathlib import Path
+
+from wishwright.artifacts import store
+from wishwright.checks import contract, impact
+
+
+class TestImpact(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory(prefix="wf-impact-")
+        self.root = Path(self.tmp.name)
+        self.board = H.new_board(self.root)
+        H.seed(self.board)
+        # 影响分析需要已合并的设计真相
+        from wishwright.checks import gates
+        gates.h4(self.board, H.complete_design(), envelope=H.ENV, auto=True)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_requirement_change_impact(self):
+        out = impact.analyze(self.board, ["R-IOUT"])
+        self.assertEqual(out["errors"], [])
+        aff = out["affected"]
+        self.assertIn("D-TOPOLOGY", aff["decisions"])
+        self.assertIn("M-POWER", aff["modules"])
+        self.assertIn("L1", aff["devices"])
+        self.assertIn("COUT", aff["devices"])
+        self.assertIn("VOUT", aff["nets"])
+        self.assertIn("P4", out["stages"])
+        self.assertIn("P5", out["stages"])
+        self.assertNotIn("D-SAMPLING", aff["decisions"])  # 未涉及决策不得扩大返工
+
+    def test_decision_change_impact(self):
+        out = impact.analyze(self.board, ["D-SAMPLING"])
+        aff = out["affected"]
+        self.assertIn("SENSE_VOUT", aff["nets"])
+        self.assertIn("U2", aff["devices"])
+        self.assertIn("M-SENSE", aff["modules"])
+
+    def test_unknown_id_errors(self):
+        out = impact.analyze(self.board, ["R-GHOST"])
+        self.assertTrue(out["errors"])
+
+    def test_impact_schema_valid(self):
+        out = impact.analyze(self.board, ["R-IOUT"])
+        payload = {k: out[k] for k in ("changed_ids", "affected", "stages")}
+        self.assertEqual(contract.validate(payload, contract.load_schema("impact")), [])
+
+
+if __name__ == "__main__":
+    unittest.main()

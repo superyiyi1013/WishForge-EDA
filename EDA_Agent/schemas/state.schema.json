@@ -6,10 +6,36 @@
     "task_id": {"type": "string"},
     "stage": {"type": "string"},
     "status": {"type": "string", "enum": ["pending", "running", "awaiting_confirm", "blocked", "done"]},
-    "work_packages": {"type": "array"},
-    "checkpoints": {"type": "array"},
+    "work_packages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["wp_id", "stage", "role", "path", "status"],
+        "properties": {
+          "wp_id": {"type": "string"},
+          "stage": {"type": "string"},
+          "role": {"type": "string"},
+          "path": {"type": "string"},
+          "status": {"type": "string", "enum": ["pending", "running", "pass", "return_upstream", "verify_gap", "blocked", "stale"]},
+          "input_versions": {"type": "object"},
+          "requirement_refs": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "checkpoints": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["label", "at", "data"],
+        "properties": {
+          "label": {"type": "string"},
+          "at": {"type": "string"},
+          "data": {"type": "object"}
+        }
+      }
+    },
     "blocked_reason": {"type": ["string", "null"]},
-    "stale": {"type": "array"},
+    "stale": {"type": "array", "items": {"type": "string"}},
     "heartbeat": {"type": "string"},
     "next_action": {"type": ["string", "null"]}
   }

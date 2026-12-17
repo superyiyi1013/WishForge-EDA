@@ -24,7 +24,9 @@ def _seed_baseline(board: Path):
 def run_demo(verbose: bool = True) -> dict:
     tmp = Path(tempfile.mkdtemp(prefix="wf-demo-"))
     try:
-        envelope = {"cost_cap_cny": 2.0, "max_layers": 4, "destructive_allowed": False}
+        envelope = {"board_cost_cap_cny": 50, "model_cost_cap_cny": 2, "max_layers": 4,
+                    "destructive_allowed": False, "non_goals": ["射频", "高速串行"],
+                    "external_fetch": "ask", "board_size_max_cm": {"x_cm": 10, "y_cm": 10}}
         board = init_project.init_board("demo-buck", root=tmp, interaction="auto", envelope=envelope)
         task_id = "demo-buck-t1"
         req = store.read_json(FIX / "requirement-buck.json")
@@ -33,6 +35,7 @@ def run_demo(verbose: bool = True) -> dict:
         gates.h2s(board, scheme, auto=True)
         _seed_baseline(board)
         scheme_version = gates.scheme_lock(board)["version"]
+        req_refs = [m["id"] for m in req["metrics"]]
 
         outcomes = {}
         for name in ("complete", "display-only", "missing-evidence"):
@@ -40,7 +43,8 @@ def run_demo(verbose: bool = True) -> dict:
             wp = dispatch.make_wp(
                 board, task_id, "P4", "hardware-design",
                 goal=f"Buck 设计交接样例：{name}", skill="domain/power/buck-digital-loop",
-                input_versions={"scheme": scheme_version}, expected_output="design")
+                input_versions={"scheme": scheme_version}, expected_output="design",
+                requirement_refs=req_refs)
             assert not wp.get("refused"), wp
             result = {"wp_id": wp["wp_id"], "status": "pass", "stage": "P4",
                       "artifacts": [f"stages/P4/{name}.design.json"], "evidence_refs": [],

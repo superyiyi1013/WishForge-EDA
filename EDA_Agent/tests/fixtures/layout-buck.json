@@ -1,0 +1,13 @@
+{
+  "_fixture": true,
+  "_note": "P6 布局提案（静态期）：DRC 未执行如实标注，不得冒充通过",
+  "layout_id": "LY-BUCK-1",
+  "board_outline": {"x_cm": 6, "y_cm": 6},
+  "stackup": ["TOP", "BOTTOM"],
+  "placements": [
+    {"refdes": "U1", "x_mm": 10, "y_mm": 10},
+    {"refdes": "L1", "x_mm": 25, "y_mm": 10},
+    {"refdes": "COUT", "x_mm": 35, "y_mm": 10}
+  ],
+  "drc_state": "not_executed"
+}

@@ -45,7 +45,7 @@ stages:
     inputs: [scheme_lock_with_p3, device_evidence]
     outputs: [module_design.json, expected_netlist.json, bom_draft.json, device_evidence.json, feasibility.json]
     exit: [pins_footprints_traceable, params_closed, cross_module_interfaces_consistent]
-    gates: []
+    gates: [H4]             # 设计合并与写入授权同门（§9.4）；P5 消费该授权记录
     prerequisites: [scheme_lock]
     rollback: P2
     work_unit: per_module
@@ -97,6 +97,8 @@ gates:
 dispatch_rules:
   normal: state_machine_script
   exception: leader_model        # 仅需求冲突/设计分支/无法归类返工
+  requirement_refs: mandatory_for_P2_to_P6   # 工作包必须挂需求 ID（偏航防护）
+  version_match: scheme_lock_version_must_match   # 版本不匹配拒派；上游修订→下游待重算
   context_budget: {target_input_tokens: 30000, hard_cap: 60000, note: 工程默认值，首跑后实测校准}
   load_per_call: [role_card, one_primary_skill, minimal_evidence_slice, current_question]
   parallel_allowed: [[firmware_interface, pcb_routing]]

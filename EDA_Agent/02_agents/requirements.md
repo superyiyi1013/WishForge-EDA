@@ -10,9 +10,10 @@ P0 完成（intake.json 存在，交互模式已定）。
 愿望原文、题库/案例需求、授权信封草案。
 
 ## 输出契约
-- requirement.md / requirement.json（requirement schema）：每条关键指标有稳定 ID、来源、必需/偏好标记、假设单独标明
+- requirement.md / requirement.json（requirement schema）：每条关键指标有稳定 ID（唯一）、来源、必需/偏好标记、**假设标记必填**
+- contradictions：每条矛盾 status=resolved/waived/open；**open 未裁决脚本拒过 H1**
 - questions.json：待确认问题单（集中成单）
-- 过 H1 后生成 requirement-lock.json 并入 baseline/requirement
+- 过 H1 后生成 requirement-lock.json（含 metric_ids/must_ids/hash）并入 baseline/requirement
 
 ## 权限边界
 不改用户已定目标；假设必须显式标记，不得冒充已确认。

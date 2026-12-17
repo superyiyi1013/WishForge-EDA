@@ -9,9 +9,19 @@
   },
   "read_slice": [],
   "skill": "domain/power/buck-digital-loop",
-  "skill_version": "0.1.0",
+  "skill_version": "0.2.0",
   "expected_output": "design",
   "budget_cap": {
-    "cost_cap_cny": 0.5
-  }
+    "model_cost_cap_cny": 0.5
+  },
+  "requirement_refs": [
+    "R-VIN",
+    "R-VOUT",
+    "R-IOUT",
+    "R-EFF",
+    "R-RIPPLE",
+    "R-PROT",
+    "R-UI",
+    "R-LOOP"
+  ]
 }

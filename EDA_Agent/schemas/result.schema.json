@@ -9,6 +9,8 @@
     "evidence_refs": {"type": "array", "items": {"type": "string"}},
     "unresolved": {"type": "array"},
     "next_suggestion": {"type": "string"},
-    "gap": {"type": "object"}
+    "gap": {"type": "object"},
+    "cost_cny": {"type": "number", "minimum": 0},
+    "skill_version": {"type": "string"}
   }
 }

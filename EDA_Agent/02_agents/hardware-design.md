@@ -10,11 +10,12 @@
 模块任务单（一个模块或一条链）、方案锁切片、器件证据、相关 R-ID/D-ID。
 
 ## 输出契约
-- module_design.json：电路、参数计算、启动/故障行为
-- expected_netlist.json：预期网络（引用 D-ID）
-- bom_draft.json + device_evidence.json：器件型号/库标识/真实引脚/官方来源
-- feasibility.json：体检报告、待决项
-- 控制链五问完整（测→比→调→作用→再测）；保护矩阵（谁检测/谁关断/能否恢复）
+- design（design schema）：design_id/version/**scheme_version（须与方案锁一致）**/requirement_refs（覆盖工作包与全部必需指标）
+- module_design：电路、参数计算（确定性计算走 scaffold/buck，模型不手算）、启动/故障行为
+- expected_netlist：预期网络（引用 D-ID；引脚必须挂真实器件引脚，脚本交叉核对）
+- bom_draft + device_evidence：器件型号/库标识/真实引脚/官方来源
+- feasibility：体检报告、待决项
+- 控制链五问完整（测→比→调→作用→再测，缺一即退回）；保护矩阵四保护逐项（谁检测/谁关断/能否恢复，缺项即退回）
 
 ## 权限边界
 负责设计，不直接写工程；换连接/器件先回方案。
@@ -26,4 +27,4 @@
 domain/power/buck-digital-loop、common/evidence-cite、common/repair-report
 
 ## 工具白名单
-checks/contract、checks/design_check、checks/id_chain、artifacts/store；library_resolve（disabled_phase2，静态期用 fixture 证据）
+checks/contract、checks/design_check、checks/id_chain、scaffold/buck、artifacts/store；library_resolve（disabled_phase2，静态期用 fixture 证据）

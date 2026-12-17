@@ -2,13 +2,16 @@
   "_fixture": true,
   "design_id": "DES-BUCK-C1",
   "version": 1,
+  "scheme_version": 1,
   "requirement_refs": [
     "R-VIN",
     "R-VOUT",
     "R-IOUT",
-    "R-LOOP",
+    "R-EFF",
+    "R-RIPPLE",
     "R-PROT",
-    "R-UI"
+    "R-UI",
+    "R-LOOP"
   ],
   "decision_refs": [
     "D-TOPOLOGY",
@@ -210,5 +213,7 @@
       "auto_recovery": true
     }
   ],
-  "open_items": []
+  "open_items": [
+    "效率/纹波结论按证据四态：静态期未执行，二期仿真/实测补齐"
+  ]
 }

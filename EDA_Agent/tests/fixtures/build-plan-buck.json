@@ -1,0 +1,15 @@
+{
+  "_fixture": true,
+  "_note": "P5 批次计划提案（静态期不执行）：绑定工程身份/设计版本/H4 授权/预期网络",
+  "plan_id": "BP-BUCK-1",
+  "project_identity": "fixture-project-identity",
+  "page_uuid": "fixture-page-uuid",
+  "design_version": 1,
+  "authorization": {"gate": "H4", "design_version": 1},
+  "batches": [
+    {"batch_id": "B001",
+     "actions": [{"op": "place_symbol", "refdes": "U1"}, {"op": "place_symbol", "refdes": "L1"}],
+     "expected_nets": ["SENSE_VOUT", "GATE_DRV", "VOUT"]}
+  ],
+  "action_cursor": 0
+}

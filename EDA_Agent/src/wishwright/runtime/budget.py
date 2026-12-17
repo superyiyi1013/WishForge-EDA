@@ -38,6 +38,22 @@ def can_retry(board: Path, task_id: str, payload, failure: str) -> bool:
     return True
 
 
+def has_failed_input(board: Path, task_id: str, payload) -> bool:
+    """同输入已有任何失败记录 → 拒派重复付费（补证据/修输入/换方法会改变哈希）。"""
+    p = _ledger(board, task_id)
+    if not p.exists():
+        return False
+    h = input_hash(payload)
+    for line in p.read_text(encoding="utf-8").splitlines():
+        try:
+            e = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        if e.get("input_hash") == h and e.get("failure"):
+            return True
+    return False
+
+
 def spent(board: Path, task_id: str) -> float:
     p = _ledger(board, task_id)
     if not p.exists():

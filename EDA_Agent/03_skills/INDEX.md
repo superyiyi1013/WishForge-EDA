@@ -28,4 +28,7 @@
 domain/light/rgb-array（心形灯几何与四编号空间）、domain/power/boost、domain/power/buck-boost、domain/thermal/heater-control、domain/mcu/four-layer-integration。
 
 ## 版本纪律
-技能带版本；运行中任务固定已记录版本，不自行放宽授权与质量。改进经固定案例回归后发布新版本（进化系统）。
+技能带版本；工作包记录的 skill_version 取自 SKILL.md frontmatter（单源，派工脚本读取，不手填）。运行中任务固定已记录版本，不自行放宽授权与质量。改进经固定案例回归后发布新版本（进化系统）。
+
+## 源码与生成物的边界
+技能内 `hosts/` 转接头是**技能源码**（平台差异关在转接头里，随本体维护）；`EDA_Agent/hosts/` 才是装配线**生成物**（勿手改，漂移由回归拦截）。确定性计算脚手架在 `src/wishwright/scaffold/`（buck 已建），技能正文引用真实入口，不声称未建能力。

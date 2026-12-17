@@ -1,4 +1,5 @@
 import _bootstrap  # noqa: F401
+import _helpers as H
 import tempfile
 import unittest
 from pathlib import Path
@@ -13,7 +14,7 @@ class TestDispatchResume(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory(prefix="wf-test-")
         self.root = Path(self.tmp.name)
-        self.env = {"cost_cap_cny": 2, "max_layers": 4, "destructive_allowed": False}
+        self.env = dict(H.ENV)
         self.board = init_project.init_board("bd", root=self.root, interaction="auto", envelope=self.env)
         self.task = "bd-t1"
         gates.h1(self.board, store.read_json(FIX / "requirement-buck.json"), auto=True)
@@ -24,10 +25,11 @@ class TestDispatchResume(unittest.TestCase):
     def tearDown(self):
         self.tmp.cleanup()
 
-    def _wp(self):
+    def _wp(self, name="交接"):
+        # 目标随样例变化：同输入已失败不重复付费（新纪律），不同目标允许再派
         return dispatch.make_wp(self.board, self.task, "P4", "hardware-design",
-                                "Buck 设计交接", "domain/power/buck-digital-loop",
-                                {"scheme": self.sv}, "design")
+                                f"Buck 设计交接 {name}", "domain/power/buck-digital-loop",
+                                {"scheme": self.sv}, "design", requirement_refs=list(H.ALL8))
 
     def test_refused_without_scheme(self):
         b2 = init_project.init_board("bd2", root=self.root)
@@ -40,7 +42,7 @@ class TestDispatchResume(unittest.TestCase):
         for name, expected, merged in [("complete", "pass", True),
                                        ("display-only", "return_upstream", False),
                                        ("missing-evidence", "verify_gap", False)]:
-            wp = self._wp()
+            wp = self._wp(name)
             self.assertFalse(wp.get("refused"))
             design = store.read_json(FIX / f"design-buck-{name}.json")
             result = {"wp_id": wp["wp_id"], "status": "pass", "stage": "P4",

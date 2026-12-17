@@ -1,0 +1,45 @@
+{
+  "$id": "final_report",
+  "type": "object",
+  "required": ["report_id", "checks", "acceptance_scope", "saved_export"],
+  "properties": {
+    "report_id": {"type": "string"},
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["item", "state"],
+        "properties": {
+          "item": {"type": "string"},
+          "state": {"type": "string", "enum": ["passed", "failed", "not_executed", "not_applicable"]},
+          "evidence_ref": {"type": "string"},
+          "note": {"type": "string"}
+        }
+      }
+    },
+    "acceptance_scope": {"type": "string"},
+    "deferred_scope": {"type": "array", "items": {"type": "string"}},
+    "saved_export": {
+      "type": "object",
+      "required": ["state"],
+      "properties": {
+        "state": {"type": "string", "enum": ["passed", "failed", "not_executed", "not_applicable"]},
+        "hash": {"type": "string"},
+        "manifest_ref": {"type": "string"}
+      }
+    },
+    "waivers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["item", "waived_by", "basis"],
+        "properties": {
+          "item": {"type": "string"},
+          "waived_by": {"type": "string"},
+          "basis": {"type": "string"}
+        }
+      }
+    },
+    "release_ref": {"type": "string"}
+  }
+}

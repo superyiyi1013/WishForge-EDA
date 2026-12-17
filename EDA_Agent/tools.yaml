@@ -27,27 +27,47 @@ official_skills:
 wishwright_checks:
   - id: contract_check
     entry: src/wishwright/checks/contract.py
-    scope: 按 schemas/ 校验交接产物结构（type/required/enum/引用）
+    scope: 按 schemas/ 校验交接产物结构（type/required/enum/items/minItems/minimum）；模型产物先过契约再语义
     determinism: deterministic
     status: available
   - id: gate_check
     entry: src/wishwright/checks/gates.py
-    scope: H1/H2S/H4/H5/H2R 前置与授权信封校验
+    scope: H1/H2S/H4/H5/H2R 前置、退出判据与授权信封校验；交互门无答复不合并；H2R/仿真签认不自动豁免；H5 要求 release 实体+saved-export 通过
     determinism: deterministic
     status: available
   - id: id_chain_check
     entry: src/wishwright/checks/id_chain.py
-    scope: 需求→决策→模块→预期网络→批次→读回 引用完整性
+    scope: 需求→决策→器件/引脚→预期网络→控制链 引用完整性；批次计划绑定校验在 dispatch（读回比对属二期）
     determinism: deterministic
     status: available
   - id: design_check
     entry: src/wishwright/checks/design_check.py
-    scope: 控制链是否到达执行器、器件证据是否带官方库来源、保护矩阵完整性
+    scope: 控制链五问完整且到达执行器、器件证据官方库来源、保护矩阵四保护逐项检测/关断/恢复
+    determinism: deterministic
+    status: available
+  - id: impact_analyzer
+    entry: src/wishwright/checks/impact.py
+    scope: P8 影响分析：沿 需求→决策→模块/器件/网络 遍历最小受影响集合与重入阶段
     determinism: deterministic
     status: available
   - id: budget_ledger
     entry: src/wishwright/runtime/budget.py
-    scope: 调用计量、费用上限、同输入同失败不重复付费
+    scope: 调用计量、模型成本上限强制、同输入已失败拒派重复付费
+    determinism: deterministic
+    status: available
+  - id: watchdog_signals
+    entry: src/wishwright/runtime/watchdog.py
+    scope: 看门狗三态脚本子集：停摆（心跳超时）/空转（同输入重复失败）/偏航（工作包需求关联断裂）；周期目标对齐审计属三期
+    determinism: deterministic
+    status: available
+  - id: workflows_source
+    entry: src/wishwright/runtime/workflows.py
+    scope: stages.yaml 单源读取（受限解析），阶段集合/前置与代码漂移即红
+    determinism: deterministic
+    status: available
+  - id: buck_calc
+    entry: src/wishwright/scaffold/buck.py
+    scope: Buck 确定性计算（占空比/最小电感/峰值与饱和裕量/分压反馈/纹波估算）；纯算术非仿真，技能 §4 引用
     determinism: deterministic
     status: available
 
@@ -80,9 +100,6 @@ eda_operations:               # 二期真机/离线工程操作契约（静态�
 scaffolds_planned:            # 复盘后按需建造（进化系统产出）
   - id: curve_array_geometry
     scope: 轮廓曲线/等弧长布点/朝向/封装碰撞（心形灯首个来源）
-    status: planned
-  - id: impact_analyzer
-    scope: ID 链图遍历影响分析（P8 核心）
     status: planned
   - id: context_slicer
     scope: 按工作包取证据子图

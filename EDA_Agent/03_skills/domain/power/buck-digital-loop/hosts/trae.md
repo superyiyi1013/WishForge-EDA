@@ -1,5 +1,6 @@
-# TRAE 规则片段（由 build/assemble.py 生成，勿手改）
+# TRAE 转接头（技能源码的一部分，随本体一起维护；不是 build/assemble.py 的生成物）
 # 本体见 03_skills/domain/power/buck-digital-loop/SKILL.md
+# 区分：EDA_Agent/hosts/ 才是装配线生成物（勿手改）；技能内 hosts/ 是平台转接头源码。
 
 paths:
   - "EDA_Agent/03_skills/domain/power/buck-digital-loop/**"

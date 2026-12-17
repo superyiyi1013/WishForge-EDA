@@ -1,4 +1,5 @@
 import _bootstrap  # noqa: F401
+import _helpers as H
 import tempfile
 import unittest
 from pathlib import Path
@@ -18,7 +19,7 @@ class TestInitGates(unittest.TestCase):
 
     def test_init_structure(self):
         board = init_project.init_board("b1", root=self.root, interaction="auto",
-                                        envelope={"cost_cap_cny": 2})
+                                        envelope=dict(H.ENV))
         for sub in ["baseline/requirement", "baseline/design", "baseline/decisions",
                     "evidence/research", "evidence/refs", "eda", "releases",
                     "tasks/b1-t1/stages", "tasks/b1-t1/build", "tasks/b1-t1/journal"]:
@@ -52,9 +53,10 @@ class TestInitGates(unittest.TestCase):
         self.assertFalse(ok)  # 缺设计锁+H4
 
     def test_envelope(self):
-        env = {"cost_cap_cny": 2, "max_layers": 4, "destructive_allowed": False}
-        self.assertTrue(gates.envelope_allows(env, {"cost_cny": 1, "layers": 2})[0])
-        self.assertFalse(gates.envelope_allows(env, {"cost_cny": 5})[0])
+        # 信封分账：板级成本（BOM）与模型调用成本各自上限（契约修正，检验意图不变）
+        env = dict(H.ENV)
+        self.assertTrue(gates.envelope_allows(env, {"board_cost_cny": 1, "layers": 2})[0])
+        self.assertFalse(gates.envelope_allows(env, {"board_cost_cny": 55})[0])
         self.assertFalse(gates.envelope_allows(env, {"layers": 6})[0])
         self.assertFalse(gates.envelope_allows(env, {"destructive": True})[0])
         self.assertFalse(gates.envelope_allows({}, {})[0])

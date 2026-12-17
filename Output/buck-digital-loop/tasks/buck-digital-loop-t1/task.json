@@ -5,7 +5,7 @@
   "goal": "Buck 数字闭环降压电源（静态 fixture 演示） 首版设计",
   "input_baseline_version": 0,
   "budget": {
-    "cost_cap_cny": 2.0
+    "model_cost_cap_cny": 2
   },
   "changes_ref": null
 }

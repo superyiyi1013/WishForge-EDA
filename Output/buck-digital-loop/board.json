@@ -7,8 +7,21 @@
   "eda_path": "eda/",
   "interaction": "auto",
   "envelope": {
-    "cost_cap_cny": 2.0,
+    "board_cost_cap_cny": 50,
+    "model_cost_cap_cny": 2,
     "max_layers": 4,
-    "destructive_allowed": false
+    "destructive_allowed": false,
+    "non_goals": [
+      "射频",
+      "高速串行",
+      "机械结构件",
+      "EMC预认证",
+      "量产DFT"
+    ],
+    "external_fetch": "ask",
+    "board_size_max_cm": {
+      "x_cm": 10,
+      "y_cm": 10
+    }
   }
 }

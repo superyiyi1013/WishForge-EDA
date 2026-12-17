@@ -1,0 +1,9 @@
+{
+  "_fixture": true,
+  "_note": "反例：方案级风险计算失败 → 必须阻断并回环 P2，不得冒充通过",
+  "verification_id": "V-BUCK-FAILED",
+  "risks": [
+    {"risk_id": "RK-RIPPLE", "result": "failed", "method": "calculation",
+     "conditions": "Vin 12.6V / Vout 5V / 2A；纹波估算超 30mVpp 目标"}
+  ]
+}

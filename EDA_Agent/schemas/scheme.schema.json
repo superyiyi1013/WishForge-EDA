@@ -1,0 +1,52 @@
+{
+  "$id": "scheme",
+  "type": "object",
+  "required": ["architecture"],
+  "properties": {
+    "architecture": {
+      "type": "object",
+      "required": ["modules", "budget"],
+      "properties": {
+        "modules": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["module_id", "function"],
+            "properties": {
+              "module_id": {"type": "string"},
+              "function": {"type": "string"},
+              "requirement_refs": {"type": "array", "items": {"type": "string"}}
+            }
+          }
+        },
+        "budget": {
+          "type": "object",
+          "required": ["power_w", "cost_cny", "area_cm2", "layers"],
+          "properties": {
+            "power_w": {"type": "number", "minimum": 0},
+            "cost_cny": {"type": "number", "minimum": 0},
+            "area_cm2": {"type": "number", "minimum": 0},
+            "layers": {"type": "integer", "minimum": 2},
+            "allocations": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["module_id"],
+                "properties": {
+                  "module_id": {"type": "string"},
+                  "cost_cny": {"type": "number", "minimum": 0},
+                  "power_w": {"type": "number", "minimum": 0},
+                  "area_cm2": {"type": "number", "minimum": 0}
+                }
+              }
+            }
+          }
+        },
+        "board_size_recommendation": {"type": "object"},
+        "route_choice": {"type": "string"}
+      }
+    },
+    "decision_refs": {"type": "array", "items": {"type": "string"}}
+  }
+}

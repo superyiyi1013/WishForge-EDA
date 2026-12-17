@@ -1,11 +1,11 @@
 {
   "$id": "work_package",
   "type": "object",
-  "required": ["wp_id", "task_id", "stage", "role", "goal", "input_versions", "skill", "expected_output", "budget_cap"],
+  "required": ["wp_id", "task_id", "stage", "role", "goal", "input_versions", "skill", "expected_output", "budget_cap", "requirement_refs"],
   "properties": {
     "wp_id": {"type": "string"},
     "task_id": {"type": "string"},
-    "stage": {"type": "string"},
+    "stage": {"type": "string", "enum": ["P0", "P1", "P2", "P3", "P4", "P5", "P6", "P7", "P8"]},
     "role": {"type": "string"},
     "goal": {"type": "string"},
     "input_versions": {"type": "object"},
@@ -13,6 +13,7 @@
     "skill": {"type": "string"},
     "skill_version": {"type": "string"},
     "expected_output": {"type": "string"},
-    "budget_cap": {"type": "object"}
+    "budget_cap": {"type": "object"},
+    "requirement_refs": {"type": "array", "items": {"type": "string"}}
   }
 }

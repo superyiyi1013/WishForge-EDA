@@ -1,0 +1,14 @@
+{
+  "_fixture": true,
+  "_note": "P3 结论修订 P2 方案：定向回环，方案锁重过 H2S 后版本+1，下游待重算",
+  "verification_id": "V-BUCK-REVISION",
+  "risks": [
+    {"risk_id": "RK-SIZE", "result": "passed", "method": "calculation",
+     "conditions": "电感尺寸估算完成，需提高 fsw 缩小电感"}
+  ],
+  "scheme_revision": {
+    "summary": "提高开关频率以减小电感尺寸，重算纹波与损耗",
+    "affected_decisions": ["D-TOPOLOGY"],
+    "evidence_refs": []
+  }
+}

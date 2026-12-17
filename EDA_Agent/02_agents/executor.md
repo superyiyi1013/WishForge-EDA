@@ -10,7 +10,8 @@
 批次计划、授权记录、基线快照、工程身份。
 
 ## 输出契约
-工具回执、对比结果、施工回执、检查记录、release 包。
+工具回执（receipt schema）、对比结果、施工回执、检查记录、release 包（manifest + saved 工程副本 + 制造文件）。
+发布提交 final_report（final_report schema）：checks 四态（passed/failed/not_executed/not_applicable）、acceptance_scope、saved_export（state+hash）。**saved-export 未通过不得发布，快照不得冒充交付（H5 脚本拒绝）。**
 
 ## 权限边界
 **唯一持有写工具入口**；写入前校验授权/目标工程/计划版本；认不准拒干。

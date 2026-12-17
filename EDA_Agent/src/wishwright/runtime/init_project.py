@@ -15,6 +15,9 @@ SUBDIRS = [
     "eda", "releases",
 ]
 TASK_SUBDIRS = ["stages", "build", "review", "journal"]
+# 全自动模式信封必备字段（00-codex §7.2）：板级成本与模型调用成本分账
+ENVELOPE_REQUIRED = ["board_cost_cap_cny", "model_cost_cap_cny", "max_layers",
+                     "destructive_allowed", "non_goals", "external_fetch"]
 
 
 def init_board(slug: str, mode: str = "new", task_id: str | None = None,
@@ -27,6 +30,10 @@ def init_board(slug: str, mode: str = "new", task_id: str | None = None,
         if not open_existing:
             raise FileExistsError(f"板目录已存在: {board}（显式 open_existing=True 打开，或另取 slug）")
         return board
+    if interaction == "auto":
+        missing = [k for k in ENVELOPE_REQUIRED if k not in (envelope or {})]
+        if missing:
+            raise ValueError(f"全自动模式授权信封字段不全: {missing}（补齐信封，或转交互模式）")
     for sub in SUBDIRS:
         (board / sub).mkdir(parents=True, exist_ok=True)
     for sub in ("eda", "releases", "evidence/research"):
@@ -42,7 +49,8 @@ def init_board(slug: str, mode: str = "new", task_id: str | None = None,
         raise ValueError(f"board.json 契约不过: {errs}")
     store.write_json(board / "board.json", board_obj)
     init_task(board, task_id, mode, goal=f"{name or slug} 首版设计",
-              input_baseline_version=0, budget={"cost_cap_cny": (envelope or {}).get("cost_cap_cny", 2.0)})
+              input_baseline_version=0,
+              budget={"model_cost_cap_cny": (envelope or {}).get("model_cost_cap_cny", 2.0)})
     return board
 
 

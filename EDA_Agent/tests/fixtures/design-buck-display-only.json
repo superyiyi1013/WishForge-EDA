@@ -3,7 +3,7 @@
   "_note": "反例：采样只进OLED显示，修正量未到达执行器 → 应定向退回（return_upstream）",
   "design_id": "DES-BUCK-C1-DISPLAY",
   "version": 1,
-  "requirement_refs": ["R-VIN", "R-VOUT", "R-IOUT", "R-LOOP", "R-PROT", "R-UI"],
+  "requirement_refs": ["R-VIN", "R-VOUT", "R-IOUT", "R-EFF", "R-RIPPLE", "R-PROT", "R-UI", "R-LOOP"],
   "decision_refs": ["D-TOPOLOGY", "D-SAMPLING", "D-CONTROL", "D-PROTECTION"],
   "architecture": {
     "modules": [{"module_id": "M-POWER"}, {"module_id": "M-SENSE"}, {"module_id": "M-UI"}],

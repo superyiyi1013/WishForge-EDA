@@ -1,4 +1,5 @@
 # 新建流程（首版主线：Buck 数字闭环）
+# 工作包必须挂需求 ID（P2–P6）；产物先提案后契约校验再过门合并；版本不匹配拒派。
 workflow: pcb-new
 mode: new
 stages_order: [P0, P1, P2, P3, P4, P5, P6, P7]
@@ -21,7 +22,7 @@ work_packages:
     role: system-design
     skill: domain/power/buck-digital-loop
     inputs: [requirement_lock, evidence_slice]
-    output_schema: design
+    output_schema: scheme
     gate: H2S
     merge_to: baseline/design
   P3:
@@ -37,6 +38,7 @@ work_packages:
     inputs: [scheme_lock, device_evidence]
     output_schema: design
     work_unit: per_module
+    gate: H4
     merge_to: baseline/design
   P5:
     role: schematic
@@ -54,7 +56,7 @@ work_packages:
     role: executor
     skill: common/result-grading
     inputs: [project, check_evidence]
-    output_schema: receipt
+    output_schema: final_report
     gate: H5
     merge_to: releases
 

@@ -1,0 +1,9 @@
+{
+  "_fixture": true,
+  "_note": "反例：仿真类结论缺人工签认 → 阻断，任何模式不自动豁免",
+  "verification_id": "V-BUCK-SIM-NOSIGN",
+  "risks": [
+    {"risk_id": "RK-STARTUP", "result": "passed", "method": "simulation",
+     "conditions": "软启动时序仿真（占位，静态期未执行）"}
+  ]
+}

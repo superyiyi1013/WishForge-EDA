@@ -1,7 +1,18 @@
 {
+  "status": "merged",
   "version": 1,
   "hash": "c1d8014b189a0a339c1430d962f133de4f8e3708a840bc6f09dec35fb7ba6619",
   "metric_ids": [
+    "R-VIN",
+    "R-VOUT",
+    "R-IOUT",
+    "R-EFF",
+    "R-RIPPLE",
+    "R-PROT",
+    "R-UI",
+    "R-LOOP"
+  ],
+  "must_ids": [
     "R-VIN",
     "R-VOUT",
     "R-IOUT",

@@ -13,7 +13,7 @@
 - 例外事件（冲突 / 分支 / 无法归类返工）
 
 ## 输出契约
-- 工作包单（work_package schema）：任务ID、角色、目标、输入版本、允许读取切片、技能版本、期望输出、预算上限
+- 工作包单（work_package schema）：任务ID、角色、目标、输入版本、允许读取切片、技能版本、期望输出、预算上限、**服务的需求 ID（P2–P6 必填，偏航防护）**
 - 状态变更、阻塞原因
 - 集中确认单（confirmation schema）：每问带推荐值/默认值/影响/不答后果
 
@@ -29,4 +29,4 @@
 common/requirement-clarify、common/handoff、common/result-grading
 
 ## 工具白名单
-runtime/dispatch、runtime/state、runtime/budget、checks/gates
+runtime/dispatch、runtime/state、runtime/budget、runtime/watchdog、checks/gates、checks/impact

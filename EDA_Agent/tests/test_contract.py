@@ -26,8 +26,10 @@ class TestContract(unittest.TestCase):
 
     def test_nested_items(self):
         schema = contract.load_schema("requirement")
+        # 契约强化：假设标记为必填（P1 退出判据 every_metric_has_id_source_assumption）
         obj = {"requirement_id": "r", "version": 1,
-               "metrics": [{"id": "R-1", "text": "t", "kind": "must", "source": "s"}]}
+               "metrics": [{"id": "R-1", "text": "t", "kind": "must", "source": "s",
+                            "assumption": False}]}
         self.assertEqual(contract.validate(obj, schema), [])
         bad = {"requirement_id": "r", "version": 1, "metrics": [{"id": "R-1"}]}
         self.assertTrue(contract.validate(bad, schema))

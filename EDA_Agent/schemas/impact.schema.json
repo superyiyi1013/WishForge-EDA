@@ -1,0 +1,21 @@
+{
+  "$id": "impact",
+  "type": "object",
+  "required": ["changed_ids", "affected", "stages"],
+  "properties": {
+    "changed_ids": {"type": "array", "items": {"type": "string"}},
+    "affected": {
+      "type": "object",
+      "required": ["requirements", "decisions", "modules", "nets", "devices"],
+      "properties": {
+        "requirements": {"type": "array", "items": {"type": "string"}},
+        "decisions": {"type": "array", "items": {"type": "string"}},
+        "modules": {"type": "array", "items": {"type": "string"}},
+        "nets": {"type": "array", "items": {"type": "string"}},
+        "devices": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "stages": {"type": "array", "items": {"type": "string"}},
+    "errors": {"type": "array", "items": {"type": "string"}}
+  }
+}

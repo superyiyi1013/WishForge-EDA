@@ -3,7 +3,7 @@
   "_note": "反例：控制链完整但 U1 缺官方库标识与证据 → 只派查证补证据（verify_gap）",
   "design_id": "DES-BUCK-C1-NOEVID",
   "version": 1,
-  "requirement_refs": ["R-VIN", "R-VOUT", "R-IOUT", "R-LOOP", "R-PROT", "R-UI"],
+  "requirement_refs": ["R-VIN", "R-VOUT", "R-IOUT", "R-EFF", "R-RIPPLE", "R-PROT", "R-UI", "R-LOOP"],
   "decision_refs": ["D-TOPOLOGY", "D-SAMPLING", "D-CONTROL", "D-PROTECTION"],
   "architecture": {
     "modules": [{"module_id": "M-POWER"}, {"module_id": "M-SENSE"}, {"module_id": "M-CONTROL"}, {"module_id": "M-PROT"}],
