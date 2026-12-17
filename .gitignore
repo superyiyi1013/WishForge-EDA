@@ -19,3 +19,7 @@ node_modules/
 # 编辑器
 .vscode/
 .idea/
+
+# 官方技能上游只读克隆（自带 .git，不纳入本仓版本管理，按上游可复现）
+EDA_Agent/03_skills/easyeda-cli-skill/
+EDA_Agent/03_skills/easyeda-eprj3-skill/
