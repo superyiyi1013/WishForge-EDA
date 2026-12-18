@@ -6,10 +6,11 @@
 from pathlib import Path
 
 from ..artifacts import store
+from .. import layout
 
 
 def _load_decisions(board: Path) -> list:
-    ddir = board / "baseline" / "decisions"
+    ddir = board / layout.DEC
     out = []
     if ddir.exists():
         for p in sorted(ddir.glob("*.json")):
@@ -19,9 +20,9 @@ def _load_decisions(board: Path) -> list:
 
 def analyze(board: Path, changed_ids: list[str]) -> dict:
     decisions = _load_decisions(board)
-    design_path = board / "baseline" / "design" / "design.json"
+    design_path = board / layout.DESIGN / "design.json"
     design = store.read_json(design_path) if design_path.exists() else {}
-    req_lock_path = board / "baseline" / "requirement" / "requirement-lock.json"
+    req_lock_path = board / layout.REQ / "requirement-lock.json"
     req_ids = set((store.read_json(req_lock_path) if req_lock_path.exists() else {}).get("metric_ids", []))
     dec_by_id = {d["decision_id"]: d for d in decisions}
     known = req_ids | set(dec_by_id)

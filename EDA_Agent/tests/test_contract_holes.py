@@ -9,6 +9,7 @@ import unittest
 from pathlib import Path
 
 from wishwright.artifacts import store
+from wishwright import layout
 from wishwright.checks import contract, gates
 from wishwright.runtime import dispatch
 
@@ -96,7 +97,7 @@ class TestContractHoles(unittest.TestCase):
     def test_decision_requirement_ref_integrity(self):
         bad = store.read_json(H.FIX / "decisions-buck.json")[0]
         bad["requirement_refs"] = ["R-GHOST"]
-        store.write_json(self.board / "baseline" / "decisions" / "D-TOPOLOGY.json", bad)
+        store.write_json(self.board / layout.DEC / "D-TOPOLOGY.json", bad)
         out = self._accept(H.complete_design())
         self.assertEqual(out["status"], "return_upstream")
         self.assertTrue(any("R-GHOST" in e for e in out.get("id_chain_errors", [])))

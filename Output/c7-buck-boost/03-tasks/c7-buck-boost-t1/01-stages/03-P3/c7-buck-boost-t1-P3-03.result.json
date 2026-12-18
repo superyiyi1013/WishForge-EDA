@@ -2,10 +2,10 @@
   "wp_id": "c7-buck-boost-t1-P3-03",
   "status": "pass",
   "artifacts": [
-    "tasks/c7-buck-boost-t1/stages/P3/verification.json",
-    "tasks/c7-buck-boost-t1/stages/P3/verification-calc.json",
-    "tasks/c7-buck-boost-t1/stages/P3/run_verification.py",
-    "tasks/c7-buck-boost-t1/stages/P3/diag_boost.py"
+    "03-tasks/c7-buck-boost-t1/01-stages/03-P3/verification.json",
+    "03-tasks/c7-buck-boost-t1/01-stages/03-P3/verification-calc.json",
+    "03-tasks/c7-buck-boost-t1/01-stages/03-P3/run_verification.py",
+    "03-tasks/c7-buck-boost-t1/01-stages/03-P3/diag_boost.py"
   ],
   "evidence_refs": [
     "E-DS-SC8815",

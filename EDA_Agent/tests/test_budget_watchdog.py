@@ -10,6 +10,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from wishwright.artifacts import store
+from wishwright import layout
 from wishwright.checks import gates
 from wishwright.runtime import budget, dispatch, state as st, watchdog
 
@@ -65,7 +66,7 @@ class TestWatchdog(unittest.TestCase):
         s = st.load_state(self.board, self.task)
         old = (datetime.now(timezone.utc) - timedelta(hours=2)).isoformat(timespec="seconds")
         s["heartbeat"] = old
-        store.write_json(self.board / "tasks" / self.task / "state.json", s)
+        store.write_json(layout.state_file(self.board, self.task), s)
         out = watchdog.assess(self.board, self.task, timeout_s=900)
         self.assertTrue(out["stalled"])
 

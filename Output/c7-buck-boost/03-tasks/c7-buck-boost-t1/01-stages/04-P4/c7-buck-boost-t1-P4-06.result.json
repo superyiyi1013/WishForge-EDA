@@ -1,10 +1,10 @@
 {
-  "wp_id": "c7-buck-boost-t1-P4-05",
+  "wp_id": "c7-buck-boost-t1-P4-06",
   "status": "pass",
   "artifacts": [
-    "tasks/c7-buck-boost-t1/stages/P4/design.json",
-    "tasks/c7-buck-boost-t1/stages/P4/module_design.md",
-    "tasks/c7-buck-boost-t1/stages/P4/bom_draft.json"
+    "03-tasks/c7-buck-boost-t1/01-stages/04-P4/design.json",
+    "03-tasks/c7-buck-boost-t1/01-stages/04-P4/module_design.md",
+    "03-tasks/c7-buck-boost-t1/01-stages/04-P4/bom_draft.json"
   ],
   "evidence_refs": [
     "E-LIB-SC8815",
@@ -12,7 +12,8 @@
     "E-PASSIVE",
     "E-DS-SC8815-APP",
     "E-DS-MP1584-NRFND",
-    "F-04"
+    "F-04",
+    "F-05"
   ],
   "unresolved": [
     "FREQ_SET档位/DIS_ShortFoldBack位地址/FB内部模式脚处理待完整寄存器表逐位核对",
@@ -21,5 +22,5 @@
     "完整固件源码与实物联调属后续阶段"
   ],
   "next_suggestion": "P5原理图施工：按design.json期望网表真机build，读回零差校验",
-  "cost_cny": 0.6
+  "cost_cny": 0.3
 }

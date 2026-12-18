@@ -1,13 +1,13 @@
 {
   "task_id": "c7-buck-boost-t1",
-  "stage": "P4",
-  "status": "done",
+  "stage": "P5",
+  "status": "running",
   "work_packages": [
     {
       "wp_id": "c7-buck-boost-t1-P1-01",
       "stage": "P1",
       "role": "requirements",
-      "path": "tasks/c7-buck-boost-t1/stages/P1/c7-buck-boost-t1-P1-01.wp.json",
+      "path": "03-tasks/c7-buck-boost-t1/01-stages/01-P1/c7-buck-boost-t1-P1-01.wp.json",
       "status": "pass",
       "input_versions": {},
       "requirement_refs": []
@@ -16,7 +16,7 @@
       "wp_id": "c7-buck-boost-t1-P2-02",
       "stage": "P2",
       "role": "system-design",
-      "path": "tasks/c7-buck-boost-t1/stages/P2/c7-buck-boost-t1-P2-02.wp.json",
+      "path": "03-tasks/c7-buck-boost-t1/01-stages/02-P2/c7-buck-boost-t1-P2-02.wp.json",
       "status": "pass",
       "input_versions": {},
       "requirement_refs": [
@@ -42,7 +42,7 @@
       "wp_id": "c7-buck-boost-t1-P3-03",
       "stage": "P3",
       "role": "simulation",
-      "path": "tasks/c7-buck-boost-t1/stages/P3/c7-buck-boost-t1-P3-03.wp.json",
+      "path": "03-tasks/c7-buck-boost-t1/01-stages/03-P3/c7-buck-boost-t1-P3-03.wp.json",
       "status": "stale",
       "input_versions": {
         "scheme": 1
@@ -58,7 +58,7 @@
       "wp_id": "c7-buck-boost-t1-P3-04",
       "stage": "P3",
       "role": "simulation",
-      "path": "tasks/c7-buck-boost-t1/stages/P3/c7-buck-boost-t1-P3-04.wp.json",
+      "path": "03-tasks/c7-buck-boost-t1/01-stages/03-P3/c7-buck-boost-t1-P3-04.wp.json",
       "status": "pass",
       "input_versions": {
         "scheme": 2
@@ -74,7 +74,7 @@
       "wp_id": "c7-buck-boost-t1-P4-05",
       "stage": "P4",
       "role": "hardware-design",
-      "path": "tasks/c7-buck-boost-t1/stages/P4/c7-buck-boost-t1-P4-05.wp.json",
+      "path": "03-tasks/c7-buck-boost-t1/01-stages/04-P4/c7-buck-boost-t1-P4-05.wp.json",
       "status": "return_upstream",
       "input_versions": {
         "scheme": 2,
@@ -103,11 +103,40 @@
       "wp_id": "c7-buck-boost-t1-P4-06",
       "stage": "P4",
       "role": "hardware-design",
-      "path": "tasks/c7-buck-boost-t1/stages/P4/c7-buck-boost-t1-P4-06.wp.json",
+      "path": "03-tasks/c7-buck-boost-t1/01-stages/04-P4/c7-buck-boost-t1-P4-06.wp.json",
       "status": "pass",
       "input_versions": {
         "scheme": 2,
         "requirement": 1
+      },
+      "requirement_refs": [
+        "R-VIN",
+        "R-VOUT",
+        "R-STEP",
+        "R-POUT",
+        "R-MODE",
+        "R-OLED",
+        "R-KEY",
+        "R-ILIM",
+        "R-EFF",
+        "R-RIPPLE",
+        "R-OCP",
+        "R-OVP",
+        "R-SCP",
+        "R-OTP",
+        "R-IIN",
+        "R-CONN"
+      ]
+    },
+    {
+      "wp_id": "c7-buck-boost-t1-P5-07",
+      "stage": "P5",
+      "role": "schematic",
+      "path": "03-tasks/c7-buck-boost-t1/01-stages/05-P5/c7-buck-boost-t1-P5-07.wp.json",
+      "status": "pending",
+      "input_versions": {
+        "design": 1,
+        "scheme": 2
       },
       "requirement_refs": [
         "R-VIN",
@@ -135,7 +164,7 @@
       "at": "2026-12-18T06:35:57+00:00",
       "data": {
         "status": "pass",
-        "result": "tasks/c7-buck-boost-t1/stages/P1/c7-buck-boost-t1-P1-01.result.json"
+        "result": "03-tasks/c7-buck-boost-t1/01-stages/01-P1/c7-buck-boost-t1-P1-01.result.json"
       }
     },
     {
@@ -143,7 +172,7 @@
       "at": "2026-12-18T06:41:15+00:00",
       "data": {
         "status": "pass",
-        "result": "tasks/c7-buck-boost-t1/stages/P2/c7-buck-boost-t1-P2-02.result.json"
+        "result": "03-tasks/c7-buck-boost-t1/01-stages/02-P2/c7-buck-boost-t1-P2-02.result.json"
       }
     },
     {
@@ -151,7 +180,7 @@
       "at": "2026-12-18T06:49:29+00:00",
       "data": {
         "status": "pass",
-        "result": "tasks/c7-buck-boost-t1/stages/P3/c7-buck-boost-t1-P3-03.result.json"
+        "result": "03-tasks/c7-buck-boost-t1/01-stages/03-P3/c7-buck-boost-t1-P3-03.result.json"
       }
     },
     {
@@ -159,7 +188,7 @@
       "at": "2026-12-18T07:02:49+00:00",
       "data": {
         "status": "pass",
-        "result": "tasks/c7-buck-boost-t1/stages/P3/c7-buck-boost-t1-P3-04.result.json"
+        "result": "03-tasks/c7-buck-boost-t1/01-stages/03-P3/c7-buck-boost-t1-P3-04.result.json"
       }
     },
     {
@@ -167,7 +196,7 @@
       "at": "2026-12-18T07:07:31+00:00",
       "data": {
         "status": "return_upstream",
-        "result": "tasks/c7-buck-boost-t1/stages/P4/c7-buck-boost-t1-P4-05.result.json"
+        "result": "03-tasks/c7-buck-boost-t1/01-stages/04-P4/c7-buck-boost-t1-P4-05.result.json"
       }
     },
     {
@@ -175,7 +204,7 @@
       "at": "2026-12-18T07:08:36+00:00",
       "data": {
         "status": "pass",
-        "result": "tasks/c7-buck-boost-t1/stages/P4/c7-buck-boost-t1-P4-06.result.json"
+        "result": "03-tasks/c7-buck-boost-t1/01-stages/04-P4/c7-buck-boost-t1-P4-06.result.json"
       }
     }
   ],
@@ -183,6 +212,6 @@
   "stale": [
     "c7-buck-boost-t1-P3-03"
   ],
-  "heartbeat": "2026-12-18T07:08:36+00:00",
-  "next_action": "下一工作包"
+  "heartbeat": "2026-12-18T07:26:01+00:00",
+  "next_action": "执行 c7-buck-boost-t1-P5-07"
 }

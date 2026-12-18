@@ -8,6 +8,7 @@ from pathlib import Path
 
 from ..artifacts import store
 from ..checks import gates
+from .. import layout
 from . import budget
 
 
@@ -22,11 +23,11 @@ def _age_seconds(iso: str) -> float:
 
 
 def assess(board: Path, task_id: str, timeout_s: int = 900) -> dict:
-    state = store.read_json(board / "tasks" / task_id / "state.json")
+    state = store.read_json(layout.state_file(board, task_id))
     stalled = _age_seconds(state.get("heartbeat", "")) > timeout_s
 
     spinning = False
-    ledger = board / "tasks" / task_id / "journal" / "budget.jsonl"
+    ledger = layout.task_dir(board, task_id) / layout.JOURNAL / "budget.jsonl"
     if ledger.exists():
         import json
         seen: dict = {}

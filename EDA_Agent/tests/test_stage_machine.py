@@ -90,7 +90,7 @@ class TestStageMachine(unittest.TestCase):
             H.result(wp["wp_id"], stage="../../evil"),
             design=H.complete_design(), merge_gate="H4", envelope=H.ENV, auto=True)
         self.assertTrue(out["accepted"])
-        self.assertIn("stages/P4", out["result_path"].replace("\\", "/"))
+        self.assertIn("01-stages/04-P4", out["result_path"].replace("\\", "/"))
         self.assertFalse(any(self.board.rglob("evil*")))
 
     def test_late_accept_no_stage_regression(self):

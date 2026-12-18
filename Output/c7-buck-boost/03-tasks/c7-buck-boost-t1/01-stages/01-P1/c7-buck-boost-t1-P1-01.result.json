@@ -2,9 +2,9 @@
   "wp_id": "c7-buck-boost-t1-P1-01",
   "status": "pass",
   "artifacts": [
-    "tasks/c7-buck-boost-t1/stages/P1/requirement.json",
-    "baseline/requirement/requirement.md",
-    "baseline/requirement/questions.json"
+    "03-tasks/c7-buck-boost-t1/01-stages/01-P1/requirement.json",
+    "01-baseline/01-requirement/requirement.md",
+    "01-baseline/01-requirement/questions.json"
   ],
   "evidence_refs": [
     "E-WISH-01"

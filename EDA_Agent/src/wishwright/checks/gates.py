@@ -9,6 +9,8 @@ baseline 是唯一真相：任务运行时只读，合并只发生在过门时�
 """
 from pathlib import Path
 
+from .. import layout
+
 from ..artifacts import store
 from ..paths import rel_to_board
 from ..checks import contract
@@ -18,26 +20,26 @@ KNOWN_STAGES = set(workflows.load_stages()["stages"])
 
 
 def _baseline(board: Path) -> Path:
-    return board / "baseline"
+    return board / layout.BASELINE
 
 
 def requirement_lock(board: Path):
-    p = _baseline(board) / "requirement" / "requirement-lock.json"
+    p = board / layout.REQ / "requirement-lock.json"
     return store.read_json(p) if p.exists() else None
 
 
 def scheme_lock(board: Path):
-    p = _baseline(board) / "design" / "scheme-lock.json"
+    p = board / layout.SCHEME / "scheme-lock.json"
     return store.read_json(p) if p.exists() else None
 
 
 def design_lock(board: Path):
-    p = _baseline(board) / "design" / "design-lock.json"
+    p = board / layout.DESIGN / "design-lock.json"
     return store.read_json(p) if p.exists() else None
 
 
 def authorization(board: Path):
-    p = _baseline(board) / "design" / "authorization.json"
+    p = board / layout.DESIGN / "authorization.json"
     return store.read_json(p) if p.exists() else None
 
 
@@ -48,9 +50,9 @@ def _confirmation(gate: str, questions: list) -> dict:
 def _mark_stale_downstream(board: Path, new_scheme_version: int) -> list:
     """方案锁版本递增 → 依赖旧版本的下游工作包标记待重算（§5.3 仿真回环）。"""
     from ..runtime import state as st
-    b = store.read_json(board / "board.json")
+    b = store.read_json(layout.board_file(board))
     task_id = b.get("active_task")
-    if not task_id or not (board / "tasks" / task_id / "state.json").exists():
+    if not task_id or not layout.state_file(board, task_id).exists():
         return []
     state = st.load_state(board, task_id)
     marked = []
@@ -86,7 +88,7 @@ def h1(board: Path, requirement: dict, auto: bool = False, answers=None) -> dict
              "recommendation": "按 requirement.json 推荐值落定",
              "default": "推荐值落定并逐条记录假设",
              "impact": "冻结后方案与电路据此展开，改动需重过 H1"}])}
-    req_dir = _baseline(board) / "requirement"
+    req_dir = board / layout.REQ
     store.write_json(req_dir / "requirement.json", requirement)
     lock = {
         "status": "merged",
@@ -132,7 +134,7 @@ def h2s(board: Path, scheme: dict, auto: bool = False, answers=None) -> dict:
              "recommendation": str(arch.get("board_size_recommendation", {})),
              "default": "推荐值落定并记录假设",
              "impact": "方案锁版本递增，依赖旧版本的下游工作包待重算"}])}
-    des_dir = _baseline(board) / "design"
+    des_dir = board / layout.SCHEME
     store.write_json(des_dir / "architecture.json", arch)
     prev = scheme_lock(board)
     version = (prev["version"] + 1) if prev else 1
@@ -170,7 +172,7 @@ def h4(board: Path, design: dict, envelope: dict | None = None, auto: bool = Fal
              "recommendation": f"scope={scope}，破坏性动作默认禁止",
              "default": "不写入",
              "impact": "H4 是唯一 EDA 写入授权点，授权后执行器方可施工"}])}
-    des_dir = _baseline(board) / "design"
+    des_dir = board / layout.DESIGN
     store.write_json(des_dir / "design.json", design)
     lock = {"version": design.get("version", 1), "hash": store.sha256_file(des_dir / "design.json"),
             "requirement_hash": req.get("hash"), "scheme_version": sch.get("version")}
@@ -191,7 +193,7 @@ def h2r(board: Path, request: dict, answers=None) -> dict:
              "recommendation": "人工确认来源合法性与许可条款",
              "default": "不获取",
              "impact": "登录/许可不自动豁免，未确认不得抓取"}])}
-    refs = board / "evidence" / "refs"
+    refs = board / layout.REFS
     n = len(list(refs.glob("H2R-*.json"))) + 1
     rec = {"status": "approved", "gate": "H2R", "request": request,
            "answers": answers, "authorized_scope": "reference_only"}
@@ -221,9 +223,9 @@ def h5(board: Path, release_dir: Path, report: dict, auto: bool = False, answers
              "recommendation": report.get("acceptance_scope", ""),
              "default": "不发布",
              "impact": "发布后基线指针前移，旧 release 保留可回看"}])}
-    board_json = store.read_json(board / "board.json")
+    board_json = store.read_json(layout.board_file(board))
     board_json["baseline_version"] = board_json.get("baseline_version", 0) + 1
-    store.write_json(board / "board.json", board_json)
+    store.write_json(layout.board_file(board), board_json)
     rec = {"status": "merged", "gate": "H5", "release": rel_to_board(release_dir, board),
            "report": report, "baseline_version": board_json["baseline_version"]}
     store.write_json(_baseline(board) / "release-pointer.json", rec)
@@ -265,7 +267,7 @@ def check_prereq(board: Path, stage: str, state=None, input_versions=None) -> tu
         if not _stage_passed(state, "P5") or not _stage_passed(state, "P6"):
             return False, "缺 P5/P6 通过记录，拒派交付"
     if stage == "P8":
-        b = store.read_json(board / "board.json")
+        b = store.read_json(layout.board_file(board))
         if b.get("baseline_version", 0) < 1 or not (_baseline(board) / "release-pointer.json").exists():
             return False, "缺已发布 release，拒派改版"
     return True, ""

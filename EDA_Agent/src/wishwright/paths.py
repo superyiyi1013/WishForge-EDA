@@ -15,7 +15,8 @@ def board_dir(slug: str, root: Path | None = None) -> Path:
 
 
 def task_dir(board: Path, task_id: str) -> Path:
-    return board / "tasks" / task_id
+    from . import layout
+    return layout.task_dir(board, task_id)
 
 
 def rel_to_board(path: Path, board: Path) -> str:

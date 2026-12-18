@@ -8,6 +8,7 @@ from pathlib import Path
 
 from .artifacts import store
 from .checks import gates
+from . import layout
 from .paths import AGENT_ROOT
 from .runtime import dispatch, init_project, state as st
 
@@ -16,9 +17,9 @@ FIX = AGENT_ROOT / "tests" / "fixtures"
 
 def _seed_baseline(board: Path):
     for d in store.read_json(FIX / "decisions-buck.json"):
-        store.write_json(board / "baseline" / "decisions" / f"{d['decision_id']}.json", d)
+        store.write_json(board / layout.DEC / f"{d['decision_id']}.json", d)
     for e in store.read_json(FIX / "evidence-buck.json"):
-        store.write_json(board / "evidence" / "refs" / f"{e['evidence_id']}.json", e)
+        store.write_json(board / layout.REFS / f"{e['evidence_id']}.json", e)
 
 
 def run_demo(verbose: bool = True) -> dict:

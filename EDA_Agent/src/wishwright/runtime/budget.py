@@ -5,10 +5,11 @@ from pathlib import Path
 
 from ..artifacts import store
 from ..paths import task_dir
+from .. import layout
 
 
 def _ledger(board: Path, task_id: str) -> Path:
-    return task_dir(board, task_id) / "journal" / "budget.jsonl"
+    return task_dir(board, task_id) / layout.JOURNAL / "budget.jsonl"
 
 
 def input_hash(payload) -> str:

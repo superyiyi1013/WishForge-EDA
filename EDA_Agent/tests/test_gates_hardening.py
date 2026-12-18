@@ -9,6 +9,7 @@ import unittest
 from pathlib import Path
 
 from wishwright.artifacts import store
+from wishwright import layout
 from wishwright.checks import gates
 from wishwright.runtime import init_project
 
@@ -131,14 +132,14 @@ class TestGatesHardening(unittest.TestCase):
         H.seed(self.board)
         out = gates.h5(self.board, self._release(), self._report("not_executed"), auto=True)
         self.assertEqual(out["status"], "rejected")
-        self.assertEqual(store.read_json(self.board / "board.json")["baseline_version"], 0)
+        self.assertEqual(store.read_json(layout.board_file(self.board))["baseline_version"], 0)
 
     def test_h5_merges_with_honest_release(self):
         H.seed(self.board)
         out = gates.h5(self.board, self._release(), self._report(), auto=True)
         self.assertEqual(out["status"], "merged")
-        self.assertEqual(store.read_json(self.board / "board.json")["baseline_version"], 1)
-        self.assertTrue((self.board / "baseline" / "release-pointer.json").exists())
+        self.assertEqual(store.read_json(layout.board_file(self.board))["baseline_version"], 1)
+        self.assertTrue((self.board / layout.BASELINE / "release-pointer.json").exists())
 
     # ---- P0：全自动信封字段齐全，否则拒建 ----
     def test_init_auto_requires_complete_envelope(self):
@@ -148,7 +149,7 @@ class TestGatesHardening(unittest.TestCase):
             init_project.init_board("bx", root=self.root, interaction="auto",
                                     envelope={"board_cost_cap_cny": 50})
         b = init_project.init_board("bok", root=self.root, interaction="interactive")
-        self.assertTrue((b / "board.json").exists())
+        self.assertTrue((b / layout.BOARD_FILE).exists())
 
     # ---- 信封：板级成本/尺寸/外部获取 ----
     def test_envelope_external_fetch_never_auto(self):

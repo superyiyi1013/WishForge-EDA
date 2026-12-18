@@ -2,12 +2,12 @@
   "wp_id": "c7-buck-boost-t1-P2-02",
   "status": "pass",
   "artifacts": [
-    "tasks/c7-buck-boost-t1/stages/P2/scheme.json",
-    "baseline/decisions/D-TOPOLOGY.json",
-    "baseline/decisions/D-CONTROL.json",
-    "baseline/decisions/D-SENSING.json",
-    "baseline/decisions/D-PROTECTION.json",
-    "baseline/decisions/D-AUXPOWER.json"
+    "03-tasks/c7-buck-boost-t1/01-stages/02-P2/scheme.json",
+    "01-baseline/02-decisions/D-TOPOLOGY.json",
+    "01-baseline/02-decisions/D-CONTROL.json",
+    "01-baseline/02-decisions/D-SENSING.json",
+    "01-baseline/02-decisions/D-PROTECTION.json",
+    "01-baseline/02-decisions/D-AUXPOWER.json"
   ],
   "evidence_refs": [
     "E-WISH-01",

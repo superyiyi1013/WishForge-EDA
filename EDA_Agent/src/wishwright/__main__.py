@@ -12,6 +12,7 @@ from pathlib import Path
 
 from .artifacts import store
 from .checks import gates, impact
+from . import layout
 from .paths import board_dir
 from .runtime import dispatch, init_project, state as st, watchdog
 
@@ -36,7 +37,7 @@ def cmd_init(args):
 
 def cmd_status(args):
     board = _board(args)
-    b = store.read_json(board / "board.json")
+    b = store.read_json(layout.board_file(board))
     task_id = args.task or b["active_task"]
     s = st.load_state(board, task_id)
     print(json.dumps({"board": b, "state": s}, ensure_ascii=False, indent=2))
@@ -44,7 +45,7 @@ def cmd_status(args):
 
 def cmd_resume(args):
     board = _board(args)
-    b = store.read_json(board / "board.json")
+    b = store.read_json(layout.board_file(board))
     task_id = args.task or b["active_task"]
     print(json.dumps(st.resume(board, task_id), ensure_ascii=False, indent=2))
 
@@ -76,7 +77,7 @@ def cmd_gate(args):
 
 def cmd_dispatch(args):
     board = _board(args)
-    b = store.read_json(board / "board.json")
+    b = store.read_json(layout.board_file(board))
     task_id = args.task or b["active_task"]
     iv = json.loads(args.input_versions) if args.input_versions else {}
     refs = json.loads(args.requirement_refs) if args.requirement_refs else None
@@ -87,7 +88,7 @@ def cmd_dispatch(args):
 
 def cmd_accept(args):
     board = _board(args)
-    b = store.read_json(board / "board.json")
+    b = store.read_json(layout.board_file(board))
     task_id = args.task or b["active_task"]
     result = store.read_json(Path(args.result))
     design = store.read_json(Path(args.design)) if args.design else None
@@ -106,7 +107,7 @@ def cmd_impact(args):
 
 def cmd_watchdog(args):
     board = _board(args)
-    b = store.read_json(board / "board.json")
+    b = store.read_json(layout.board_file(board))
     task_id = args.task or b["active_task"]
     out = watchdog.assess(board, task_id, timeout_s=args.timeout)
     print(json.dumps(out, ensure_ascii=False, indent=2))

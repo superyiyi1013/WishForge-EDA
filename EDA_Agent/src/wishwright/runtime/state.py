@@ -4,6 +4,7 @@ from pathlib import Path
 
 from ..artifacts import store
 from ..paths import task_dir
+from .. import layout
 
 
 def _now() -> str:
@@ -17,12 +18,12 @@ def init_state(task_id: str, stage: str = "P0") -> dict:
 
 
 def load_state(board: Path, task_id: str) -> dict:
-    return store.read_json(task_dir(board, task_id) / "state.json")
+    return store.read_json(layout.state_file(board, task_id))
 
 
 def save_state(board: Path, task_id: str, state: dict) -> Path:
     state["heartbeat"] = _now()
-    return store.write_json(task_dir(board, task_id) / "state.json", state)
+    return store.write_json(layout.state_file(board, task_id), state)
 
 
 def transition(state: dict, stage: str, status: str, next_action=None, blocked_reason=None) -> dict:

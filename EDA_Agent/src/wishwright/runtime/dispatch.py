@@ -14,6 +14,7 @@ from pathlib import Path
 from ..artifacts import store
 from ..checks import contract, design_check, gates, id_chain
 from ..paths import AGENT_ROOT, rel_to_board, task_dir
+from .. import layout
 from . import budget, state as st
 
 ROLE_IDS = {p.stem for p in (AGENT_ROOT / "02_agents").glob("*.md")}
@@ -71,7 +72,7 @@ def make_wp(board: Path, task_id: str, stage: str, role: str, goal: str,
         bad = [r for r in requirement_refs if r not in set(req.get("metric_ids", []))]
         if bad:
             return refuse(f"工作包需求引用不存在: {bad}")
-    task = store.read_json(task_dir(board, task_id) / "task.json")
+    task = store.read_json(task_dir(board, task_id) / layout.TASK_FILE)
     cap = (task.get("budget") or {}).get("model_cost_cap_cny", float("inf"))
     if budget.spent(board, task_id) >= cap:
         return refuse("预算耗尽：停止付费派工，脚本与本地样例继续")
@@ -90,7 +91,7 @@ def make_wp(board: Path, task_id: str, stage: str, role: str, goal: str,
     errs = contract.validate(wp, contract.load_schema("work_package"))
     if errs:
         raise ValueError(f"工作包契约不过: {errs}")
-    wp_path = task_dir(board, task_id) / "stages" / stage / f"{wp_id}.wp.json"
+    wp_path = layout.stage_dir(board, task_id, stage) / f"{wp_id}.wp.json"
     store.write_json(wp_path, wp)
     state["work_packages"].append({"wp_id": wp_id, "stage": stage, "role": role,
                                    "path": rel_to_board(wp_path, board), "status": "pending",
@@ -137,7 +138,7 @@ def _check_build_plan(board: Path, artifact: dict) -> dict:
     if pa.get("gate") != "H4" or pa.get("design_version") != dl["version"]:
         return {"status": "return_upstream",
                 "gap": {"field": "authorization", "reason": "批次计划授权记录与 H4 不符"}}
-    design = store.read_json(board / "baseline" / "design" / "design.json")
+    design = store.read_json(board / layout.DESIGN / "design.json")
     nets = {n.get("net") for n in design.get("expected_netlist", []) if isinstance(n, dict)}
     bad = [n for b in artifact.get("batches", []) for n in b.get("expected_nets", []) if n not in nets]
     if bad:
@@ -230,7 +231,7 @@ def accept_result(board: Path, task_id: str, wp_id: str, result: dict,
         elif merge_gate == "H4" and expected == "design":
             g = gates.h4(board, artifact, envelope=envelope, auto=auto, answers=answers)
         elif merge_gate == "H5" and expected == "final_report":
-            rd = board / "releases" / artifact.get("release_ref", "")
+            rd = board / layout.RELEASES / artifact.get("release_ref", "")
             g = gates.h5(board, rd, artifact, auto=auto, answers=answers)
         if g is None:
             routing.update(status="blocked",
@@ -253,7 +254,7 @@ def accept_result(board: Path, task_id: str, wp_id: str, result: dict,
                                    "cost_cny": result.get("cost_cny", 0),
                                    "failure": failure, "status": routing["status"]})
 
-    res_path = task_dir(board, task_id) / "stages" / stage / f"{wp_id}.result.json"
+    res_path = layout.stage_dir(board, task_id, stage) / f"{wp_id}.result.json"
     store.write_json(res_path, result)
     entry["status"] = "stale" if routing["stale"] else routing["status"]
     if routing["stale"]:
@@ -285,7 +286,7 @@ def accept_result(board: Path, task_id: str, wp_id: str, result: dict,
 
 
 def _load_decisions(board: Path) -> list:
-    ddir = board / "baseline" / "decisions"
+    ddir = board / layout.DEC
     out = []
     if ddir.exists():
         for p in sorted(ddir.glob("*.json")):
@@ -295,8 +296,7 @@ def _load_decisions(board: Path) -> list:
 
 def _load_evidence_ids(board: Path) -> set:
     ids = set()
-    for sub in ("research", "refs"):
-        d = board / "evidence" / sub
+    for d in (board / layout.RESEARCH, board / layout.REFS):
         if d.exists():
             for p in d.glob("*.json"):
                 obj = store.read_json(p)

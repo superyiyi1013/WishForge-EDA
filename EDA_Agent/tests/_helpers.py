@@ -3,6 +3,7 @@ import _bootstrap  # noqa: F401
 from pathlib import Path
 
 from wishwright.artifacts import store
+from wishwright import layout
 from wishwright.checks import gates
 from wishwright.runtime import dispatch, init_project
 
@@ -24,9 +25,9 @@ def seed(board: Path):
     gates.h1(board, store.read_json(FIX / "requirement-buck.json"), auto=True)
     gates.h2s(board, store.read_json(FIX / "scheme-buck.json"), auto=True)
     for d in store.read_json(FIX / "decisions-buck.json"):
-        store.write_json(board / "baseline" / "decisions" / f"{d['decision_id']}.json", d)
+        store.write_json(board / layout.DEC / f"{d['decision_id']}.json", d)
     for e in store.read_json(FIX / "evidence-buck.json"):
-        store.write_json(board / "evidence" / "refs" / f"{e['evidence_id']}.json", e)
+        store.write_json(board / layout.REFS / f"{e['evidence_id']}.json", e)
 
 
 def make_p4_wp(board: Path, task: str, **overrides):

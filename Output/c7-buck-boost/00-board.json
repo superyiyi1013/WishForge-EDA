@@ -1,10 +1,10 @@
 {
   "board_id": "c7-buck-boost",
-  "name": "升降压数控电源（愿望探针c7升级版）",
+  "name": "升降压数控电源（愿望探针）",
   "mode": "new",
   "baseline_version": 0,
   "active_task": "c7-buck-boost-t1",
-  "eda_path": "eda/",
+  "eda_path": "04-eda/",
   "interaction": "auto",
   "envelope": {
     "board_cost_cap_cny": 80,

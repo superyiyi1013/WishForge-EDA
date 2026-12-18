@@ -5,6 +5,7 @@ import unittest
 from pathlib import Path
 
 from wishwright.artifacts import store
+from wishwright import layout
 from wishwright.checks import gates
 from wishwright.runtime import init_project
 
@@ -20,19 +21,20 @@ class TestInitGates(unittest.TestCase):
     def test_init_structure(self):
         board = init_project.init_board("b1", root=self.root, interaction="auto",
                                         envelope=dict(H.ENV))
-        for sub in ["baseline/requirement", "baseline/design", "baseline/decisions",
-                    "evidence/research", "evidence/refs", "eda", "releases",
-                    "tasks/b1-t1/stages", "tasks/b1-t1/build", "tasks/b1-t1/journal"]:
+        for sub in [layout.REQ, layout.SCHEME, layout.DESIGN, layout.DEC,
+                    layout.RESEARCH, layout.REFS, layout.EDA, layout.RELEASES,
+                    f"{layout.TASKS}/b1-t1/{layout.STAGES}", f"{layout.TASKS}/b1-t1/{layout.BUILD}",
+                    f"{layout.TASKS}/b1-t1/{layout.JOURNAL}"]:
             self.assertTrue((board / sub).exists(), sub)
-        self.assertTrue((board / "board.json").exists())
-        self.assertTrue((board / "tasks/b1-t1/state.json").exists())
+        self.assertTrue((board / layout.BOARD_FILE).exists())
+        self.assertTrue(layout.state_file(board, "b1-t1").exists())
 
     def test_same_name_refused(self):
         init_project.init_board("b2", root=self.root)
         with self.assertRaises(FileExistsError):
             init_project.init_board("b2", root=self.root)
         b = init_project.init_board("b2", root=self.root, open_existing=True)
-        self.assertTrue((b / "board.json").exists())
+        self.assertTrue((b / layout.BOARD_FILE).exists())
 
     def test_prereq_and_locks(self):
         board = init_project.init_board("b3", root=self.root)
