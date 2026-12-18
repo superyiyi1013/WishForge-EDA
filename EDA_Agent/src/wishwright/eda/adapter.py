@@ -63,3 +63,75 @@ class OfflineDouble:
     def readback(self, plan: dict) -> dict:
         self.calls.append("readback")
         return {"project_identity": plan.get("project_identity"), "nets": []}
+
+
+# ================= 二期真机桥（F-06 纠正序产物） =================
+import json
+import os
+import subprocess
+
+from .. import layout
+from ..artifacts import store
+
+
+class RealAdapter:
+    """真机 EDA 桥：subprocess 包 easyeda-eprj3-skill 脚本（build/eda）。
+
+    授权门：板级 authorization.json 必须 status=merged（H4 是唯一写入授权点）；
+    未授权调用抛 PermissionError（红）。读回类操作同样过门，保持单一授权口径。
+    长任务（route/run）由调用方后台+轮询纪律管理（F-16）。
+    """
+
+    def __init__(self, board, skill_dir=None):
+        self.board = Path(board)
+        self.skill = Path(skill_dir) if skill_dir else \
+            Path(__file__).resolve().parents[3] / "03_skills" / "easyeda-eprj3-skill"
+
+    def _auth(self):
+        p = self.board / layout.DESIGN / "authorization.json"
+        if not p.exists():
+            raise PermissionError("缺 H4 授权（authorization.json 不存在），真机操作拒执行")
+        auth = store.read_json(p)
+        if auth.get("status") != "merged":
+            raise PermissionError(f"H4 授权状态 {auth.get('status')}，真机操作拒执行")
+        return auth
+
+    def _node(self, script, args, timeout=600):
+        self._auth()
+        env = dict(os.environ)
+        env.setdefault("LCEDA_PRO_CLI", "D:/anzhuang/lceda-pro/lceda-pro.exe")
+        cmd = ["node", str(self.skill / "scripts" / script)] + args
+        r = subprocess.run(cmd, cwd=str(self.skill), env=env, capture_output=True,
+                           text=True, timeout=timeout, encoding="utf-8", errors="replace")
+        txt = (r.stdout or "").strip()
+        start = txt.find("{")
+        if start < 0:
+            raise RuntimeError(f"{script} 无 JSON 输出: {txt[:200]} {r.stderr[:200]}")
+        out = json.loads(txt[start:])
+        if not out.get("ok"):
+            raise RuntimeError(f"{script} 失败: {out.get('error')}")
+        return out.get("value")
+
+    def build(self, recipe, outdir, force=False, report=None):
+        args = ["--design", str(recipe), "--dir", str(outdir)]
+        if force:
+            args.append("--force")
+        if report:
+            args += ["--report", str(report)]
+        return self._node("build.js", args, timeout=900)
+
+    def netlist(self, project_dir, out):
+        return self._node("eda.js", ["netlist", "--dir", str(project_dir), "--out", str(out)],
+                          timeout=300)
+
+    def sch_drc(self, project_dir):
+        return self._node("eda.js", ["sch-drc", "--dir", str(project_dir)], timeout=300)
+
+    def run_script(self, project_dir, script, pcb=False, save=False, timeout=900):
+        args = ["run", "--dir", str(project_dir), "--file", str(script),
+                "--timeout", str(timeout * 1000)]
+        if pcb:
+            args.append("--pcb")
+        if save:
+            args.append("--save")
+        return self._node("eda.js", args, timeout=timeout + 60)
