@@ -1,0 +1,4 @@
+created wishforge-buck-boost at D:\TRAE_Project\智能体开发研究\WishForge-EDA\Output\c7-buck-boost\04-eda\02-board
+schematic: 104 parts in 0 blocks across 4 sheet(s), 301 wire segments, 136 power flags, 75 net ports
+library: placing 16 symbol(s) and updating the PCB from the schematic through the EDA client (headless — no window opens)
+Error: client PCB import failed — importChanges returned false (schematic 0/104 part(s), 298 wire chain(s) drawn, 0 stale footprint(s) removed)

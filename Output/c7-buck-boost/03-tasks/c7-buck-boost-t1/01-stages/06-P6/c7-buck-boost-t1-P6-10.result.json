@@ -1,0 +1,59 @@
+{
+  "stage": "P6",
+  "role": "pcb",
+  "status": "blocked",
+  "summary": "布局完成且绿（placed-only DRC 100/100、ERC 0 err、客户端 sch-Drc 0/0/0、netcheck 298、读回零差 298/298）；布线未闭环：客户端 autoRouting 阻塞式与 job 模型均 0 铜（F-16/F-17），离线 A* 显式布线器经 6 轮迭代最佳仍 240 err/128 断链（F-18），不满足 routed 交付口径，故 P6 结案为 blocked，布线列为下一迭代首要目标。",
+  "deliverables": {
+    "board": "04-eda/02-board/wishforge-buck-boost.eprj3",
+    "gate_report": "04-eda/02-board/build.json",
+    "zero_diff": "03-tasks/c7-buck-boost-t1/03-review/02-zero-diff.json",
+    "router": "EDA_Agent/src/wishwright/scaffold/route_pcb.py",
+    "routed_recipe_best": "03-tasks/c7-buck-boost-t1/02-build/board.recipe-routed.json",
+    "probe_boards": [
+      "04-eda/04-probe-import",
+      "04-eda/05-probe-routed"
+    ]
+  },
+  "gate_summary": {
+    "erc_errors": 0,
+    "sch_drc": "0/0/0",
+    "netcheck_pins": 298,
+    "zero_diff": "298/298",
+    "drc_placed_only": 100,
+    "lint": 60
+  },
+  "unresolved": [
+    "布线：236 飞线中仅部分被离线布线器覆盖，最佳变体 240 DRC err/128 断链，未达 routed 0 err",
+    "铺铜 GND top/bottom 未做（依赖布线闭环）",
+    "客户端 pcb_Drc.check 复核未做（依赖布线闭环）",
+    "P7 制造文件导出暂停（未布线板导出无生产意义）"
+  ],
+  "failures": [
+    "F-16",
+    "F-17",
+    "F-18",
+    "F-19"
+  ],
+  "cost_cny": 0.6,
+  "wp_id": "c7-buck-boost-t1-P6-10",
+  "artifacts": [
+    "04-eda/02-board/wishforge-buck-boost.eprj3",
+    "04-eda/02-board/build.json",
+    "03-tasks/c7-buck-boost-t1/03-review/02-zero-diff.json",
+    "EDA_Agent/src/wishwright/scaffold/route_pcb.py",
+    "03-tasks/c7-buck-boost-t1/02-build/board.recipe-routed.json"
+  ],
+  "evidence_refs": [
+    "04-eda/02-board/build.json",
+    "03-tasks/c7-buck-boost-t1/03-review/02-zero-diff.json",
+    "03-tasks/c7-buck-boost-t1/02-build/probe-routed.json",
+    "03-tasks/c7-buck-boost-t1/02-build/route-job.out",
+    "03-tasks/c7-buck-boost-t1/02-build/check-route.out",
+    "Research/failures/F-16.md",
+    "Research/failures/F-17.md",
+    "Research/failures/F-18.md",
+    "Research/failures/F-19.md"
+  ],
+  "next_suggestion": "重开 P6 工作包：先 fanout 打孔+通道布线或器件重排/4层板消解细间距逃逸冲突，目标 routed DRC 0 err；随后 GND 铺铜+客户端 pcb_Drc.check 复核，再进 P7 导出。",
+  "task_id": "c7-buck-boost-t1"
+}

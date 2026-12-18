@@ -1,0 +1,124 @@
+created wishforge-buck-boost at D:\TRAE_Project\智能体开发研究\WishForge-EDA\Output\c7-buck-boost\04-eda\04-probe-import
+schematic: 104 parts in 0 blocks across 4 sheet(s), 301 wire segments, 136 power flags, 75 net ports
+library: placing 16 symbol(s) and updating the PCB from the schematic through the EDA client (headless — no window opens)
+  client: schematic netlist 104/104 part(s); removed 0 stale footprint(s), moved 104
+  client: placed 136 power flag(s) through the source API
+  client: drew 298 wire chain(s) through the source API
+  client: placed 208/208 designator/name row(s) via updateAttribute
+  client: marked 38 NC pin(s) no-connect
+pcb: 104 footprints · 0 copper segments · 0 vias (placed-only)
+validate: 0 errors, 5 warnings
+  · D:\TRAE_Project\智能体开发研究\WishForge-EDA\Output\c7-buck-boost\04-eda\04-probe-import\sch\Schematic1: unexpected file auxpwr.esch2
+  · D:\TRAE_Project\智能体开发研究\WishForge-EDA\Output\c7-buck-boost\04-eda\04-probe-import\sch\Schematic1: unexpected file control.esch2
+  · D:\TRAE_Project\智能体开发研究\WishForge-EDA\Output\c7-buck-boost\04-eda\04-probe-import\sch\Schematic1: unexpected file power.esch2
+  · D:\TRAE_Project\智能体开发研究\WishForge-EDA\Output\c7-buck-boost\04-eda\04-probe-import\sch\Schematic1: unexpected file schematic1.ecfg
+  · D:\TRAE_Project\智能体开发研究\WishForge-EDA\Output\c7-buck-boost\04-eda\04-probe-import\sch\Schematic1: unexpected file sense.esch2
+  erc warn W002: supply net "VIN" powers U5 with no decoupling capacitor
+      fix: add a 100nF capacitor from "VIN" to ground — or run: node scripts/autofix.js --design <file> (adds them automatically)
+  erc warn W002: supply net "3V3" powers U2, U2, U2, U2, U2 with no decoupling capacitor
+      fix: add a 100nF capacitor from "3V3" to ground — or run: node scripts/autofix.js --design <file> (adds them automatically)
+  erc warn W002: supply net "VCC" powers U1, U1 with no decoupling capacitor
+      fix: add a 100nF capacitor from "VCC" to ground — or run: node scripts/autofix.js --design <file> (adds them automatically)
+  erc warn W002: supply net "VIN" powers U1, U1 with no decoupling capacitor
+      fix: add a 100nF capacitor from "VIN" to ground — or run: node scripts/autofix.js --design <file> (adds them automatically)
+  erc warn W002: supply net "3V3" powers U3, U4, U4 with no decoupling capacitor
+      fix: add a 100nF capacitor from "3V3" to ground — or run: node scripts/autofix.js --design <file> (adds them automatically)
+  erc warn W002: supply net "VIN" powers U3, U3 with no decoupling capacitor
+      fix: add a 100nF capacitor from "VIN" to ground — or run: node scripts/autofix.js --design <file> (adds them automatically)
+  erc warn W002: supply net "VOUT" powers U4, U4 with no decoupling capacitor
+      fix: add a 100nF capacitor from "VOUT" to ground — or run: node scripts/autofix.js --design <file> (adds them automatically)
+  intent warn I005: divider RAUX_T/RAUX_B: value "45.3k 1%" is not parseable — the ratio check was skipped
+      fix: write the values in engineering notation ("4k7", "10k", "330R") so the ratio check can run
+intent: 0 error(s), 1 warning(s) over 3 rule(s)
+  lint L010: wire endpoint 1120,1600 touches nothing
+  lint L010: wire endpoint 1280,1590 touches nothing
+  lint L010: wire endpoint 1280,1600 touches nothing
+  lint L010: wire endpoint 1280,1610 touches nothing
+  lint L010: wire endpoint 1850,1600 touches nothing
+  lint L010: wire endpoint 350,300 touches nothing
+  lint L010: wire endpoint 530,300 touches nothing
+  lint L010: wire endpoint 910,300 touches nothing
+  lint L010: wire endpoint 1090,300 touches nothing
+  lint L010: wire endpoint 1190,300 touches nothing
+  lint L010: wire endpoint 1385,1655 touches nothing
+  lint L010: wire endpoint 1385,1625 touches nothing
+  lint L010: wire endpoint 1385,1615 touches nothing
+  lint L010: wire endpoint 1385,1605 touches nothing
+  lint L010: wire endpoint 1385,1595 touches nothing
+  lint L010: wire endpoint 1385,1585 touches nothing
+  lint L010: wire endpoint 1615,1575 touches nothing
+  lint L010: wire endpoint 1615,1605 touches nothing
+  lint L010: wire endpoint 1615,1675 touches nothing
+  lint L010: wire endpoint 2750,685 touches nothing
+  lint L010: wire endpoint 2650,715 touches nothing
+  lint L010: wire endpoint 2650,2285 touches nothing
+  lint L010: wire endpoint 2650,1985 touches nothing
+  lint L010: wire endpoint 2650,1685 touches nothing
+  lint L010: wire endpoint 2650,1385 touches nothing
+  lint L010: wire endpoint 240,300 touches nothing
+  lint L010: wire endpoint 250,700 touches nothing
+  lint L010: wire endpoint 650,700 touches nothing
+  lint L010: wire endpoint 850,700 touches nothing
+  lint L010: wire endpoint 1250,700 touches nothing
+  lint L010: wire endpoint 1450,700 touches nothing
+  lint L010: wire endpoint 1395,1605 touches nothing
+  lint L010: wire endpoint 1395,1585 touches nothing
+  lint L010: wire endpoint 1525,1485 touches nothing
+  lint L010: wire endpoint 1605,1595 touches nothing
+  lint L010: wire endpoint 1605,1605 touches nothing
+  lint L010: wire endpoint 1605,1615 touches nothing
+  lint L010: wire endpoint 1605,1625 touches nothing
+  lint L010: wire endpoint 1515,1715 touches nothing
+  lint L010: wire endpoint 1505,1715 touches nothing
+  lint L010: wire endpoint 1495,1715 touches nothing
+  lint L010: wire endpoint 1485,1715 touches nothing
+  lint L010: wire endpoint 640,2315 touches nothing
+  lint L010: wire endpoint 640,2305 touches nothing
+  lint L010: wire endpoint 640,2295 touches nothing
+  lint L010: wire endpoint 640,2285 touches nothing
+  lint L010: wire endpoint 640,1585 touches nothing
+  lint L010: wire endpoint 760,1585 touches nothing
+  lint L010: wire endpoint 760,1595 touches nothing
+  lint L010: wire endpoint 760,1605 touches nothing
+  lint L010: wire endpoint 760,1615 touches nothing
+  lint L010: wire endpoint 2240,1585 touches nothing
+  lint L010: wire endpoint 2360,1585 touches nothing
+  lint L010: wire endpoint 2360,1595 touches nothing
+  lint L010: wire endpoint 2360,1605 touches nothing
+  lint L010: wire endpoint 2360,1615 touches nothing
+  lint L010: wire endpoint 2240,2315 touches nothing
+  lint L010: wire endpoint 2240,2305 touches nothing
+  lint L010: wire endpoint 2240,2295 touches nothing
+  lint L010: wire endpoint 2240,2285 touches nothing
+  lint L010: wire endpoint 1450,2300 touches nothing
+  lint L010: wire endpoint 1550,2300 touches nothing
+  lint L010: wire endpoint 530,660 touches nothing
+  lint L010: wire endpoint 630,660 touches nothing
+  lint L010: wire endpoint 810,660 touches nothing
+  lint L010: wire endpoint 910,660 touches nothing
+  lint L010: wire endpoint 1190,660 touches nothing
+  lint L010: wire endpoint 1090,660 touches nothing
+  lint L010: wire endpoint 1370,660 touches nothing
+  lint L010: wire endpoint 1650,660 touches nothing
+  lint L010: wire endpoint 1930,660 touches nothing
+  lint L010: wire endpoint 2310,660 touches nothing
+  lint L010: wire endpoint 2210,660 touches nothing
+  lint L010: wire endpoint 2590,660 touches nothing
+  lint L010: wire endpoint 2490,660 touches nothing
+  lint L010: wire endpoint 2870,660 touches nothing
+  lint L010: wire endpoint 2770,660 touches nothing
+  lint L010: wire endpoint 350,840 touches nothing
+  lint L010: wire endpoint 250,840 touches nothing
+  lint L010: wire endpoint 630,840 touches nothing
+  lint L010: wire endpoint 530,840 touches nothing
+  lint L010: wire endpoint 910,840 touches nothing
+  lint L010: wire endpoint 810,840 touches nothing
+  lint L010: wire endpoint 1090,840 touches nothing
+  lint L010: wire endpoint 1370,840 touches nothing
+  lint L010: wire endpoint 1770,2700 touches nothing
+  lint L010: wire endpoint 2070,2700 touches nothing
+lint score 60/100 (0 error(s), 87 warning(s))
+drc score 100/100 (0 error(s), 0 warning(s))
+sch drc (client): 0 fatal / 0 error / 0 warn
+netcheck: OK — schematic ↔ PCB netlists match (298 pins)
+wishforge-buck-boost.eprj3 at D:\TRAE_Project\智能体开发研究\WishForge-EDA\Output\c7-buck-boost\04-eda\04-probe-import — 104 components, 301 wire segments, lint 60/100, drc 100/100 (placed-only), 7 ERC warning(s), 1 intent warning(s).

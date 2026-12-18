@@ -6,3 +6,4 @@
 {"wp_id": "c7-buck-boost-t1-P4-06", "input_hash": "88141fb704c2bec1", "cost_cny": 0.3, "failure": null, "status": "pass"}
 {"wp_id": "c7-buck-boost-t1-P4-08", "input_hash": "43c66ad05d2f9216", "cost_cny": 0.1, "failure": "超信封: 无授权信封，需用户确认", "status": "blocked"}
 {"wp_id": "c7-buck-boost-t1-P5-09", "input_hash": "40c0911ffe0dc3cf", "cost_cny": 0.4, "failure": null, "status": "pass"}
+{"wp_id": "c7-buck-boost-t1-P6-10", "input_hash": "34c5b26a55be3b2b", "cost_cny": 0.6, "failure": "blocked", "status": "blocked"}

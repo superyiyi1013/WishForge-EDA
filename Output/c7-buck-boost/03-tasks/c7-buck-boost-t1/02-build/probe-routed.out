@@ -1,0 +1,606 @@
+created wishforge-buck-boost at D:\TRAE_Project\智能体开发研究\WishForge-EDA\Output\c7-buck-boost\04-eda\05-probe-routed
+schematic: 104 parts in 0 blocks across 4 sheet(s), 301 wire segments, 136 power flags, 75 net ports
+library: placing 16 symbol(s) and updating the PCB from the schematic through the EDA client (headless — no window opens)
+  client: schematic netlist 104/104 part(s); removed 0 stale footprint(s), moved 104
+  client: placed 136 power flag(s) through the source API
+  client: drew 298 wire chain(s) through the source API
+  client: placed 208/208 designator/name row(s) via updateAttribute
+  client: marked 38 NC pin(s) no-connect
+pcb: 104 footprints · 479 copper segments · 177 vias (routed)
+validate: 0 errors, 5 warnings
+  · D:\TRAE_Project\智能体开发研究\WishForge-EDA\Output\c7-buck-boost\04-eda\05-probe-routed\sch\Schematic1: unexpected file auxpwr.esch2
+  · D:\TRAE_Project\智能体开发研究\WishForge-EDA\Output\c7-buck-boost\04-eda\05-probe-routed\sch\Schematic1: unexpected file control.esch2
+  · D:\TRAE_Project\智能体开发研究\WishForge-EDA\Output\c7-buck-boost\04-eda\05-probe-routed\sch\Schematic1: unexpected file power.esch2
+  · D:\TRAE_Project\智能体开发研究\WishForge-EDA\Output\c7-buck-boost\04-eda\05-probe-routed\sch\Schematic1: unexpected file schematic1.ecfg
+  · D:\TRAE_Project\智能体开发研究\WishForge-EDA\Output\c7-buck-boost\04-eda\05-probe-routed\sch\Schematic1: unexpected file sense.esch2
+  erc warn W002: supply net "VIN" powers U5 with no decoupling capacitor
+      fix: add a 100nF capacitor from "VIN" to ground — or run: node scripts/autofix.js --design <file> (adds them automatically)
+  erc warn W002: supply net "3V3" powers U2, U2, U2, U2, U2 with no decoupling capacitor
+      fix: add a 100nF capacitor from "3V3" to ground — or run: node scripts/autofix.js --design <file> (adds them automatically)
+  erc warn W002: supply net "VCC" powers U1, U1 with no decoupling capacitor
+      fix: add a 100nF capacitor from "VCC" to ground — or run: node scripts/autofix.js --design <file> (adds them automatically)
+  erc warn W002: supply net "VIN" powers U1, U1 with no decoupling capacitor
+      fix: add a 100nF capacitor from "VIN" to ground — or run: node scripts/autofix.js --design <file> (adds them automatically)
+  erc warn W002: supply net "3V3" powers U3, U4, U4 with no decoupling capacitor
+      fix: add a 100nF capacitor from "3V3" to ground — or run: node scripts/autofix.js --design <file> (adds them automatically)
+  erc warn W002: supply net "VIN" powers U3, U3 with no decoupling capacitor
+      fix: add a 100nF capacitor from "VIN" to ground — or run: node scripts/autofix.js --design <file> (adds them automatically)
+  erc warn W002: supply net "VOUT" powers U4, U4 with no decoupling capacitor
+      fix: add a 100nF capacitor from "VOUT" to ground — or run: node scripts/autofix.js --design <file> (adds them automatically)
+  intent warn I005: divider RAUX_T/RAUX_B: value "45.3k 1%" is not parseable — the ratio check was skipped
+      fix: write the values in engineering notation ("4k7", "10k", "330R") so the ratio check can run
+intent: 0 error(s), 1 warning(s) over 3 rule(s)
+  lint L010: wire endpoint 1120,1600 touches nothing
+  lint L010: wire endpoint 1280,1590 touches nothing
+  lint L010: wire endpoint 1280,1600 touches nothing
+  lint L010: wire endpoint 1280,1610 touches nothing
+  lint L010: wire endpoint 1850,1600 touches nothing
+  lint L010: wire endpoint 350,300 touches nothing
+  lint L010: wire endpoint 530,300 touches nothing
+  lint L010: wire endpoint 910,300 touches nothing
+  lint L010: wire endpoint 1090,300 touches nothing
+  lint L010: wire endpoint 1190,300 touches nothing
+  lint L010: wire endpoint 1385,1655 touches nothing
+  lint L010: wire endpoint 1385,1625 touches nothing
+  lint L010: wire endpoint 1385,1615 touches nothing
+  lint L010: wire endpoint 1385,1605 touches nothing
+  lint L010: wire endpoint 1385,1595 touches nothing
+  lint L010: wire endpoint 1385,1585 touches nothing
+  lint L010: wire endpoint 1615,1575 touches nothing
+  lint L010: wire endpoint 1615,1605 touches nothing
+  lint L010: wire endpoint 1615,1675 touches nothing
+  lint L010: wire endpoint 2750,685 touches nothing
+  lint L010: wire endpoint 2650,715 touches nothing
+  lint L010: wire endpoint 2650,2285 touches nothing
+  lint L010: wire endpoint 2650,1985 touches nothing
+  lint L010: wire endpoint 2650,1685 touches nothing
+  lint L010: wire endpoint 2650,1385 touches nothing
+  lint L010: wire endpoint 240,300 touches nothing
+  lint L010: wire endpoint 250,700 touches nothing
+  lint L010: wire endpoint 650,700 touches nothing
+  lint L010: wire endpoint 850,700 touches nothing
+  lint L010: wire endpoint 1250,700 touches nothing
+  lint L010: wire endpoint 1450,700 touches nothing
+  lint L010: wire endpoint 1395,1605 touches nothing
+  lint L010: wire endpoint 1395,1585 touches nothing
+  lint L010: wire endpoint 1525,1485 touches nothing
+  lint L010: wire endpoint 1605,1595 touches nothing
+  lint L010: wire endpoint 1605,1605 touches nothing
+  lint L010: wire endpoint 1605,1615 touches nothing
+  lint L010: wire endpoint 1605,1625 touches nothing
+  lint L010: wire endpoint 1515,1715 touches nothing
+  lint L010: wire endpoint 1505,1715 touches nothing
+  lint L010: wire endpoint 1495,1715 touches nothing
+  lint L010: wire endpoint 1485,1715 touches nothing
+  lint L010: wire endpoint 640,2315 touches nothing
+  lint L010: wire endpoint 640,2305 touches nothing
+  lint L010: wire endpoint 640,2295 touches nothing
+  lint L010: wire endpoint 640,2285 touches nothing
+  lint L010: wire endpoint 640,1585 touches nothing
+  lint L010: wire endpoint 760,1585 touches nothing
+  lint L010: wire endpoint 760,1595 touches nothing
+  lint L010: wire endpoint 760,1605 touches nothing
+  lint L010: wire endpoint 760,1615 touches nothing
+  lint L010: wire endpoint 2240,1585 touches nothing
+  lint L010: wire endpoint 2360,1585 touches nothing
+  lint L010: wire endpoint 2360,1595 touches nothing
+  lint L010: wire endpoint 2360,1605 touches nothing
+  lint L010: wire endpoint 2360,1615 touches nothing
+  lint L010: wire endpoint 2240,2315 touches nothing
+  lint L010: wire endpoint 2240,2305 touches nothing
+  lint L010: wire endpoint 2240,2295 touches nothing
+  lint L010: wire endpoint 2240,2285 touches nothing
+  lint L010: wire endpoint 1450,2300 touches nothing
+  lint L010: wire endpoint 1550,2300 touches nothing
+  lint L010: wire endpoint 530,660 touches nothing
+  lint L010: wire endpoint 630,660 touches nothing
+  lint L010: wire endpoint 810,660 touches nothing
+  lint L010: wire endpoint 910,660 touches nothing
+  lint L010: wire endpoint 1190,660 touches nothing
+  lint L010: wire endpoint 1090,660 touches nothing
+  lint L010: wire endpoint 1370,660 touches nothing
+  lint L010: wire endpoint 1650,660 touches nothing
+  lint L010: wire endpoint 1930,660 touches nothing
+  lint L010: wire endpoint 2310,660 touches nothing
+  lint L010: wire endpoint 2210,660 touches nothing
+  lint L010: wire endpoint 2590,660 touches nothing
+  lint L010: wire endpoint 2490,660 touches nothing
+  lint L010: wire endpoint 2870,660 touches nothing
+  lint L010: wire endpoint 2770,660 touches nothing
+  lint L010: wire endpoint 350,840 touches nothing
+  lint L010: wire endpoint 250,840 touches nothing
+  lint L010: wire endpoint 630,840 touches nothing
+  lint L010: wire endpoint 530,840 touches nothing
+  lint L010: wire endpoint 910,840 touches nothing
+  lint L010: wire endpoint 810,840 touches nothing
+  lint L010: wire endpoint 1090,840 touches nothing
+  lint L010: wire endpoint 1370,840 touches nothing
+  lint L010: wire endpoint 1770,2700 touches nothing
+  lint L010: wire endpoint 2070,2700 touches nothing
+lint score 60/100 (0 error(s), 87 warning(s))
+  drc D001: track (3V3) is 0.0 mil from track (GND) at [2600,2025] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (3V3) is 0.0 mil from track (GND) at [2600,2025] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (3V3) is 0.0 mil from track (GND) at [2600,2025] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (3V3) is 0.0 mil from track (GND) at [2600,2025] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (3V3) is 0.0 mil from track (GND) at [2620,1930] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (3V3) is 0.0 mil from track (GND) at [2620,1930] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (3V3) is 0.0 mil from track (GND) at [2620,1930] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (3V3) is 0.0 mil from track (GND) at [2620,1930] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (3V3) is 0.0 mil from track (GND) at [2600,1860] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (3V3) is 0.0 mil from track (GND) at [2600,1860] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (3V3) is 0.0 mil from track (GND) at [2600,1860] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (3V3) is 0.0 mil from track (GND) at [2620,1790] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (3V3) is 0.0 mil from track (GND) at [2880,1860] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (3V3) is 0.0 mil from track (GND) at [2880,1860] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (3V3) is 0.0 mil from track (GND) at [2880,1860] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (3V3) is 0.0 mil from track (GND) at [2900,1930] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (3V3) is 0.0 mil from track (GND) at [2900,1930] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (3V3) is 0.0 mil from track (GND) at [2900,1930] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (3V3) is 0.0 mil from track (GND) at [2900,1930] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (3V3) is 0.0 mil from track (GND) at [2880,1815] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (3V3) is 0.0 mil from track (GND) at [2880,1815] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (3V3) is 0.0 mil from track (GND) at [2880,1815] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (3V3) is 0.0 mil from track (GND) at [2700,1693] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (3V3) is 0.0 mil from track (GND) at [2600,1735] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (3V3) is 0.0 mil from track (GND) at [2600,1735] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (SW1) is 4.7 mil from pad U1.27 (LD1) at [893,1710] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (SW1) is 0.0 mil from pad CBT2.1 (BT2) at [280,520] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (SW1) is 0.0 mil from pad CBT2.1 (BT2) at [330,818] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (SW1) is 0.0 mil from pad COUT_HF2.1 (VOUT) at [330,818] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (SW2) is 5.4 mil from pad U1.23 (LD2) at [1075,1890] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (SW2) is 0.0 mil from track (VOUT_PWR) at [1725,2148] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (SW2) is 0.0 mil from track (VOUT_PWR) at [1725,2148] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (SW2) is 0.0 mil from track (VOUT_PWR) at [1703,2115] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (SW2) is 0.0 mil from track (VOUT_PWR) at [1703,2115] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (SW2) is 0.0 mil from track (VIN) at [1000,735] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (SW2) is 0.0 mil from track (VIN) at [1000,735] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VCC) is 0.0 mil from track (VIN) at [1600,1825] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VIN) is 5.4 mil from pad U1.18 (SNS2P) at [1125,1803] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VIN) is 0.0 mil from pad RS2.2 (VIN_PWR) at [445,2763] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VIN) is 0.0 mil from pad RS2.2 (VIN_PWR) at [473,2750] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VIN) is 0.0 mil from track (VOUT) at [1170,2845] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VIN) is 0.0 mil from track (VOUT) at [1170,2845] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VIN) is 0.0 mil from track (VOUT) at [1690,2670] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VIN) is 0.0 mil from track (VOUT) at [1690,2670] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VIN) is 0.0 mil from track (VOUT) at [1690,2670] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VIN) is 0.0 mil from track (VOUT_PWR) at [1690,2670] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VIN) is 0.0 mil from track (VOUT_PWR) at [1690,2670] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VIN) is 0.0 mil from track (VOUT_PWR) at [1690,2670] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VIN) is 0.0 mil from track (VOUT_PWR) at [1690,2670] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VIN) is 0.0 mil from track (VOUT_PWR) at [1913,2495] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VIN) is 0.0 mil from track (VOUT_PWR) at [1913,2495] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VIN) is 0.0 mil from track (VOUT_PWR) at [1913,2495] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VIN) is 0.0 mil from track (VOUT_PWR) at [1913,2495] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VIN) is 0.0 mil from pad CIN3.2 (VIN_PWR) at [1170,640] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VIN) is 2.8 mil from pad CACIN.2 (GND) at [1170,625] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VIN) is 0.0 mil from pad CACIN.1 (ACIN) at [1170,625] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VIN) is 0.0 mil from pad CIN3.2 (VIN_PWR) at [1170,625] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VIN) is 0.0 mil from pad CACIN.2 (GND) at [1675,570] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VIN) is 0.0 mil from pad CACIN.1 (ACIN) at [1675,570] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VIN) is 0.0 mil from pad RG1.2 (G1) at [1675,570] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VIN) is 0.0 mil from pad RG1.1 (HD1) at [1675,570] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VIN) is 0.0 mil from pad RG2.2 (G2) at [1675,570] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VIN) is 0.0 mil from pad RG2.1 (LD1) at [1675,570] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VIN) is 0.0 mil from pad RG3.2 (G3) at [1675,570] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VIN) is 0.0 mil from pad RG3.1 (LD2) at [1675,570] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VIN) is 0.0 mil from pad CAUX_IN2.2 (GND) at [2200,300] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VIN) is 0.0 mil from pad REN.2 (EN_AUX) at [2620,140] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VIN) is 0.0 mil from pad CBOOT.2 (SW_AUX) at [2955,180] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VIN) is 0.0 mil from pad CBOOT.2 (SW_AUX) at [2915,278] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VIN) is 0.0 mil from pad RS2P.2 (SNS2P) at [2780,513] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VIN) is 0.0 mil from pad U3.9 () at [2480,1085] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VOUT) is 0.0 mil from pad RS1.2 (VOUT_PWR) at [2045,2763] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VOUT) is 0.0 mil from pad RS1.2 (VOUT_PWR) at [2073,2750] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VOUT_PWR) is 0.0 mil from track (GND) at [1323,200] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VOUT_PWR) is 0.0 mil from pad CI6.2 (GND) at [1323,200] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VOUT_PWR) is 0.0 mil from track (GND) at [1300,143] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VOUT_PWR) is 0.0 mil from pad CI6.2 (GND) at [1300,143] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VOUT_PWR) is 5.8 mil from track (GND) at [1500,143] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VOUT_PWR) is 5.2 mil from track (GND) at [1500,143] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VOUT_PWR) is 0.0 mil from track (GND) at [1500,143] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VOUT_PWR) is 0.0 mil from track (GND) at [1500,143] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VOUT_PWR) is 0.0 mil from pad CO1.2 (GND) at [1500,143] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VOUT_PWR) is 5.8 mil from track (GND) at [1523,200] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VOUT_PWR) is 5.2 mil from track (GND) at [1523,200] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VOUT_PWR) is 0.0 mil from track (GND) at [1523,200] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VOUT_PWR) is 0.0 mil from track (GND) at [1523,200] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VOUT_PWR) is 0.0 mil from pad CO1.2 (GND) at [1523,200] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VOUT_PWR) is 5.8 mil from track (GND) at [1523,200] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VOUT_PWR) is 5.2 mil from track (GND) at [1523,200] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VOUT_PWR) is 0.0 mil from track (GND) at [1523,200] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VOUT_PWR) is 0.0 mil from track (GND) at [1523,200] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VOUT_PWR) is 0.0 mil from pad CO1.2 (GND) at [1523,200] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VOUT_PWR) is 5.8 mil from track (GND) at [1500,143] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VOUT_PWR) is 5.2 mil from track (GND) at [1500,143] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VOUT_PWR) is 0.0 mil from track (GND) at [1500,143] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VOUT_PWR) is 0.0 mil from track (GND) at [1500,143] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VOUT_PWR) is 0.0 mil from pad CO1.2 (GND) at [1500,143] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VOUT_PWR) is 0.0 mil from track (GND) at [1700,143] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VOUT_PWR) is 0.0 mil from pad CO2.2 (GND) at [1700,143] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VOUT_PWR) is 0.0 mil from track (GND) at [1723,200] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VOUT_PWR) is 0.0 mil from pad CO2.2 (GND) at [1723,200] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VOUT_PWR) is 0.0 mil from pad CO7.2 (GND) at [920,360] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VOUT_PWR) is 0.0 mil from pad CI4.2 (GND) at [895,318] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VOUT_PWR) is 0.0 mil from pad CI5.1 (VIN_PWR) at [895,318] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VOUT_PWR) is 0.0 mil from pad CO7.2 (GND) at [895,318] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VOUT_PWR) is 0.0 mil from pad CI3.2 (GND) at [798,275] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VOUT_PWR) is 0.0 mil from pad CI4.1 (VIN_PWR) at [798,275] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VOUT_PWR) is 0.0 mil from pad CI4.2 (GND) at [798,275] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VOUT_PWR) is 0.0 mil from pad CI5.1 (VIN_PWR) at [798,275] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VOUT_PWR) is 0.0 mil from pad CO6.2 (GND) at [798,275] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VOUT_PWR) is 0.0 mil from pad CO7.2 (GND) at [798,275] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VOUT_PWR) is 0.0 mil from pad CI3.2 (GND) at [700,318] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VOUT_PWR) is 0.0 mil from pad CI4.1 (VIN_PWR) at [700,318] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VOUT_PWR) is 0.0 mil from pad CO6.2 (GND) at [700,318] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VOUT_PWR) is 0.0 mil from pad CO6.2 (GND) at [723,360] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VOUT_PWR) is 0.0 mil from pad CO6.2 (GND) at [720,360] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VOUT_PWR) is 0.0 mil from pad CI3.2 (GND) at [695,318] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VOUT_PWR) is 0.0 mil from pad CI4.1 (VIN_PWR) at [695,318] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VOUT_PWR) is 0.0 mil from pad CO6.2 (GND) at [695,318] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VOUT_PWR) is 0.0 mil from pad CI2.2 (GND) at [598,275] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VOUT_PWR) is 0.0 mil from pad CI3.1 (VIN_PWR) at [598,275] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VOUT_PWR) is 0.0 mil from pad CI3.2 (GND) at [598,275] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VOUT_PWR) is 0.0 mil from pad CI4.1 (VIN_PWR) at [598,275] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VOUT_PWR) is 0.0 mil from pad CO5.2 (GND) at [598,275] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VOUT_PWR) is 0.0 mil from pad CO6.2 (GND) at [598,275] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VOUT_PWR) is 0.0 mil from pad CI2.2 (GND) at [500,318] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VOUT_PWR) is 0.0 mil from pad CI3.1 (VIN_PWR) at [500,318] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VOUT_PWR) is 0.0 mil from pad CO5.2 (GND) at [500,318] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VOUT_PWR) is 0.0 mil from pad CO5.2 (GND) at [523,360] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VOUT_PWR) is 0.0 mil from pad CO5.2 (GND) at [520,360] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VOUT_PWR) is 0.0 mil from pad CI2.2 (GND) at [495,318] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VOUT_PWR) is 0.0 mil from pad CI3.1 (VIN_PWR) at [495,318] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VOUT_PWR) is 0.0 mil from pad CO5.2 (GND) at [495,318] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VOUT_PWR) is 0.0 mil from pad CI1.2 (GND) at [398,275] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VOUT_PWR) is 0.0 mil from pad CI2.1 (VIN_PWR) at [398,275] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VOUT_PWR) is 0.0 mil from pad CI2.2 (GND) at [398,275] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VOUT_PWR) is 0.0 mil from pad CI3.1 (VIN_PWR) at [398,275] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VOUT_PWR) is 0.0 mil from pad CO4.2 (GND) at [398,275] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VOUT_PWR) is 0.0 mil from pad CO5.2 (GND) at [398,275] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VOUT_PWR) is 0.0 mil from pad CI1.2 (GND) at [300,318] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VOUT_PWR) is 0.0 mil from pad CI2.1 (VIN_PWR) at [300,318] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VOUT_PWR) is 0.0 mil from pad CO4.2 (GND) at [300,318] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VOUT_PWR) is 0.0 mil from pad CO4.2 (GND) at [323,360] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VOUT_PWR) is 0.0 mil from pad CO4.2 (GND) at [320,360] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VOUT_PWR) is 0.0 mil from pad CI1.2 (GND) at [295,318] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VOUT_PWR) is 0.0 mil from pad CI2.1 (VIN_PWR) at [295,318] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VOUT_PWR) is 0.0 mil from pad CO4.2 (GND) at [295,318] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VOUT_PWR) is 0.0 mil from pad CI1.1 (VIN_PWR) at [198,275] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VOUT_PWR) is 0.0 mil from pad CI1.2 (GND) at [198,275] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VOUT_PWR) is 0.0 mil from pad CI2.1 (VIN_PWR) at [198,275] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VOUT_PWR) is 0.0 mil from pad CO4.2 (GND) at [198,275] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VOUT_PWR) is 0.0 mil from pad CI1.1 (VIN_PWR) at [100,318] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (VOUT_PWR) is 0.0 mil from pad COUT_HF1.2 (GND) at [130,840] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (ALERT_OUT) is 3.0 mil from via (3V3) at [3000,865] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (ALERT_OUT) is 3.0 mil from via (3V3) at [3000,865] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (INTN) is 2.0 mil from pad U2.25 () at [2975,2585] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (INTN) is 2.0 mil from pad U2.25 () at [2920,2523] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (KEY_DOWN) is 0.0 mil from pad U2.11 (KEY_UP) at [2903,2285] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (KEY_DOWN) is 0.0 mil from pad U2.11 (KEY_UP) at [2895,2448] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (KEY_DOWN) is 3.0 mil from pad U2.25 () at [2895,2448] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (KEY_DOWN) is 0.0 mil from pad U2.26 () at [2895,2448] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (KEY_DOWN) is 0.0 mil from pad U2.25 () at [2978,2610] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (KEY_DOWN) is 0.0 mil from pad U2.26 () at [2978,2610] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (KEY_OK) is 0.0 mil from pad U2.38 () at [2718,2535] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (KEY_OK) is 5.8 mil from pad U2.39 () at [2718,2535] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (KEY_OK) is 0.0 mil from pad U2.27 () at [2870,2585] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (KEY_OK) is 0.0 mil from pad U2.25 () at [3000,2635] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (KEY_OK) is 0.0 mil from pad U2.26 () at [3000,2635] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (KEY_OK) is 0.0 mil from pad U2.27 () at [3000,2635] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (KEY_OK) is 2.0 mil from pad SW4.2 () at [3145,1610] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: track (GND) is 0.0 mil from pad J2.1 (VOUT) at [2778,2750] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: pad U1.3 () is 0.0 mil from via (DITH) at [1076,1621] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: pad U1.5 (INDET) is 1.9 mil from via (DITH) at [1108,1621] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: pad U1.11 (INTN) is 0.0 mil from via (GND) at [1179,1676] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: pad U1.14 () is 0.0 mil from via (GND) at [1179,1724] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: pad U1.14 () is 0.0 mil from via (GND) at [1179,1724] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: pad U1.18 (SNS2P) is 0.0 mil from via (VIN) at [1139,1779] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: pad U1.20 (BT2) is 1.2 mil from via (VIN) at [1108,1779] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: pad U1.26 (GND) is 0.0 mil from via (VCC) at [1021,1739] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: pad U1.30 (BT1) is 0.4 mil from via (VOUT_PWR) at [1021,1676] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: pad U1.32 (SNS1N) is 0.0 mil from via (VOUT_PWR) at [1021,1645] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: pad U2.2 () is 4.1 mil from via (3V3) at [2711,2283] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: pad U2.8 (GND) is 3.2 mil from via (3V3) at [2830,2283] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: pad U2.8 (GND) is 3.2 mil from via (3V3) at [2830,2283] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: pad U2.10 (KEY_SET) is 1.6 mil from via (3V3) at [2869,2283] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: pad U2.10 (KEY_SET) is 1.6 mil from via (3V3) at [2869,2283] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: pad U2.23 (GND) is 4.1 mil from via (3V3) at [2967,2539] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: pad U2.23 (GND) is 4.1 mil from via (3V3) at [2967,2539] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: pad U2.35 (GND) is 4.1 mil from via (3V3) at [2711,2617] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: pad U2.35 (GND) is 4.1 mil from via (3V3) at [2711,2617] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: pad U2.47 (GND) is 4.1 mil from via (3V3) at [2633,2361] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: pad U2.47 (GND) is 4.1 mil from via (3V3) at [2633,2361] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: pad U3.3 (ALERT_IN) is 2.5 mil from via (GND) at [2500,917] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: pad U3.7 (GND) is 2.8 mil from via (3V3) at [2520,1083] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: pad U3.7 (GND) is 2.8 mil from via (3V3) at [2520,1083] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: pad U4.1 (GND) is 1.9 mil from via (3V3) at [2961,917] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: pad U4.1 (GND) is 1.9 mil from via (3V3) at [2961,917] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: pad U4.3 (ALERT_OUT) is 2.5 mil from via (3V3) at [3000,917] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: pad U4.3 (ALERT_OUT) is 2.5 mil from via (3V3) at [3000,917] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: pad U4.7 (GND) is 2.8 mil from via (3V3) at [3020,1083] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D001: pad U4.7 (GND) is 2.8 mil from via (3V3) at [3020,1083] — min 6
+      fix: space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts
+  drc D004: net "GND" is not fully routed (79 pads in 61 disconnected groups)
+      fix: connect the isolated pad groups with explicit pcb.tracks and use pcb.vias where the layer changes
+  drc D004: net "ACIN" is not fully routed (2 pads in 2 disconnected groups)
+      fix: connect the isolated pad groups with explicit pcb.tracks and use pcb.vias where the layer changes
+  drc D004: net "VOUT_PWR" is not fully routed (21 pads in 5 disconnected groups)
+      fix: connect the isolated pad groups with explicit pcb.tracks and use pcb.vias where the layer changes
+  drc D004: net "SW_AUX" is not fully routed (3 pads in 3 disconnected groups)
+      fix: connect the isolated pad groups with explicit pcb.tracks and use pcb.vias where the layer changes
+  drc D004: net "BOOT_AUX" is not fully routed (2 pads in 2 disconnected groups)
+      fix: connect the isolated pad groups with explicit pcb.tracks and use pcb.vias where the layer changes
+  drc D004: net "BT1" is not fully routed (2 pads in 2 disconnected groups)
+      fix: connect the isolated pad groups with explicit pcb.tracks and use pcb.vias where the layer changes
+  drc D004: net "BT2" is not fully routed (2 pads in 2 disconnected groups)
+      fix: connect the isolated pad groups with explicit pcb.tracks and use pcb.vias where the layer changes
+  drc D004: net "VIN_PWR" is not fully routed (16 pads in 12 disconnected groups)
+      fix: connect the isolated pad groups with explicit pcb.tracks and use pcb.vias where the layer changes
+  drc D004: net "VOUT" is not fully routed (8 pads in 4 disconnected groups)
+      fix: connect the isolated pad groups with explicit pcb.tracks and use pcb.vias where the layer changes
+  drc D004: net "NRST" is not fully routed (3 pads in 2 disconnected groups)
+      fix: connect the isolated pad groups with explicit pcb.tracks and use pcb.vias where the layer changes
+  drc D004: net "NTC_ADC" is not fully routed (4 pads in 3 disconnected groups)
+      fix: connect the isolated pad groups with explicit pcb.tracks and use pcb.vias where the layer changes
+  drc D004: net "SN1" is not fully routed (2 pads in 2 disconnected groups)
+      fix: connect the isolated pad groups with explicit pcb.tracks and use pcb.vias where the layer changes
+  drc D004: net "SN2" is not fully routed (2 pads in 2 disconnected groups)
+      fix: connect the isolated pad groups with explicit pcb.tracks and use pcb.vias where the layer changes
+  drc D004: net "SNS1N" is not fully routed (3 pads in 3 disconnected groups)
+      fix: connect the isolated pad groups with explicit pcb.tracks and use pcb.vias where the layer changes
+  drc D004: net "SNS1P" is not fully routed (3 pads in 3 disconnected groups)
+      fix: connect the isolated pad groups with explicit pcb.tracks and use pcb.vias where the layer changes
+  drc D004: net "SNS2N" is not fully routed (3 pads in 3 disconnected groups)
+      fix: connect the isolated pad groups with explicit pcb.tracks and use pcb.vias where the layer changes
+  drc D004: net "SNS2P" is not fully routed (3 pads in 3 disconnected groups)
+      fix: connect the isolated pad groups with explicit pcb.tracks and use pcb.vias where the layer changes
+  drc D004: net "VCC" is not fully routed (5 pads in 2 disconnected groups)
+      fix: connect the isolated pad groups with explicit pcb.tracks and use pcb.vias where the layer changes
+  drc D004: net "SCL" is not fully routed (6 pads in 6 disconnected groups)
+      fix: connect the isolated pad groups with explicit pcb.tracks and use pcb.vias where the layer changes
+  drc D004: net "SDA" is not fully routed (6 pads in 6 disconnected groups)
+      fix: connect the isolated pad groups with explicit pcb.tracks and use pcb.vias where the layer changes
+  drc D004: net "SWDIO" is not fully routed (2 pads in 2 disconnected groups)
+      fix: connect the isolated pad groups with explicit pcb.tracks and use pcb.vias where the layer changes
+  drc D004: net "G1" is not fully routed (2 pads in 2 disconnected groups)
+      fix: connect the isolated pad groups with explicit pcb.tracks and use pcb.vias where the layer changes
+  drc D004: net "G2" is not fully routed (2 pads in 2 disconnected groups)
+      fix: connect the isolated pad groups with explicit pcb.tracks and use pcb.vias where the layer changes
+  drc D004: net "G3" is not fully routed (2 pads in 2 disconnected groups)
+      fix: connect the isolated pad groups with explicit pcb.tracks and use pcb.vias where the layer changes
+  drc D004: net "G4" is not fully routed (2 pads in 2 disconnected groups)
+      fix: connect the isolated pad groups with explicit pcb.tracks and use pcb.vias where the layer changes
+  drc D004: net "ALERT_IN" is not fully routed (3 pads in 2 disconnected groups)
+      fix: connect the isolated pad groups with explicit pcb.tracks and use pcb.vias where the layer changes
+  drc D004: net "BOOT0" is not fully routed (2 pads in 2 disconnected groups)
+      fix: connect the isolated pad groups with explicit pcb.tracks and use pcb.vias where the layer changes
+  drc D004: net "COMP" is not fully routed (2 pads in 2 disconnected groups)
+      fix: connect the isolated pad groups with explicit pcb.tracks and use pcb.vias where the layer changes
+  drc D004: net "NCE" is not fully routed (3 pads in 3 disconnected groups)
+      fix: connect the isolated pad groups with explicit pcb.tracks and use pcb.vias where the layer changes
+  drc D004: net "EN_AUX" is not fully routed (2 pads in 2 disconnected groups)
+      fix: connect the isolated pad groups with explicit pcb.tracks and use pcb.vias where the layer changes
+  drc D004: net "HD1" is not fully routed (2 pads in 2 disconnected groups)
+      fix: connect the isolated pad groups with explicit pcb.tracks and use pcb.vias where the layer changes
+  drc D004: net "LD1" is not fully routed (2 pads in 2 disconnected groups)
+      fix: connect the isolated pad groups with explicit pcb.tracks and use pcb.vias where the layer changes
+  drc D004: net "LD2" is not fully routed (2 pads in 2 disconnected groups)
+      fix: connect the isolated pad groups with explicit pcb.tracks and use pcb.vias where the layer changes
+  drc D004: net "HD2" is not fully routed (2 pads in 2 disconnected groups)
+      fix: connect the isolated pad groups with explicit pcb.tracks and use pcb.vias where the layer changes
+  drc D004: net "INDET" is not fully routed (2 pads in 2 disconnected groups)
+      fix: connect the isolated pad groups with explicit pcb.tracks and use pcb.vias where the layer changes
+  drc D004: net "INTN" is not fully routed (3 pads in 2 disconnected groups)
+      fix: connect the isolated pad groups with explicit pcb.tracks and use pcb.vias where the layer changes
+  drc D004: net "PSTOP" is not fully routed (2 pads in 2 disconnected groups)
+      fix: connect the isolated pad groups with explicit pcb.tracks and use pcb.vias where the layer changes
+  drc D004: net "KEY_SET" is not fully routed (2 pads in 2 disconnected groups)
+      fix: connect the isolated pad groups with explicit pcb.tracks and use pcb.vias where the layer changes
+  drc D004: net "KEY_UP" is not fully routed (2 pads in 2 disconnected groups)
+      fix: connect the isolated pad groups with explicit pcb.tracks and use pcb.vias where the layer changes
+  drc D006: no copper pour on the board (expected a ground plane)
+      fix: add the ground pour in the EasyEDA client (this skill never pours); or record why a plane is not required
+drc score 0/100 (240 error(s), 1 warning(s))
+sch drc (client): 0 fatal / 0 error / 0 warn
+netcheck: OK — schematic ↔ PCB netlists match (298 pins)
+build finished with 240 DRC error(s) — fix the design rules or pass --allow-drc

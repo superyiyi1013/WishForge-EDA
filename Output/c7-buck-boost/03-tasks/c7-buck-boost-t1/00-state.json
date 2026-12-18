@@ -1,7 +1,7 @@
 {
   "task_id": "c7-buck-boost-t1",
-  "stage": "P5",
-  "status": "done",
+  "stage": "P6",
+  "status": "blocked",
   "work_packages": [
     {
       "wp_id": "c7-buck-boost-t1-P1-01",
@@ -200,6 +200,35 @@
         "R-IIN",
         "R-CONN"
       ]
+    },
+    {
+      "wp_id": "c7-buck-boost-t1-P6-10",
+      "stage": "P6",
+      "role": "pcb",
+      "path": "03-tasks/c7-buck-boost-t1/01-stages/06-P6/c7-buck-boost-t1-P6-10.wp.json",
+      "status": "blocked",
+      "input_versions": {
+        "design": 2,
+        "scheme": 2
+      },
+      "requirement_refs": [
+        "R-VIN",
+        "R-VOUT",
+        "R-POUT",
+        "R-MODE",
+        "R-EFF",
+        "R-RIPPLE",
+        "R-OCP",
+        "R-OVP",
+        "R-SCP",
+        "R-OTP",
+        "R-IIN",
+        "R-CONN",
+        "R-ILIM",
+        "R-STEP",
+        "R-OLED",
+        "R-KEY"
+      ]
     }
   ],
   "checkpoints": [
@@ -266,6 +295,14 @@
         "status": "pass",
         "result": "03-tasks/c7-buck-boost-t1/01-stages/05-P5/c7-buck-boost-t1-P5-09.result.json"
       }
+    },
+    {
+      "label": "c7-buck-boost-t1-P6-10",
+      "at": "2026-12-18T10:06:14+00:00",
+      "data": {
+        "status": "blocked",
+        "result": "03-tasks/c7-buck-boost-t1/01-stages/06-P6/c7-buck-boost-t1-P6-10.result.json"
+      }
     }
   ],
   "blocked_reason": null,
@@ -273,6 +310,6 @@
     "c7-buck-boost-t1-P3-03",
     "c7-buck-boost-t1-P5-07"
   ],
-  "heartbeat": "2026-12-18T08:24:52+00:00",
-  "next_action": "下一工作包"
+  "heartbeat": "2026-12-18T10:06:14+00:00",
+  "next_action": "暂停该分支"
 }

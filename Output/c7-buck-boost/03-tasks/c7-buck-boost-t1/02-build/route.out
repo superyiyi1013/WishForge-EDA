@@ -1,0 +1,7 @@
+{
+  "ok": false,
+  "error": {
+    "code": "INVOKE_FAILED",
+    "message": "invoke failed: {\"code\":\"SERVER_SHUTTING_DOWN\",\"message\":\"server is shutting down\"}"
+  }
+}
