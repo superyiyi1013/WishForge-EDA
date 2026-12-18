@@ -113,6 +113,19 @@ def cmd_watchdog(args):
     print(json.dumps(out, ensure_ascii=False, indent=2))
 
 
+def cmd_netdiff(args):
+    """F-21：设计↔客户端读回 逐脚比对，写 netdiff.json（P5 出口证据）。"""
+    from .checks import netdiff
+    design = store.read_json(Path(args.design))
+    nl = store.read_json(Path(args.netlist))
+    out = netdiff.diff_netlists(design, nl)
+    store.write_json(Path(args.out), out)
+    print(json.dumps({k: out[k] for k in ("pins", "client_pins", "client_parts", "client_nets",
+                                          "nc_unconnected", "match")}, ensure_ascii=False, indent=2))
+    print(f"miss={len(out['miss'])} wrong={len(out['wrong'])} extra={len(out['extra'])} -> {args.out}")
+    return 0 if out["match"] else 1
+
+
 def cmd_demo(args):
     from .demo import run_demo
     out = run_demo(verbose=True)
@@ -188,6 +201,12 @@ def build_parser():
     sp = sub.add_parser("watchdog"); common(sp)
     sp.add_argument("--timeout", type=int, default=900)
     sp.set_defaults(fn=cmd_watchdog)
+
+    sp = sub.add_parser("netdiff"); common(sp)
+    sp.add_argument("--design", required=True, help="design.json")
+    sp.add_argument("--netlist", required=True, help="客户端读回网表 json")
+    sp.add_argument("--out", required=True, help="netdiff.json 输出路径")
+    sp.set_defaults(fn=cmd_netdiff)
 
     sp = sub.add_parser("demo"); sp.set_defaults(fn=cmd_demo)
     sp = sub.add_parser("selftest"); sp.set_defaults(fn=cmd_selftest)

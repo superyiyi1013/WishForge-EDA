@@ -124,6 +124,21 @@ def _check_verification(artifact: dict) -> dict:
     return {"status": "pass", "gap": None}
 
 
+def _netdiff_evidence(board: Path) -> dict | None:
+    """F-21：P5 出口必须留下读回零差证据（03-tasks/*/02-build/netdiff.json）。"""
+    best = None
+    for p in sorted((Path(board) / layout.TASKS).glob("*/" + layout.BUILD + "/netdiff.json")):
+        try:
+            obj = store.read_json(p)
+        except Exception:
+            continue
+        if best is None or obj.get("match"):
+            best = obj
+        if obj.get("match"):
+            return obj
+    return best
+
+
 def _check_build_plan(board: Path, artifact: dict) -> dict:
     errs = contract.validate(artifact, contract.load_schema("build_plan"))
     if errs:
@@ -139,11 +154,21 @@ def _check_build_plan(board: Path, artifact: dict) -> dict:
         return {"status": "return_upstream",
                 "gap": {"field": "authorization", "reason": "批次计划授权记录与 H4 不符"}}
     design = store.read_json(board / layout.DESIGN / "design.json")
-    nets = {n.get("net") for n in design.get("expected_netlist", []) if isinstance(n, dict)}
-    bad = [n for b in artifact.get("batches", []) for n in b.get("expected_nets", []) if n not in nets]
+    # F-24：网络名统一大写归一后再比（设计侧可能保留 nCE/INTn，客户端/配方侧是大写）
+    nets = {str(n.get("net", "")).upper() for n in design.get("expected_netlist", []) if isinstance(n, dict)}
+    bad = [n for b in artifact.get("batches", []) for n in b.get("expected_nets", [])
+           if str(n).upper() not in nets]
     if bad:
         return {"status": "return_upstream",
                 "gap": {"field": "expected_nets", "reason": f"批次引用未声明网络: {bad}"}}
+    # F-21：没有读回零差证据不得结案（防"没读回=零差"的假绿）
+    nd = _netdiff_evidence(board)
+    if nd is None:
+        return {"status": "return_upstream",
+                "gap": {"field": "netlist_diff", "reason": "缺读回零差证据 netdiff.json（先跑 wf.py netdiff）"}}
+    if not nd.get("match"):
+        return {"status": "return_upstream",
+                "gap": {"field": "netlist_diff", "reason": "读回比对不为零差", "netdiff": nd}}
     return {"status": "pass", "gap": None}
 
 

@@ -1,0 +1,3107 @@
+{
+  "design_id": "DES-IT01-R1-01",
+  "version": 1,
+  "scheme_version": 1,
+  "requirement_refs": [
+    "R-VIN",
+    "R-VOUT",
+    "R-STEP",
+    "R-POUT",
+    "R-MODE",
+    "R-OLED",
+    "R-KEY",
+    "R-ILIM",
+    "R-EFF",
+    "R-RIPPLE",
+    "R-OCP",
+    "R-OVP",
+    "R-SCP",
+    "R-OTP",
+    "R-IIN",
+    "R-CONN"
+  ],
+  "decision_refs": [
+    "D-TOPOLOGY",
+    "D-CONTROL",
+    "D-SENSING",
+    "D-PROTECTION",
+    "D-AUXPOWER"
+  ],
+  "architecture": {
+    "modules": [
+      {
+        "module_id": "M-PWR",
+        "function": "SC8815放电模式四开关升降压：VBAT=输入11.1–12.6V，VBUS=输出3.3–24V；Q1 buckHS/Q2 buckLS/Q3 boostLS/Q4 boostHS，L1 4.7µH接SW1–SW2；RS1=5mΩ输出侧/RS2=10mΩ输入侧；栅驱5V(VDRV接VCC，CP悬空)",
+        "requirement_refs": [
+          "R-VIN",
+          "R-VOUT",
+          "R-POUT",
+          "R-MODE",
+          "R-ILIM",
+          "R-EFF",
+          "R-RIPPLE",
+          "R-CONN"
+        ]
+      },
+      {
+        "module_id": "M-CTRL",
+        "function": "STM32F103C8T6(HSI无晶振)：I2C1(PB6/PB7)主机挂SC8815(0x74)/INA226入(0x40)/INA226出(0x41)/OLED(0x3C)；4键PA0–PA3内部上拉；/CE=PB0、INT=PB1、Alert入=PB10/出=PB11、NTC=PA4(ADC1_IN4)；SWD=PA13/PA14",
+        "requirement_refs": [
+          "R-KEY",
+          "R-STEP",
+          "R-ILIM",
+          "R-MODE",
+          "R-OCP",
+          "R-OVP",
+          "R-SCP",
+          "R-OTP"
+        ]
+      },
+      {
+        "module_id": "M-SENSE",
+        "function": "INA226×2与SC8815共用采样电阻：U3输入侧(VBUS脚接VIN，VIN+接VIN/VIN-接VIN_PWR)、U4输出侧(VBUS脚接VOUT端子侧)；效率η=Pout/(Vin×Iin)派生显示",
+        "requirement_refs": [
+          "R-IIN",
+          "R-EFF",
+          "R-OLED",
+          "R-OTP",
+          "R-OVP",
+          "R-OCP"
+        ]
+      },
+      {
+        "module_id": "M-UI",
+        "function": "SSD1306 OLED模组经J3 4P排针外置(不计BOM)；SW1–SW4=SET/UP/DOWN/OK",
+        "requirement_refs": [
+          "R-OLED",
+          "R-KEY"
+        ]
+      },
+      {
+        "module_id": "M-AUX",
+        "function": "TPS54202DDCR同步降压(500kHz内部补偿)输入侧独立3.3V：FB 0.596V，45.3k/10k→3.301V；EN经100k接VIN常使能；BOOT 100nF；L2 4.7µH/1A",
+        "requirement_refs": []
+      },
+      {
+        "module_id": "M-PROT",
+        "function": "双层保护：SC8815内部(IBUS恒流/OVP跟踪设定/短路折返hiccup/OTP)＋MCU监督(INA226阈值+NTC 85°C关断70°C恢复)经/CE关断；/CE高电平同时禁I2C，恢复须先拉低",
+        "requirement_refs": [
+          "R-OCP",
+          "R-OVP",
+          "R-SCP",
+          "R-OTP"
+        ]
+      }
+    ],
+    "budget": {
+      "power_w": 30,
+      "cost_cny": 80,
+      "area_cm2": 100,
+      "layers": 4
+    },
+    "board_size_recommendation": {
+      "x_cm": 9.0,
+      "y_cm": 7.5
+    },
+    "route_choice": "SC8815放电模式+STM32监督+INA226双侧采样；辅助电源TPS54202输入侧独立"
+  },
+  "control_chain": {
+    "required": true,
+    "links": [
+      {
+        "step": "sense",
+        "from": "RS1+U4(INA226输出侧)",
+        "to": "U2",
+        "net": "VOUT",
+        "device_ref": "U4"
+      },
+      {
+        "step": "sense",
+        "from": "RS2+U3(INA226输入侧)",
+        "to": "U2",
+        "net": "VIN",
+        "device_ref": "U3"
+      },
+      {
+        "step": "compare",
+        "from": "U2实测V/I",
+        "to": "U2设定值(R-VOUT/R-ILIM)",
+        "net": "SDA",
+        "device_ref": "U2"
+      },
+      {
+        "step": "compute",
+        "from": "U2偏差",
+        "to": "VBUSREF_I_SET码微调+IBUS_LIM码",
+        "net": "SCL",
+        "device_ref": "U2"
+      },
+      {
+        "step": "actuate",
+        "from": "U2寄存器写",
+        "to": "U1(SC8815执行电压/限流)",
+        "net": "SDA",
+        "device_ref": "U1",
+        "actuator": true
+      },
+      {
+        "step": "actuate",
+        "from": "U1内部环路",
+        "to": "Q1–Q4栅驱",
+        "net": "HD1",
+        "device_ref": "Q1",
+        "actuator": true
+      },
+      {
+        "step": "resample",
+        "from": "RS1+U4",
+        "to": "U2",
+        "net": "VOUT",
+        "device_ref": "U4"
+      },
+      {
+        "step": "display",
+        "from": "U2",
+        "to": "OLED(J3)",
+        "net": "SDA",
+        "device_ref": "J3"
+      }
+    ]
+  },
+  "protection_matrix": [
+    {
+      "fault": "overcurrent",
+      "detect": "U1 IBUS_LIM硬件恒流(公式(SET+1)/256×RATIO×10mΩ/RS1)＋U4读数>限流设定持续20ms",
+      "shutdown": "U1恒流限制→持续超限U2拉高/CE关断",
+      "auto_recovery": true
+    },
+    {
+      "fault": "overvoltage",
+      "detect": "U1内部OVP跟踪VBUSREF＋U4读数>Vset×1.1",
+      "shutdown": "U1 OVP关断＋U2 /CE；DIS_OVP=0保持内部OVP使能",
+      "auto_recovery": true
+    },
+    {
+      "fault": "short",
+      "detect": "U1 VBUS<V_SHORT(1V)限流折返1/10＋U4电流突变",
+      "shutdown": "U1短路折返/hiccup＋U2 /CE；带载启动期DIS_ShortFoldBack=1，启动后回0",
+      "auto_recovery": true
+    },
+    {
+      "fault": "overtemp",
+      "detect": "RT1 NTC→U2 PA4 ADC≥85°C＋U1内部OTP",
+      "shutdown": "U2 /CE关断，降至70°C恢复",
+      "auto_recovery": true
+    }
+  ],
+  "devices": [
+    {
+      "refdes": "U1",
+      "mpn": "SC8815QDER",
+      "lib_id": "C429908",
+      "package": "QFN-32_L4.0-W4.0-P0.40-BL-EP2.7",
+      "evidence_ref": "E-LIB-SC8815",
+      "role": "升降压控制器",
+      "pins": {
+        "1": "SNS1P",
+        "2": "GPO",
+        "3": "CP",
+        "4": "PGATE/DITHER",
+        "5": "INDET",
+        "6": "ACIN",
+        "7": "#CE",
+        "8": "PSTOP",
+        "9": "SCL",
+        "10": "SDA",
+        "11": "INT",
+        "12": "AGND",
+        "13": "ADIN",
+        "14": "FB",
+        "15": "COMP",
+        "16": "VBATS",
+        "17": "SNS2N",
+        "18": "SNS2P",
+        "19": "VBAT",
+        "20": "BT2",
+        "21": "HD2",
+        "22": "SW2",
+        "23": "LD2",
+        "24": "VCC",
+        "25": "VDRV",
+        "26": "PGND",
+        "27": "LD1",
+        "28": "SW1",
+        "29": "HD1",
+        "30": "BT1",
+        "31": "VBUS",
+        "32": "SNS1N",
+        "33": "EP"
+      }
+    },
+    {
+      "refdes": "U2",
+      "mpn": "STM32F103C8T6",
+      "lib_id": "C8734",
+      "package": "LQFP-48_L7.0-W7.0-P0.50-LS9.0-BL",
+      "evidence_ref": "E-LIB-P4-DEVICES",
+      "role": "监督MCU",
+      "pins": {
+        "1": "VBAT",
+        "2": "PC13",
+        "3": "PC14",
+        "4": "PC15",
+        "5": "PD0",
+        "6": "PD1",
+        "7": "NRST",
+        "8": "VSSA",
+        "9": "VDDA",
+        "10": "PA0",
+        "11": "PA1",
+        "12": "PA2",
+        "13": "PA3",
+        "14": "PA4",
+        "15": "PA5",
+        "16": "PA6",
+        "17": "PA7",
+        "18": "PB0",
+        "19": "PB1",
+        "20": "PB2",
+        "21": "PB10",
+        "22": "PB11",
+        "23": "VSS_1",
+        "24": "VDD_1",
+        "25": "PB12",
+        "26": "PB13",
+        "27": "PB14",
+        "28": "PB15",
+        "29": "PA8",
+        "30": "PA9",
+        "31": "PA10",
+        "32": "PA11",
+        "33": "PA12",
+        "34": "PA13",
+        "35": "VSS_2",
+        "36": "VDD_2",
+        "37": "PA14",
+        "38": "PA15",
+        "39": "PB3",
+        "40": "PB4",
+        "41": "PB5",
+        "42": "PB6",
+        "43": "PB7",
+        "44": "BOOT0",
+        "45": "PB8",
+        "46": "PB9",
+        "47": "VSS_3",
+        "48": "VDD_3"
+      }
+    },
+    {
+      "refdes": "U3",
+      "mpn": "INA226AIDGSR",
+      "lib_id": "C49851",
+      "package": "MSOP-10_L3.0-W3.0-P0.50-LS5.0-BL",
+      "evidence_ref": "E-LIB-P4-DEVICES",
+      "role": "输入侧采样0x40",
+      "pins": {
+        "1": "A1",
+        "2": "A0",
+        "3": "Alert",
+        "4": "SDA",
+        "5": "SCL",
+        "6": "VS+",
+        "7": "GND",
+        "8": "VBUS",
+        "9": "VIN-",
+        "10": "VIN+"
+      }
+    },
+    {
+      "refdes": "U4",
+      "mpn": "INA226AIDGSR",
+      "lib_id": "C49851",
+      "package": "MSOP-10_L3.0-W3.0-P0.50-LS5.0-BL",
+      "evidence_ref": "E-LIB-P4-DEVICES",
+      "role": "输出侧采样0x41",
+      "pins": {
+        "1": "A1",
+        "2": "A0",
+        "3": "Alert",
+        "4": "SDA",
+        "5": "SCL",
+        "6": "VS+",
+        "7": "GND",
+        "8": "VBUS",
+        "9": "VIN-",
+        "10": "VIN+"
+      }
+    },
+    {
+      "refdes": "U5",
+      "mpn": "TPS54202DDCR",
+      "lib_id": "C191884",
+      "package": "SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL",
+      "evidence_ref": "E-LIB-P4-DEVICES",
+      "role": "辅助3.3V",
+      "pins": {
+        "1": "GND",
+        "2": "SW",
+        "3": "VIN",
+        "4": "FB",
+        "5": "EN",
+        "6": "BOOT"
+      }
+    },
+    {
+      "refdes": "Q1",
+      "mpn": "CSD18540Q5B",
+      "lib_id": "C86513",
+      "package": "VSON-CLIP-8_L5.0-W6.0-P1.27-BL",
+      "evidence_ref": "E-LIB-P4-DEVICES",
+      "role": "buckHS",
+      "pins": {
+        "1": "S",
+        "2": "S",
+        "3": "S",
+        "4": "G",
+        "5": "D",
+        "6": "D",
+        "7": "D",
+        "8": "D"
+      }
+    },
+    {
+      "refdes": "Q2",
+      "mpn": "CSD18540Q5B",
+      "lib_id": "C86513",
+      "package": "VSON-CLIP-8_L5.0-W6.0-P1.27-BL",
+      "evidence_ref": "E-LIB-P4-DEVICES",
+      "role": "buckLS",
+      "pins": {
+        "1": "S",
+        "2": "S",
+        "3": "S",
+        "4": "G",
+        "5": "D",
+        "6": "D",
+        "7": "D",
+        "8": "D"
+      }
+    },
+    {
+      "refdes": "Q3",
+      "mpn": "CSD18540Q5B",
+      "lib_id": "C86513",
+      "package": "VSON-CLIP-8_L5.0-W6.0-P1.27-BL",
+      "evidence_ref": "E-LIB-P4-DEVICES",
+      "role": "boostLS",
+      "pins": {
+        "1": "S",
+        "2": "S",
+        "3": "S",
+        "4": "G",
+        "5": "D",
+        "6": "D",
+        "7": "D",
+        "8": "D"
+      }
+    },
+    {
+      "refdes": "Q4",
+      "mpn": "CSD18540Q5B",
+      "lib_id": "C86513",
+      "package": "VSON-CLIP-8_L5.0-W6.0-P1.27-BL",
+      "evidence_ref": "E-LIB-P4-DEVICES",
+      "role": "boostHS",
+      "pins": {
+        "1": "S",
+        "2": "S",
+        "3": "S",
+        "4": "G",
+        "5": "D",
+        "6": "D",
+        "7": "D",
+        "8": "D"
+      }
+    },
+    {
+      "refdes": "L1",
+      "mpn": "SPM12565VT-4R7M-D",
+      "lib_id": "C2048059",
+      "package": "IND-SMD_L13.0-W12.8",
+      "evidence_ref": "E-LIB-P4-DEVICES",
+      "value": "4.7µH/14A/Isat22.2A",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    {
+      "refdes": "L2",
+      "mpn": "屏蔽电感4.7µH/1A",
+      "lib_id": "preset:L1008",
+      "package": "L1008(2520)",
+      "evidence_ref": "E-PASSIVE",
+      "value": "4.7µH/≥1A",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    {
+      "refdes": "J1",
+      "mpn": "WJ500V-5.08-02P-14-00A",
+      "lib_id": "C138464",
+      "package": "CONN-TH_2P-P5.08-WJ500V-5.08-2P",
+      "evidence_ref": "E-LIB-P4-DEVICES",
+      "role": "输入端子",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    {
+      "refdes": "J2",
+      "mpn": "WJ500V-5.08-02P-14-00A",
+      "lib_id": "C138464",
+      "package": "CONN-TH_2P-P5.08-WJ500V-5.08-2P",
+      "evidence_ref": "E-LIB-P4-DEVICES",
+      "role": "输出端子",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    {
+      "refdes": "J3",
+      "mpn": "排针1x4P-2.54",
+      "lib_id": "preset:HDR-TH_4P-P2.54",
+      "package": "HDR-TH_4P-P2.54",
+      "evidence_ref": "E-PASSIVE",
+      "role": "OLED接口",
+      "pins": {
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4"
+      }
+    },
+    {
+      "refdes": "J4",
+      "mpn": "排针1x4P-2.54",
+      "lib_id": "preset:HDR-TH_4P-P2.54",
+      "package": "HDR-TH_4P-P2.54",
+      "evidence_ref": "E-PASSIVE",
+      "role": "SWD接口",
+      "pins": {
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4"
+      }
+    },
+    {
+      "refdes": "SW1",
+      "mpn": "轻触6x6",
+      "lib_id": "preset:SW-SMD_6x6",
+      "package": "SW-SMD_4P-L6.0-W6.0",
+      "evidence_ref": "E-PASSIVE",
+      "role": "SET",
+      "pins": {
+        "1": "A",
+        "2": "A",
+        "3": "B",
+        "4": "B"
+      }
+    },
+    {
+      "refdes": "SW2",
+      "mpn": "轻触6x6",
+      "lib_id": "preset:SW-SMD_6x6",
+      "package": "SW-SMD_4P-L6.0-W6.0",
+      "evidence_ref": "E-PASSIVE",
+      "role": "UP",
+      "pins": {
+        "1": "A",
+        "2": "A",
+        "3": "B",
+        "4": "B"
+      }
+    },
+    {
+      "refdes": "SW3",
+      "mpn": "轻触6x6",
+      "lib_id": "preset:SW-SMD_6x6",
+      "package": "SW-SMD_4P-L6.0-W6.0",
+      "evidence_ref": "E-PASSIVE",
+      "role": "DOWN",
+      "pins": {
+        "1": "A",
+        "2": "A",
+        "3": "B",
+        "4": "B"
+      }
+    },
+    {
+      "refdes": "SW4",
+      "mpn": "轻触6x6",
+      "lib_id": "preset:SW-SMD_6x6",
+      "package": "SW-SMD_4P-L6.0-W6.0",
+      "evidence_ref": "E-PASSIVE",
+      "role": "OK",
+      "pins": {
+        "1": "A",
+        "2": "A",
+        "3": "B",
+        "4": "B"
+      }
+    },
+    {
+      "refdes": "RT1",
+      "mpn": "SDNT1608X103F3950FTF",
+      "lib_id": "C279936",
+      "package": "R0603",
+      "evidence_ref": "E-LIB-P4-DEVICES",
+      "value": "10k±1% B3950",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    {
+      "refdes": "CB1",
+      "mpn": "贴片铝电解100µF/35V",
+      "lib_id": "C9900003690",
+      "package": "CAP-SMD_BD6.3-L6.6-W6.6-LS7.4-FD",
+      "evidence_ref": "E-LIB-P4-DEVICES",
+      "role": "输入bulk",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    {
+      "refdes": "CB2",
+      "mpn": "贴片铝电解100µF/35V",
+      "lib_id": "C9900003690",
+      "package": "CAP-SMD_BD6.3-L6.6-W6.6-LS7.4-FD",
+      "evidence_ref": "E-LIB-P4-DEVICES",
+      "role": "输出bulk",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    {
+      "refdes": "CB3",
+      "mpn": "贴片铝电解100µF/35V",
+      "lib_id": "C9900003690",
+      "package": "CAP-SMD_BD6.3-L6.6-W6.6-LS7.4-FD",
+      "evidence_ref": "E-LIB-P4-DEVICES",
+      "role": "输出bulk",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    {
+      "refdes": "RS1",
+      "mpn": "合金采样2512",
+      "lib_id": "preset:R2512",
+      "package": "R2512",
+      "evidence_ref": "E-PASSIVE",
+      "value": "5mΩ 1W 1%",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    {
+      "refdes": "RS2",
+      "mpn": "合金采样2512",
+      "lib_id": "preset:R2512",
+      "package": "R2512",
+      "evidence_ref": "E-PASSIVE",
+      "value": "10mΩ 1W 1%",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    {
+      "refdes": "CI1",
+      "mpn": "MLCC",
+      "lib_id": "preset:C1206",
+      "package": "C1206",
+      "evidence_ref": "E-PASSIVE",
+      "value": "10µF/25V X5R",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    {
+      "refdes": "CI2",
+      "mpn": "MLCC",
+      "lib_id": "preset:C1206",
+      "package": "C1206",
+      "evidence_ref": "E-PASSIVE",
+      "value": "10µF/25V X5R",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    {
+      "refdes": "CI3",
+      "mpn": "MLCC",
+      "lib_id": "preset:C1206",
+      "package": "C1206",
+      "evidence_ref": "E-PASSIVE",
+      "value": "10µF/25V X5R",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    {
+      "refdes": "CI4",
+      "mpn": "MLCC",
+      "lib_id": "preset:C1206",
+      "package": "C1206",
+      "evidence_ref": "E-PASSIVE",
+      "value": "10µF/25V X5R",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    {
+      "refdes": "CI5",
+      "mpn": "MLCC",
+      "lib_id": "preset:C1206",
+      "package": "C1206",
+      "evidence_ref": "E-PASSIVE",
+      "value": "10µF/25V X5R",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    {
+      "refdes": "CI6",
+      "mpn": "MLCC",
+      "lib_id": "preset:C1206",
+      "package": "C1206",
+      "evidence_ref": "E-PASSIVE",
+      "value": "10µF/25V X5R",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    {
+      "refdes": "CO1",
+      "mpn": "MLCC",
+      "lib_id": "preset:C1210",
+      "package": "C1210",
+      "evidence_ref": "E-PASSIVE",
+      "value": "22µF/35V X5R",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    {
+      "refdes": "CO2",
+      "mpn": "MLCC",
+      "lib_id": "preset:C1210",
+      "package": "C1210",
+      "evidence_ref": "E-PASSIVE",
+      "value": "22µF/35V X5R",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    {
+      "refdes": "CO3",
+      "mpn": "MLCC",
+      "lib_id": "preset:C1210",
+      "package": "C1210",
+      "evidence_ref": "E-PASSIVE",
+      "value": "22µF/35V X5R",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    {
+      "refdes": "CO4",
+      "mpn": "MLCC",
+      "lib_id": "preset:C1210",
+      "package": "C1210",
+      "evidence_ref": "E-PASSIVE",
+      "value": "22µF/35V X5R",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    {
+      "refdes": "CO5",
+      "mpn": "MLCC",
+      "lib_id": "preset:C1210",
+      "package": "C1210",
+      "evidence_ref": "E-PASSIVE",
+      "value": "22µF/35V X5R",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    {
+      "refdes": "CO6",
+      "mpn": "MLCC",
+      "lib_id": "preset:C1210",
+      "package": "C1210",
+      "evidence_ref": "E-PASSIVE",
+      "value": "22µF/35V X5R",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    {
+      "refdes": "CO7",
+      "mpn": "MLCC",
+      "lib_id": "preset:C1210",
+      "package": "C1210",
+      "evidence_ref": "E-PASSIVE",
+      "value": "22µF/35V X5R",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    {
+      "refdes": "CO8",
+      "mpn": "MLCC",
+      "lib_id": "preset:C1210",
+      "package": "C1210",
+      "evidence_ref": "E-PASSIVE",
+      "value": "22µF/35V X5R",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    {
+      "refdes": "CVBAT",
+      "mpn": "MLCC",
+      "lib_id": "preset:C0603",
+      "package": "C0603",
+      "evidence_ref": "E-PASSIVE",
+      "value": "1µF/25V",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    {
+      "refdes": "CVBUS",
+      "mpn": "MLCC",
+      "lib_id": "preset:C0603",
+      "package": "C0603",
+      "evidence_ref": "E-PASSIVE",
+      "value": "1µF/50V",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    {
+      "refdes": "CVCC",
+      "mpn": "MLCC",
+      "lib_id": "preset:C0603",
+      "package": "C0603",
+      "evidence_ref": "E-PASSIVE",
+      "value": "2.2µF/10V",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    {
+      "refdes": "CVDRV",
+      "mpn": "MLCC",
+      "lib_id": "preset:C0603",
+      "package": "C0603",
+      "evidence_ref": "E-PASSIVE",
+      "value": "100nF/10V",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    {
+      "refdes": "CBT1",
+      "mpn": "MLCC",
+      "lib_id": "preset:C0603",
+      "package": "C0603",
+      "evidence_ref": "E-PASSIVE",
+      "value": "100nF/50V",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    {
+      "refdes": "CBT2",
+      "mpn": "MLCC",
+      "lib_id": "preset:C0603",
+      "package": "C0603",
+      "evidence_ref": "E-PASSIVE",
+      "value": "100nF/50V",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    {
+      "refdes": "RC1",
+      "mpn": "电阻",
+      "lib_id": "preset:R0603",
+      "package": "R0603",
+      "evidence_ref": "E-PASSIVE",
+      "value": "10k 1%",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    {
+      "refdes": "CC1",
+      "mpn": "MLCC",
+      "lib_id": "preset:C0603",
+      "package": "C0603",
+      "evidence_ref": "E-PASSIVE",
+      "value": "22nF/10V",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    {
+      "refdes": "CDITH",
+      "mpn": "MLCC",
+      "lib_id": "preset:C0603",
+      "package": "C0603",
+      "evidence_ref": "E-PASSIVE",
+      "value": "100nF",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    {
+      "refdes": "CACIN",
+      "mpn": "MLCC",
+      "lib_id": "preset:C0603",
+      "package": "C0603",
+      "evidence_ref": "E-PASSIVE",
+      "value": "100nF",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    {
+      "refdes": "CSNS1",
+      "mpn": "MLCC",
+      "lib_id": "preset:C0603",
+      "package": "C0603",
+      "evidence_ref": "E-PASSIVE",
+      "value": "100nF",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    {
+      "refdes": "CSNS2",
+      "mpn": "MLCC",
+      "lib_id": "preset:C0603",
+      "package": "C0603",
+      "evidence_ref": "E-PASSIVE",
+      "value": "100nF",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    {
+      "refdes": "RS1P",
+      "mpn": "电阻",
+      "lib_id": "preset:R0603",
+      "package": "R0603",
+      "evidence_ref": "E-PASSIVE",
+      "value": "0Ω",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    {
+      "refdes": "RS1N",
+      "mpn": "电阻",
+      "lib_id": "preset:R0603",
+      "package": "R0603",
+      "evidence_ref": "E-PASSIVE",
+      "value": "0Ω",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    {
+      "refdes": "RS2P",
+      "mpn": "电阻",
+      "lib_id": "preset:R0603",
+      "package": "R0603",
+      "evidence_ref": "E-PASSIVE",
+      "value": "0Ω",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    {
+      "refdes": "RS2N",
+      "mpn": "电阻",
+      "lib_id": "preset:R0603",
+      "package": "R0603",
+      "evidence_ref": "E-PASSIVE",
+      "value": "0Ω",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    {
+      "refdes": "RG1",
+      "mpn": "电阻",
+      "lib_id": "preset:R0603",
+      "package": "R0603",
+      "evidence_ref": "E-PASSIVE",
+      "value": "2Ω",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    {
+      "refdes": "RG2",
+      "mpn": "电阻",
+      "lib_id": "preset:R0603",
+      "package": "R0603",
+      "evidence_ref": "E-PASSIVE",
+      "value": "2Ω",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    {
+      "refdes": "RG3",
+      "mpn": "电阻",
+      "lib_id": "preset:R0603",
+      "package": "R0603",
+      "evidence_ref": "E-PASSIVE",
+      "value": "2Ω",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    {
+      "refdes": "RG4",
+      "mpn": "电阻",
+      "lib_id": "preset:R0603",
+      "package": "R0603",
+      "evidence_ref": "E-PASSIVE",
+      "value": "2Ω",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    {
+      "refdes": "RSN1",
+      "mpn": "电阻",
+      "lib_id": "preset:R0603",
+      "package": "R0603",
+      "evidence_ref": "E-PASSIVE",
+      "value": "0Ω(DNP吸收预留)",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    {
+      "refdes": "RSN2",
+      "mpn": "电阻",
+      "lib_id": "preset:R0603",
+      "package": "R0603",
+      "evidence_ref": "E-PASSIVE",
+      "value": "0Ω(DNP吸收预留)",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    {
+      "refdes": "CSN1",
+      "mpn": "MLCC",
+      "lib_id": "preset:C0603",
+      "package": "C0603",
+      "evidence_ref": "E-PASSIVE",
+      "value": "NC(DNP)",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    {
+      "refdes": "CSN2",
+      "mpn": "MLCC",
+      "lib_id": "preset:C0603",
+      "package": "C0603",
+      "evidence_ref": "E-PASSIVE",
+      "value": "NC(DNP)",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    {
+      "refdes": "RCE",
+      "mpn": "电阻",
+      "lib_id": "preset:R0603",
+      "package": "R0603",
+      "evidence_ref": "E-PASSIVE",
+      "value": "100k",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    {
+      "refdes": "RPSTOP",
+      "mpn": "电阻",
+      "lib_id": "preset:R0603",
+      "package": "R0603",
+      "evidence_ref": "E-PASSIVE",
+      "value": "100k",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    {
+      "refdes": "RINT",
+      "mpn": "电阻",
+      "lib_id": "preset:R0603",
+      "package": "R0603",
+      "evidence_ref": "E-PASSIVE",
+      "value": "100k",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    {
+      "refdes": "RINDET",
+      "mpn": "电阻",
+      "lib_id": "preset:R0603",
+      "package": "R0603",
+      "evidence_ref": "E-PASSIVE",
+      "value": "100k",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    {
+      "refdes": "RP1",
+      "mpn": "电阻",
+      "lib_id": "preset:R0603",
+      "package": "R0603",
+      "evidence_ref": "E-PASSIVE",
+      "value": "4.7k",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    {
+      "refdes": "RP2",
+      "mpn": "电阻",
+      "lib_id": "preset:R0603",
+      "package": "R0603",
+      "evidence_ref": "E-PASSIVE",
+      "value": "4.7k",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    {
+      "refdes": "CU3",
+      "mpn": "MLCC",
+      "lib_id": "preset:C0603",
+      "package": "C0603",
+      "evidence_ref": "E-PASSIVE",
+      "value": "100nF",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    {
+      "refdes": "CU4",
+      "mpn": "MLCC",
+      "lib_id": "preset:C0603",
+      "package": "C0603",
+      "evidence_ref": "E-PASSIVE",
+      "value": "100nF",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    {
+      "refdes": "CIN3",
+      "mpn": "MLCC",
+      "lib_id": "preset:C0603",
+      "package": "C0603",
+      "evidence_ref": "E-PASSIVE",
+      "value": "100nF(差分)",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    {
+      "refdes": "CIN4",
+      "mpn": "MLCC",
+      "lib_id": "preset:C0603",
+      "package": "C0603",
+      "evidence_ref": "E-PASSIVE",
+      "value": "100nF(差分)",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    {
+      "refdes": "RA3",
+      "mpn": "电阻",
+      "lib_id": "preset:R0603",
+      "package": "R0603",
+      "evidence_ref": "E-PASSIVE",
+      "value": "10k",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    {
+      "refdes": "RA4",
+      "mpn": "电阻",
+      "lib_id": "preset:R0603",
+      "package": "R0603",
+      "evidence_ref": "E-PASSIVE",
+      "value": "10k",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    {
+      "refdes": "CU2A",
+      "mpn": "MLCC",
+      "lib_id": "preset:C0603",
+      "package": "C0603",
+      "evidence_ref": "E-PASSIVE",
+      "value": "100nF",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    {
+      "refdes": "CU2B",
+      "mpn": "MLCC",
+      "lib_id": "preset:C0603",
+      "package": "C0603",
+      "evidence_ref": "E-PASSIVE",
+      "value": "100nF",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    {
+      "refdes": "CU2C",
+      "mpn": "MLCC",
+      "lib_id": "preset:C0603",
+      "package": "C0603",
+      "evidence_ref": "E-PASSIVE",
+      "value": "100nF",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    {
+      "refdes": "CU2D",
+      "mpn": "MLCC",
+      "lib_id": "preset:C0603",
+      "package": "C0603",
+      "evidence_ref": "E-PASSIVE",
+      "value": "100nF",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    {
+      "refdes": "CU2E",
+      "mpn": "MLCC",
+      "lib_id": "preset:C0603",
+      "package": "C0603",
+      "evidence_ref": "E-PASSIVE",
+      "value": "4.7µF/10V",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    {
+      "refdes": "CVDDA1",
+      "mpn": "MLCC",
+      "lib_id": "preset:C0603",
+      "package": "C0603",
+      "evidence_ref": "E-PASSIVE",
+      "value": "1µF",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    {
+      "refdes": "CVDDA2",
+      "mpn": "MLCC",
+      "lib_id": "preset:C0603",
+      "package": "C0603",
+      "evidence_ref": "E-PASSIVE",
+      "value": "100nF",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    {
+      "refdes": "CNRST",
+      "mpn": "MLCC",
+      "lib_id": "preset:C0603",
+      "package": "C0603",
+      "evidence_ref": "E-PASSIVE",
+      "value": "100nF",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    {
+      "refdes": "RNRST",
+      "mpn": "电阻",
+      "lib_id": "preset:R0603",
+      "package": "R0603",
+      "evidence_ref": "E-PASSIVE",
+      "value": "10k",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    {
+      "refdes": "RBOOT",
+      "mpn": "电阻",
+      "lib_id": "preset:R0603",
+      "package": "R0603",
+      "evidence_ref": "E-PASSIVE",
+      "value": "10k",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    {
+      "refdes": "RNTC",
+      "mpn": "电阻",
+      "lib_id": "preset:R0603",
+      "package": "R0603",
+      "evidence_ref": "E-PASSIVE",
+      "value": "10k 1%",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    {
+      "refdes": "CNTC",
+      "mpn": "MLCC",
+      "lib_id": "preset:C0603",
+      "package": "C0603",
+      "evidence_ref": "E-PASSIVE",
+      "value": "100nF",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    {
+      "refdes": "RAUX_T",
+      "mpn": "电阻",
+      "lib_id": "preset:R0603",
+      "package": "R0603",
+      "evidence_ref": "E-PASSIVE",
+      "value": "45.3k 1%",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    {
+      "refdes": "RAUX_B",
+      "mpn": "电阻",
+      "lib_id": "preset:R0603",
+      "package": "R0603",
+      "evidence_ref": "E-PASSIVE",
+      "value": "10k 1%",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    {
+      "refdes": "REN",
+      "mpn": "电阻",
+      "lib_id": "preset:R0603",
+      "package": "R0603",
+      "evidence_ref": "E-PASSIVE",
+      "value": "100k",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    {
+      "refdes": "CBOOT",
+      "mpn": "MLCC",
+      "lib_id": "preset:C0603",
+      "package": "C0603",
+      "evidence_ref": "E-PASSIVE",
+      "value": "100nF/25V",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    {
+      "refdes": "CAUX_IN1",
+      "mpn": "MLCC",
+      "lib_id": "preset:C1206",
+      "package": "C1206",
+      "evidence_ref": "E-PASSIVE",
+      "value": "10µF/25V",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    {
+      "refdes": "CAUX_IN2",
+      "mpn": "MLCC",
+      "lib_id": "preset:C0603",
+      "package": "C0603",
+      "evidence_ref": "E-PASSIVE",
+      "value": "100nF/50V",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    {
+      "refdes": "CAUX_O1",
+      "mpn": "MLCC",
+      "lib_id": "preset:C0805",
+      "package": "C0805",
+      "evidence_ref": "E-PASSIVE",
+      "value": "22µF/10V",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    {
+      "refdes": "CAUX_O2",
+      "mpn": "MLCC",
+      "lib_id": "preset:C0805",
+      "package": "C0805",
+      "evidence_ref": "E-PASSIVE",
+      "value": "22µF/10V",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    {
+      "refdes": "CIN_HF1",
+      "mpn": "MLCC",
+      "lib_id": "preset:C0603",
+      "package": "C0603",
+      "evidence_ref": "E-PASSIVE",
+      "value": "100nF/50V",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    {
+      "refdes": "CIN_HF2",
+      "mpn": "MLCC",
+      "lib_id": "preset:C0603",
+      "package": "C0603",
+      "evidence_ref": "E-PASSIVE",
+      "value": "100nF/50V",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    {
+      "refdes": "COUT_HF1",
+      "mpn": "MLCC",
+      "lib_id": "preset:C0603",
+      "package": "C0603",
+      "evidence_ref": "E-PASSIVE",
+      "value": "100nF/50V",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    {
+      "refdes": "COUT_HF2",
+      "mpn": "MLCC",
+      "lib_id": "preset:C0603",
+      "package": "C0603",
+      "evidence_ref": "E-PASSIVE",
+      "value": "100nF/50V",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    {
+      "refdes": "TP1",
+      "mpn": "测试点",
+      "lib_id": "preset:TP-1.0",
+      "package": "TP-1.0",
+      "evidence_ref": "E-PASSIVE",
+      "role": "VIN",
+      "pins": {
+        "1": "T"
+      }
+    },
+    {
+      "refdes": "TP2",
+      "mpn": "测试点",
+      "lib_id": "preset:TP-1.0",
+      "package": "TP-1.0",
+      "evidence_ref": "E-PASSIVE",
+      "role": "VOUT",
+      "pins": {
+        "1": "T"
+      }
+    },
+    {
+      "refdes": "TP3",
+      "mpn": "测试点",
+      "lib_id": "preset:TP-1.0",
+      "package": "TP-1.0",
+      "evidence_ref": "E-PASSIVE",
+      "role": "SW1",
+      "pins": {
+        "1": "T"
+      }
+    },
+    {
+      "refdes": "TP4",
+      "mpn": "测试点",
+      "lib_id": "preset:TP-1.0",
+      "package": "TP-1.0",
+      "evidence_ref": "E-PASSIVE",
+      "role": "SW2",
+      "pins": {
+        "1": "T"
+      }
+    },
+    {
+      "refdes": "TP5",
+      "mpn": "测试点",
+      "lib_id": "preset:TP-1.0",
+      "package": "TP-1.0",
+      "evidence_ref": "E-PASSIVE",
+      "role": "GND",
+      "pins": {
+        "1": "T"
+      }
+    }
+  ],
+  "expected_netlist": [
+    {
+      "net": "VIN",
+      "pins": [
+        {
+          "device": "J1",
+          "pin": "1"
+        },
+        {
+          "device": "RS2",
+          "pin": "1"
+        },
+        {
+          "device": "U1",
+          "pin": "19"
+        },
+        {
+          "device": "U1",
+          "pin": "16"
+        },
+        {
+          "device": "U3",
+          "pin": "10"
+        },
+        {
+          "device": "U3",
+          "pin": "8"
+        },
+        {
+          "device": "CB1",
+          "pin": "1"
+        },
+        {
+          "device": "REN",
+          "pin": "1"
+        },
+        {
+          "device": "RS2P",
+          "pin": "1"
+        },
+        {
+          "device": "TP1",
+          "pin": "1"
+        },
+        {
+          "device": "U5",
+          "pin": "3"
+        },
+        {
+          "device": "CAUX_IN1",
+          "pin": "1"
+        },
+        {
+          "device": "CAUX_IN2",
+          "pin": "1"
+        },
+        {
+          "device": "CIN3",
+          "pin": "1"
+        }
+      ],
+      "decision_refs": [
+        "D-TOPOLOGY",
+        "D-SENSING",
+        "D-AUXPOWER"
+      ]
+    },
+    {
+      "net": "VIN_PWR",
+      "pins": [
+        {
+          "device": "RS2",
+          "pin": "2"
+        },
+        {
+          "device": "Q1",
+          "pin": "5"
+        },
+        {
+          "device": "Q1",
+          "pin": "6"
+        },
+        {
+          "device": "Q1",
+          "pin": "7"
+        },
+        {
+          "device": "Q1",
+          "pin": "8"
+        },
+        {
+          "device": "CI1",
+          "pin": "1"
+        },
+        {
+          "device": "CI2",
+          "pin": "1"
+        },
+        {
+          "device": "CI3",
+          "pin": "1"
+        },
+        {
+          "device": "CI4",
+          "pin": "1"
+        },
+        {
+          "device": "CI5",
+          "pin": "1"
+        },
+        {
+          "device": "CI6",
+          "pin": "1"
+        },
+        {
+          "device": "CIN_HF1",
+          "pin": "1"
+        },
+        {
+          "device": "CIN_HF2",
+          "pin": "1"
+        },
+        {
+          "device": "RS2N",
+          "pin": "1"
+        },
+        {
+          "device": "CIN3",
+          "pin": "2"
+        }
+      ],
+      "decision_refs": [
+        "D-TOPOLOGY",
+        "D-SENSING"
+      ]
+    },
+    {
+      "net": "SW1",
+      "pins": [
+        {
+          "device": "Q1",
+          "pin": "1"
+        },
+        {
+          "device": "Q1",
+          "pin": "2"
+        },
+        {
+          "device": "Q1",
+          "pin": "3"
+        },
+        {
+          "device": "Q2",
+          "pin": "5"
+        },
+        {
+          "device": "Q2",
+          "pin": "6"
+        },
+        {
+          "device": "Q2",
+          "pin": "7"
+        },
+        {
+          "device": "Q2",
+          "pin": "8"
+        },
+        {
+          "device": "L1",
+          "pin": "1"
+        },
+        {
+          "device": "U1",
+          "pin": "28"
+        },
+        {
+          "device": "CBT1",
+          "pin": "2"
+        },
+        {
+          "device": "RSN1",
+          "pin": "1"
+        },
+        {
+          "device": "TP3",
+          "pin": "1"
+        }
+      ],
+      "decision_refs": [
+        "D-TOPOLOGY"
+      ]
+    },
+    {
+      "net": "SW2",
+      "pins": [
+        {
+          "device": "L1",
+          "pin": "2"
+        },
+        {
+          "device": "Q3",
+          "pin": "5"
+        },
+        {
+          "device": "Q3",
+          "pin": "6"
+        },
+        {
+          "device": "Q3",
+          "pin": "7"
+        },
+        {
+          "device": "Q3",
+          "pin": "8"
+        },
+        {
+          "device": "Q4",
+          "pin": "1"
+        },
+        {
+          "device": "Q4",
+          "pin": "2"
+        },
+        {
+          "device": "Q4",
+          "pin": "3"
+        },
+        {
+          "device": "U1",
+          "pin": "22"
+        },
+        {
+          "device": "CBT2",
+          "pin": "2"
+        },
+        {
+          "device": "RSN2",
+          "pin": "1"
+        },
+        {
+          "device": "TP4",
+          "pin": "1"
+        }
+      ],
+      "decision_refs": [
+        "D-TOPOLOGY"
+      ]
+    },
+    {
+      "net": "VOUT_PWR",
+      "pins": [
+        {
+          "device": "Q4",
+          "pin": "5"
+        },
+        {
+          "device": "Q4",
+          "pin": "6"
+        },
+        {
+          "device": "Q4",
+          "pin": "7"
+        },
+        {
+          "device": "Q4",
+          "pin": "8"
+        },
+        {
+          "device": "CO1",
+          "pin": "1"
+        },
+        {
+          "device": "CO2",
+          "pin": "1"
+        },
+        {
+          "device": "CO3",
+          "pin": "1"
+        },
+        {
+          "device": "CO4",
+          "pin": "1"
+        },
+        {
+          "device": "CO5",
+          "pin": "1"
+        },
+        {
+          "device": "CO6",
+          "pin": "1"
+        },
+        {
+          "device": "CO7",
+          "pin": "1"
+        },
+        {
+          "device": "CO8",
+          "pin": "1"
+        },
+        {
+          "device": "CB2",
+          "pin": "1"
+        },
+        {
+          "device": "CB3",
+          "pin": "1"
+        },
+        {
+          "device": "COUT_HF1",
+          "pin": "1"
+        },
+        {
+          "device": "U1",
+          "pin": "31"
+        },
+        {
+          "device": "RS1",
+          "pin": "2"
+        },
+        {
+          "device": "RS1P",
+          "pin": "1"
+        },
+        {
+          "device": "U4",
+          "pin": "10"
+        },
+        {
+          "device": "CIN4",
+          "pin": "1"
+        }
+      ],
+      "decision_refs": [
+        "D-TOPOLOGY",
+        "D-SENSING"
+      ]
+    },
+    {
+      "net": "VOUT",
+      "pins": [
+        {
+          "device": "RS1",
+          "pin": "1"
+        },
+        {
+          "device": "J2",
+          "pin": "1"
+        },
+        {
+          "device": "U4",
+          "pin": "9"
+        },
+        {
+          "device": "U4",
+          "pin": "8"
+        },
+        {
+          "device": "RS1N",
+          "pin": "1"
+        },
+        {
+          "device": "TP2",
+          "pin": "1"
+        },
+        {
+          "device": "CIN4",
+          "pin": "2"
+        },
+        {
+          "device": "COUT_HF2",
+          "pin": "1"
+        }
+      ],
+      "decision_refs": [
+        "D-SENSING"
+      ]
+    },
+    {
+      "net": "GND",
+      "pins": [
+        {
+          "device": "J1",
+          "pin": "2"
+        },
+        {
+          "device": "J2",
+          "pin": "2"
+        },
+        {
+          "device": "Q2",
+          "pin": "1"
+        },
+        {
+          "device": "Q2",
+          "pin": "2"
+        },
+        {
+          "device": "Q2",
+          "pin": "3"
+        },
+        {
+          "device": "Q3",
+          "pin": "1"
+        },
+        {
+          "device": "Q3",
+          "pin": "2"
+        },
+        {
+          "device": "Q3",
+          "pin": "3"
+        },
+        {
+          "device": "U1",
+          "pin": "12"
+        },
+        {
+          "device": "U1",
+          "pin": "26"
+        },
+        {
+          "device": "U1",
+          "pin": "33"
+        },
+        {
+          "device": "U1",
+          "pin": "13"
+        },
+        {
+          "device": "CI1",
+          "pin": "2"
+        },
+        {
+          "device": "CI2",
+          "pin": "2"
+        },
+        {
+          "device": "CI3",
+          "pin": "2"
+        },
+        {
+          "device": "CI4",
+          "pin": "2"
+        },
+        {
+          "device": "CI5",
+          "pin": "2"
+        },
+        {
+          "device": "CI6",
+          "pin": "2"
+        },
+        {
+          "device": "CIN_HF1",
+          "pin": "2"
+        },
+        {
+          "device": "CIN_HF2",
+          "pin": "2"
+        },
+        {
+          "device": "CO1",
+          "pin": "2"
+        },
+        {
+          "device": "CO2",
+          "pin": "2"
+        },
+        {
+          "device": "CO3",
+          "pin": "2"
+        },
+        {
+          "device": "CO4",
+          "pin": "2"
+        },
+        {
+          "device": "CO5",
+          "pin": "2"
+        },
+        {
+          "device": "CO6",
+          "pin": "2"
+        },
+        {
+          "device": "CO7",
+          "pin": "2"
+        },
+        {
+          "device": "CO8",
+          "pin": "2"
+        },
+        {
+          "device": "CB1",
+          "pin": "2"
+        },
+        {
+          "device": "CB2",
+          "pin": "2"
+        },
+        {
+          "device": "CB3",
+          "pin": "2"
+        },
+        {
+          "device": "COUT_HF1",
+          "pin": "2"
+        },
+        {
+          "device": "COUT_HF2",
+          "pin": "2"
+        },
+        {
+          "device": "CVBAT",
+          "pin": "2"
+        },
+        {
+          "device": "CVBUS",
+          "pin": "2"
+        },
+        {
+          "device": "CVCC",
+          "pin": "2"
+        },
+        {
+          "device": "CVDRV",
+          "pin": "2"
+        },
+        {
+          "device": "CC1",
+          "pin": "2"
+        },
+        {
+          "device": "CDITH",
+          "pin": "2"
+        },
+        {
+          "device": "CACIN",
+          "pin": "2"
+        },
+        {
+          "device": "RCE",
+          "pin": "2"
+        },
+        {
+          "device": "RINDET",
+          "pin": "2"
+        },
+        {
+          "device": "CSN1",
+          "pin": "2"
+        },
+        {
+          "device": "CSN2",
+          "pin": "2"
+        },
+        {
+          "device": "U3",
+          "pin": "7"
+        },
+        {
+          "device": "U3",
+          "pin": "1"
+        },
+        {
+          "device": "U3",
+          "pin": "2"
+        },
+        {
+          "device": "U4",
+          "pin": "7"
+        },
+        {
+          "device": "U4",
+          "pin": "1"
+        },
+        {
+          "device": "CU3",
+          "pin": "2"
+        },
+        {
+          "device": "CU4",
+          "pin": "2"
+        },
+        {
+          "device": "U2",
+          "pin": "8"
+        },
+        {
+          "device": "U2",
+          "pin": "23"
+        },
+        {
+          "device": "U2",
+          "pin": "35"
+        },
+        {
+          "device": "U2",
+          "pin": "47"
+        },
+        {
+          "device": "CU2A",
+          "pin": "2"
+        },
+        {
+          "device": "CU2B",
+          "pin": "2"
+        },
+        {
+          "device": "CU2C",
+          "pin": "2"
+        },
+        {
+          "device": "CU2D",
+          "pin": "2"
+        },
+        {
+          "device": "CU2E",
+          "pin": "2"
+        },
+        {
+          "device": "CVDDA1",
+          "pin": "2"
+        },
+        {
+          "device": "CVDDA2",
+          "pin": "2"
+        },
+        {
+          "device": "CNRST",
+          "pin": "2"
+        },
+        {
+          "device": "RBOOT",
+          "pin": "2"
+        },
+        {
+          "device": "CNTC",
+          "pin": "2"
+        },
+        {
+          "device": "RT1",
+          "pin": "2"
+        },
+        {
+          "device": "U5",
+          "pin": "1"
+        },
+        {
+          "device": "CAUX_IN1",
+          "pin": "2"
+        },
+        {
+          "device": "CAUX_IN2",
+          "pin": "2"
+        },
+        {
+          "device": "CAUX_O1",
+          "pin": "2"
+        },
+        {
+          "device": "CAUX_O2",
+          "pin": "2"
+        },
+        {
+          "device": "RAUX_B",
+          "pin": "2"
+        },
+        {
+          "device": "SW1",
+          "pin": "3"
+        },
+        {
+          "device": "SW2",
+          "pin": "3"
+        },
+        {
+          "device": "SW3",
+          "pin": "3"
+        },
+        {
+          "device": "SW4",
+          "pin": "3"
+        },
+        {
+          "device": "J3",
+          "pin": "1"
+        },
+        {
+          "device": "J4",
+          "pin": "4"
+        },
+        {
+          "device": "TP5",
+          "pin": "1"
+        }
+      ],
+      "decision_refs": [
+        "D-PROTECTION"
+      ]
+    },
+    {
+      "net": "HD1",
+      "pins": [
+        {
+          "device": "U1",
+          "pin": "29"
+        },
+        {
+          "device": "RG1",
+          "pin": "1"
+        }
+      ],
+      "decision_refs": [
+        "D-TOPOLOGY"
+      ]
+    },
+    {
+      "net": "G1",
+      "pins": [
+        {
+          "device": "RG1",
+          "pin": "2"
+        },
+        {
+          "device": "Q1",
+          "pin": "4"
+        }
+      ]
+    },
+    {
+      "net": "LD1",
+      "pins": [
+        {
+          "device": "U1",
+          "pin": "27"
+        },
+        {
+          "device": "RG2",
+          "pin": "1"
+        }
+      ]
+    },
+    {
+      "net": "G2",
+      "pins": [
+        {
+          "device": "RG2",
+          "pin": "2"
+        },
+        {
+          "device": "Q2",
+          "pin": "4"
+        }
+      ]
+    },
+    {
+      "net": "LD2",
+      "pins": [
+        {
+          "device": "U1",
+          "pin": "23"
+        },
+        {
+          "device": "RG3",
+          "pin": "1"
+        }
+      ]
+    },
+    {
+      "net": "G3",
+      "pins": [
+        {
+          "device": "RG3",
+          "pin": "2"
+        },
+        {
+          "device": "Q3",
+          "pin": "4"
+        }
+      ]
+    },
+    {
+      "net": "HD2",
+      "pins": [
+        {
+          "device": "U1",
+          "pin": "21"
+        },
+        {
+          "device": "RG4",
+          "pin": "1"
+        }
+      ]
+    },
+    {
+      "net": "G4",
+      "pins": [
+        {
+          "device": "RG4",
+          "pin": "2"
+        },
+        {
+          "device": "Q4",
+          "pin": "4"
+        }
+      ]
+    },
+    {
+      "net": "BT1",
+      "pins": [
+        {
+          "device": "U1",
+          "pin": "30"
+        },
+        {
+          "device": "CBT1",
+          "pin": "1"
+        }
+      ]
+    },
+    {
+      "net": "BT2",
+      "pins": [
+        {
+          "device": "U1",
+          "pin": "20"
+        },
+        {
+          "device": "CBT2",
+          "pin": "1"
+        }
+      ]
+    },
+    {
+      "net": "VCC",
+      "pins": [
+        {
+          "device": "U1",
+          "pin": "24"
+        },
+        {
+          "device": "U1",
+          "pin": "25"
+        },
+        {
+          "device": "CVCC",
+          "pin": "1"
+        },
+        {
+          "device": "CVDRV",
+          "pin": "1"
+        },
+        {
+          "device": "RPSTOP",
+          "pin": "2"
+        }
+      ],
+      "decision_refs": [
+        "D-TOPOLOGY"
+      ]
+    },
+    {
+      "net": "COMP",
+      "pins": [
+        {
+          "device": "U1",
+          "pin": "15"
+        },
+        {
+          "device": "RC1",
+          "pin": "1"
+        }
+      ]
+    },
+    {
+      "net": "COMP_C",
+      "pins": [
+        {
+          "device": "RC1",
+          "pin": "2"
+        },
+        {
+          "device": "CC1",
+          "pin": "1"
+        }
+      ]
+    },
+    {
+      "net": "SNS1P",
+      "pins": [
+        {
+          "device": "U1",
+          "pin": "1"
+        },
+        {
+          "device": "RS1P",
+          "pin": "2"
+        },
+        {
+          "device": "CSNS1",
+          "pin": "1"
+        }
+      ],
+      "decision_refs": [
+        "D-SENSING"
+      ]
+    },
+    {
+      "net": "SNS1N",
+      "pins": [
+        {
+          "device": "U1",
+          "pin": "32"
+        },
+        {
+          "device": "RS1N",
+          "pin": "2"
+        },
+        {
+          "device": "CSNS1",
+          "pin": "2"
+        }
+      ],
+      "decision_refs": [
+        "D-SENSING"
+      ]
+    },
+    {
+      "net": "SNS2P",
+      "pins": [
+        {
+          "device": "U1",
+          "pin": "18"
+        },
+        {
+          "device": "RS2P",
+          "pin": "2"
+        },
+        {
+          "device": "CSNS2",
+          "pin": "1"
+        }
+      ],
+      "decision_refs": [
+        "D-SENSING"
+      ]
+    },
+    {
+      "net": "SNS2N",
+      "pins": [
+        {
+          "device": "U1",
+          "pin": "17"
+        },
+        {
+          "device": "RS2N",
+          "pin": "2"
+        },
+        {
+          "device": "CSNS2",
+          "pin": "2"
+        }
+      ],
+      "decision_refs": [
+        "D-SENSING"
+      ]
+    },
+    {
+      "net": "nCE",
+      "pins": [
+        {
+          "device": "U1",
+          "pin": "7"
+        },
+        {
+          "device": "U2",
+          "pin": "18"
+        },
+        {
+          "device": "RCE",
+          "pin": "1"
+        }
+      ],
+      "decision_refs": [
+        "D-PROTECTION"
+      ]
+    },
+    {
+      "net": "PSTOP",
+      "pins": [
+        {
+          "device": "U1",
+          "pin": "8"
+        },
+        {
+          "device": "RPSTOP",
+          "pin": "1"
+        }
+      ],
+      "decision_refs": [
+        "D-PROTECTION"
+      ]
+    },
+    {
+      "net": "INTn",
+      "pins": [
+        {
+          "device": "U1",
+          "pin": "11"
+        },
+        {
+          "device": "U2",
+          "pin": "19"
+        },
+        {
+          "device": "RINT",
+          "pin": "1"
+        }
+      ]
+    },
+    {
+      "net": "ACIN",
+      "pins": [
+        {
+          "device": "U1",
+          "pin": "6"
+        },
+        {
+          "device": "CACIN",
+          "pin": "1"
+        }
+      ]
+    },
+    {
+      "net": "INDET",
+      "pins": [
+        {
+          "device": "U1",
+          "pin": "5"
+        },
+        {
+          "device": "RINDET",
+          "pin": "1"
+        }
+      ]
+    },
+    {
+      "net": "DITH",
+      "pins": [
+        {
+          "device": "U1",
+          "pin": "4"
+        },
+        {
+          "device": "CDITH",
+          "pin": "1"
+        }
+      ]
+    },
+    {
+      "net": "SN1",
+      "pins": [
+        {
+          "device": "RSN1",
+          "pin": "2"
+        },
+        {
+          "device": "CSN1",
+          "pin": "1"
+        }
+      ]
+    },
+    {
+      "net": "SN2",
+      "pins": [
+        {
+          "device": "RSN2",
+          "pin": "2"
+        },
+        {
+          "device": "CSN2",
+          "pin": "1"
+        }
+      ]
+    },
+    {
+      "net": "SCL",
+      "pins": [
+        {
+          "device": "U1",
+          "pin": "9"
+        },
+        {
+          "device": "U2",
+          "pin": "42"
+        },
+        {
+          "device": "U3",
+          "pin": "5"
+        },
+        {
+          "device": "U4",
+          "pin": "5"
+        },
+        {
+          "device": "J3",
+          "pin": "3"
+        },
+        {
+          "device": "RP1",
+          "pin": "1"
+        }
+      ],
+      "decision_refs": [
+        "D-CONTROL"
+      ]
+    },
+    {
+      "net": "SDA",
+      "pins": [
+        {
+          "device": "U1",
+          "pin": "10"
+        },
+        {
+          "device": "U2",
+          "pin": "43"
+        },
+        {
+          "device": "U3",
+          "pin": "4"
+        },
+        {
+          "device": "U4",
+          "pin": "4"
+        },
+        {
+          "device": "J3",
+          "pin": "4"
+        },
+        {
+          "device": "RP2",
+          "pin": "1"
+        }
+      ],
+      "decision_refs": [
+        "D-CONTROL"
+      ]
+    },
+    {
+      "net": "3V3",
+      "pins": [
+        {
+          "device": "L2",
+          "pin": "2"
+        },
+        {
+          "device": "CAUX_O1",
+          "pin": "1"
+        },
+        {
+          "device": "CAUX_O2",
+          "pin": "1"
+        },
+        {
+          "device": "U2",
+          "pin": "1"
+        },
+        {
+          "device": "U2",
+          "pin": "24"
+        },
+        {
+          "device": "U2",
+          "pin": "36"
+        },
+        {
+          "device": "U2",
+          "pin": "48"
+        },
+        {
+          "device": "U2",
+          "pin": "9"
+        },
+        {
+          "device": "CU2A",
+          "pin": "1"
+        },
+        {
+          "device": "CU2B",
+          "pin": "1"
+        },
+        {
+          "device": "CU2C",
+          "pin": "1"
+        },
+        {
+          "device": "CU2D",
+          "pin": "1"
+        },
+        {
+          "device": "CU2E",
+          "pin": "1"
+        },
+        {
+          "device": "CVDDA1",
+          "pin": "1"
+        },
+        {
+          "device": "CVDDA2",
+          "pin": "1"
+        },
+        {
+          "device": "RNRST",
+          "pin": "1"
+        },
+        {
+          "device": "U3",
+          "pin": "6"
+        },
+        {
+          "device": "U4",
+          "pin": "6"
+        },
+        {
+          "device": "U4",
+          "pin": "2"
+        },
+        {
+          "device": "CU3",
+          "pin": "1"
+        },
+        {
+          "device": "CU4",
+          "pin": "1"
+        },
+        {
+          "device": "RA3",
+          "pin": "1"
+        },
+        {
+          "device": "RA4",
+          "pin": "1"
+        },
+        {
+          "device": "RP1",
+          "pin": "2"
+        },
+        {
+          "device": "RP2",
+          "pin": "2"
+        },
+        {
+          "device": "RINT",
+          "pin": "2"
+        },
+        {
+          "device": "RNTC",
+          "pin": "1"
+        },
+        {
+          "device": "J3",
+          "pin": "2"
+        },
+        {
+          "device": "J4",
+          "pin": "1"
+        },
+        {
+          "device": "RAUX_T",
+          "pin": "1"
+        }
+      ],
+      "decision_refs": [
+        "D-AUXPOWER",
+        "D-CONTROL"
+      ]
+    },
+    {
+      "net": "SW_AUX",
+      "pins": [
+        {
+          "device": "U5",
+          "pin": "2"
+        },
+        {
+          "device": "L2",
+          "pin": "1"
+        },
+        {
+          "device": "CBOOT",
+          "pin": "2"
+        }
+      ],
+      "decision_refs": [
+        "D-AUXPOWER"
+      ]
+    },
+    {
+      "net": "BOOT_AUX",
+      "pins": [
+        {
+          "device": "U5",
+          "pin": "6"
+        },
+        {
+          "device": "CBOOT",
+          "pin": "1"
+        }
+      ]
+    },
+    {
+      "net": "FB_AUX",
+      "pins": [
+        {
+          "device": "U5",
+          "pin": "4"
+        },
+        {
+          "device": "RAUX_T",
+          "pin": "2"
+        },
+        {
+          "device": "RAUX_B",
+          "pin": "1"
+        }
+      ]
+    },
+    {
+      "net": "EN_AUX",
+      "pins": [
+        {
+          "device": "U5",
+          "pin": "5"
+        },
+        {
+          "device": "REN",
+          "pin": "2"
+        }
+      ]
+    },
+    {
+      "net": "ALERT_IN",
+      "pins": [
+        {
+          "device": "U3",
+          "pin": "3"
+        },
+        {
+          "device": "U2",
+          "pin": "21"
+        },
+        {
+          "device": "RA3",
+          "pin": "2"
+        }
+      ]
+    },
+    {
+      "net": "ALERT_OUT",
+      "pins": [
+        {
+          "device": "U4",
+          "pin": "3"
+        },
+        {
+          "device": "U2",
+          "pin": "22"
+        },
+        {
+          "device": "RA4",
+          "pin": "2"
+        }
+      ]
+    },
+    {
+      "net": "KEY_SET",
+      "pins": [
+        {
+          "device": "U2",
+          "pin": "10"
+        },
+        {
+          "device": "SW1",
+          "pin": "1"
+        }
+      ],
+      "decision_refs": [
+        "D-CONTROL"
+      ]
+    },
+    {
+      "net": "KEY_UP",
+      "pins": [
+        {
+          "device": "U2",
+          "pin": "11"
+        },
+        {
+          "device": "SW2",
+          "pin": "1"
+        }
+      ]
+    },
+    {
+      "net": "KEY_DOWN",
+      "pins": [
+        {
+          "device": "U2",
+          "pin": "12"
+        },
+        {
+          "device": "SW3",
+          "pin": "1"
+        }
+      ]
+    },
+    {
+      "net": "KEY_OK",
+      "pins": [
+        {
+          "device": "U2",
+          "pin": "13"
+        },
+        {
+          "device": "SW4",
+          "pin": "1"
+        }
+      ]
+    },
+    {
+      "net": "NTC_ADC",
+      "pins": [
+        {
+          "device": "U2",
+          "pin": "14"
+        },
+        {
+          "device": "RNTC",
+          "pin": "2"
+        },
+        {
+          "device": "RT1",
+          "pin": "1"
+        },
+        {
+          "device": "CNTC",
+          "pin": "1"
+        }
+      ],
+      "decision_refs": [
+        "D-PROTECTION"
+      ]
+    },
+    {
+      "net": "NRST",
+      "pins": [
+        {
+          "device": "U2",
+          "pin": "7"
+        },
+        {
+          "device": "CNRST",
+          "pin": "1"
+        },
+        {
+          "device": "RNRST",
+          "pin": "2"
+        }
+      ]
+    },
+    {
+      "net": "BOOT0",
+      "pins": [
+        {
+          "device": "U2",
+          "pin": "44"
+        },
+        {
+          "device": "RBOOT",
+          "pin": "1"
+        }
+      ]
+    },
+    {
+      "net": "SWDIO",
+      "pins": [
+        {
+          "device": "U2",
+          "pin": "34"
+        },
+        {
+          "device": "J4",
+          "pin": "2"
+        }
+      ]
+    },
+    {
+      "net": "SWCLK",
+      "pins": [
+        {
+          "device": "U2",
+          "pin": "37"
+        },
+        {
+          "device": "J4",
+          "pin": "3"
+        }
+      ]
+    }
+  ],
+  "open_items": [
+    "FREQ_SET实际档位待完整寄存器表核对；300kHz敏感性已算（纹波≈30.1mVpp仍<50mVpp）",
+    "3.3–3.6V低于内部DAC±2%精度档下限(3.6V)，靠MCU对INA226实测闭环微调DAC码补偿，实物校准待打样",
+    "RS1=5mΩ偏离datasheet推荐10mΩ：EVM公式10mΩ/RS1缩放支持，8A限流必需；限流精度实物校准",
+    "dcr=3mΩ/tr_tf=20ns/qg=25nC为保守声明值，电感/FET规格书核对",
+    "FB_SEL=0内部模式下FB脚悬空处理、DIS_ShortFoldBack位地址待完整寄存器表逐位核对",
+    "INT上拉接3V3（开漏，偏离应用笔记VCC上拉建议，MCU电平安全优先）",
+    "固件接口契约已交付（module_design.md §7）；完整固件源码与实物联调属后续阶段",
+    "TVS输入防护延后为P8增量变更候选"
+  ],
+  "revisions": [
+    {
+      "rev": 2,
+      "date": "2026-12-18",
+      "change": "COUT_HF2 pin1 VOUT_PWR->VOUT：输出端子轨缺对地HF去耦（build I002 真缺陷 F-11）",
+      "refs": [
+        "R-RIPPLE"
+      ]
+    }
+  ]
+}

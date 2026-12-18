@@ -1,0 +1,11 @@
+{
+  "wp_id": "it01-r2-t1-P3-03",
+  "status": "pass",
+  "artifacts": [
+    "verif_it01_r2.json"
+  ],
+  "evidence_refs": [],
+  "unresolved": [],
+  "next_suggestion": "进入 P4",
+  "skill_version": "0.1.0"
+}

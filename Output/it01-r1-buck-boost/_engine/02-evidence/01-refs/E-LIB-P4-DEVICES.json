@@ -1,0 +1,8 @@
+{
+  "evidence_id": "E-LIB-P4-DEVICES",
+  "source": "嘉立创EDA专业版4.1.123系统库 libraryUuid=0819f05c4eef4c71ace90d822a990e87（eda.js search/pins 真机查询，2026-12-18）",
+  "kind": "library",
+  "excerpt": "P4定案器件：U1 SC8815QDER C429908 QFN-32_L4.0-W4.0-P0.40-BL-EP2.7（另见E-LIB-SC8815）；U2 STM32F103C8T6 C8734 LQFP-48_L7.0-W7.0-P0.50-LS9.0-BL；U3/U4 INA226AIDGSR C49851 MSOP-10_L3.0-W3.0-P0.50-LS5.0-BL（36V共模，覆盖24V输出）；Q1-Q4 CSD18540Q5B C86513 VSON-CLIP-8_L5.0-W6.0-P1.27-BL（60V，LCSC导通电阻2.6mΩ，设计取3mΩ保守值，栅驱5V=VDRV接VCC）；L1 SPM12565VT-4R7M-D C2048059 IND-SMD_L13.0-W12.8（4.7µH额定14A/Isat22.2A）；U5 TPS54202DDCR C191884 SOT-23-6（4.5–28V/2A活跃料，F-04替代链终点）；J1/J2 WJ500V-5.08-02P-14-00A C138464 CONN-TH_2P-P5.08-WJ500V-5.08-2P（真5.08间距，排除C8465/C9900016950名实不符项）；RT1 NTC SDNT1608X103F3950FTF C279936 R0603（10k±1% B3950±1%）；C-BULK 贴片铝电解100µF/35V C9900003690 CAP-SMD_BD6.3-L6.6-W6.6-LS7.4-FD（输入1只+输出2只共用同一料号）。TPS54202为同步整流（TI datasheet：双内置FET、内部补偿、500kHz），无需外部续流二极管。五颗IC官方引脚表见 research/p4-pin-tables.json。",
+  "locator": "eda.js search --q / pins --lcsc 真机返回（会话2026-12-18）",
+  "source_version": "4.1.123"
+}

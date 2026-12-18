@@ -1,0 +1,22 @@
+{
+  "wp_id": "it01-r1-t1-P5-06",
+  "status": "pass",
+  "artifacts": [
+    "build_plan_it01_r1.json",
+    "_engine/03-tasks/it01-r1-t1/02-build/build-report.json",
+    "_engine/03-tasks/it01-r1-t1/02-build/netlist-readback.json",
+    "06-review/zero-diff-r1.json"
+  ],
+  "evidence_refs": [
+    "netlist-readback",
+    "sch-drc"
+  ],
+  "unresolved": [
+    "adapter.build 以 JSON 解析 build.js 文本输出，真机已建板但引擎判失败（F-23），本轮由脚本旁路取证",
+    "P5 出口 diff_zero_or_expected 无引擎实现，零差比对为人工脚本（F-21）",
+    "ERC 0 err / 3 条 W002 去耦告警（U5 VIN、U2 3V3、VCC 页）待复核",
+    "lint L010 悬空线端告警若干（视觉层，未连错网络）"
+  ],
+  "next_suggestion": "P5 零差 298/298 达成；本轮范围到此为止，不启动 P6 布线",
+  "skill_version": "0.1.0"
+}

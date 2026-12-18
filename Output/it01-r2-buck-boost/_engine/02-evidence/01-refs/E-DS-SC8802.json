@@ -1,0 +1,8 @@
+{
+  "evidence_id": "E-DS-SC8802",
+  "source": "https://www.lcsc.com/datasheet/C252406.pdf ; https://www.southchip.com/rest/assets/55ba58e3-c908-4822-a3de-b99914289efa/SC8802_EVM_User%20guide_20241217.pdf",
+  "kind": "datasheet",
+  "excerpt": "SC8802：同步4管双向升降压充放电控制器，无I2C；电压/限流用电阻设置+PWM信号(20–100kHz)动态调节；DIR脚控制方向；VBAT 2–30V，VBUS 2.7–36V；10V/2A栅极驱动；200–600kHz。结论：备选；PWM设定0.1V步进的精度与噪声控制劣于SC8815 I2C方案，不选。",
+  "locator": "SC8802 datasheet §1简介/§7.3推荐操作条件；EVM User Guide §1",
+  "source_version": "2026-12-18检索"
+}

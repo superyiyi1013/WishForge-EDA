@@ -1,0 +1,13 @@
+{
+  "wp_id": "it01-r2-t1-P4-04",
+  "status": "pass",
+  "artifacts": [
+    "design_it01_r2.json"
+  ],
+  "evidence_refs": [
+    "E-LIB-P4-DEVICES"
+  ],
+  "unresolved": [],
+  "next_suggestion": "进入 P5",
+  "skill_version": "0.1.0"
+}

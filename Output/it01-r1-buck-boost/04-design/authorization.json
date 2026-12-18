@@ -1,0 +1,25 @@
+{
+  "status": "merged",
+  "gate": "H4",
+  "scope": "schematic+pcb",
+  "design_version": 1,
+  "envelope": {
+    "board_cost_cap_cny": 80,
+    "model_cost_cap_cny": 50,
+    "max_layers": 4,
+    "destructive_allowed": false,
+    "external_fetch": "ask",
+    "non_goals": [
+      "射频与天线",
+      "高速串行",
+      "机械结构件",
+      "EMC预认证",
+      "量产DFT",
+      "电池充电管理",
+      "USB-PD协议"
+    ]
+  },
+  "auto_preauthorized": true,
+  "destructive_allowed": false,
+  "answers": []
+}

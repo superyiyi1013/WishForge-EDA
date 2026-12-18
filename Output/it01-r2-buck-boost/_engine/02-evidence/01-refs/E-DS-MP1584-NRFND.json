@@ -1,0 +1,8 @@
+{
+  "evidence_id": "E-DS-MP1584-NRFND",
+  "source": "https://www.monolithicpower.com/en/mp1584.html ; https://www.monolithicpower.com/en/documentview/productdocument/index/version/2/document_type/Datasheet/lang/en/sku/MP1584EN-LF-Z/document_id/204/",
+  "kind": "datasheet",
+  "excerpt": "MP1584: 4.5–28V输入/3A/1.5MHz降压，SOIC8E。MPS官网状态：NOT RECOMMENDED FOR NEW DESIGNS（NRFND），仅维持既有客户生产。结论：电气满足但生命周期不合新设计，排除；改选TPS54202DDCR（4.5–28V/2A，活跃）。",
+  "locator": "MPS官网产品页状态声明与datasheet Recommended Operating Conditions",
+  "source_version": "2026-12-18检索"
+}

@@ -1,0 +1,15 @@
+{
+  "decision_id": "D-AUXPOWER",
+  "requirement_refs": [
+    "R-OLED",
+    "R-KEY"
+  ],
+  "choice": "TPS54202DDCR(C191884, SOT-23-6, 4.5–28V/2A)从输入11.1–12.6V独立降3.3V：FB基准0.596V，R_bottom=10k/R_top=45.3k(1%)→3.301V；EN经100k上拉VIN常使能；BOOT 100nF到SW；输入10µF+100nF，输出22µF×2；电感4.7µH/≥1A屏蔽。不取输出侧。",
+  "basis": "v1选SY8089A1AAC被真机库参数拦截：输入上限5.5V<12V（F-04）；v2候选MP1584EN电气满足但MPS官方NRFND不推荐新设计（E-DS-MP1584-NRFND）；TPS54202DDCR库查C191884在库、4.5–28V活跃料、引脚表已取（E-LIB-P4-DEVICES）。输出3.3–24V宽范围决定辅助电源必须输入侧独立取电。",
+  "affects": [
+    "M-AUX",
+    "P4辅助电源电路",
+    "P6电源分区"
+  ],
+  "version": 2
+}

@@ -1,0 +1,42 @@
+{
+  "status": "merged",
+  "version": 1,
+  "hash": "7af04cd11f42986fd66f0d8f0fbb98174fdaddac620709c3ae186d2e45f5f422",
+  "metric_ids": [
+    "R-VIN",
+    "R-VOUT",
+    "R-STEP",
+    "R-POUT",
+    "R-MODE",
+    "R-OLED",
+    "R-KEY",
+    "R-ILIM",
+    "R-EFF",
+    "R-RIPPLE",
+    "R-OCP",
+    "R-OVP",
+    "R-SCP",
+    "R-OTP",
+    "R-IIN",
+    "R-CONN"
+  ],
+  "must_ids": [
+    "R-VIN",
+    "R-VOUT",
+    "R-STEP",
+    "R-POUT",
+    "R-MODE",
+    "R-OLED",
+    "R-KEY",
+    "R-ILIM",
+    "R-EFF",
+    "R-RIPPLE",
+    "R-OCP",
+    "R-OVP",
+    "R-SCP",
+    "R-OTP",
+    "R-IIN"
+  ],
+  "auto_resolved": true,
+  "answers": []
+}

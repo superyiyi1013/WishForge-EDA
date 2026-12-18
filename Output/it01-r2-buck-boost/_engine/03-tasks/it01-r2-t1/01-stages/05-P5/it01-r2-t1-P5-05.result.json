@@ -1,0 +1,17 @@
+{
+  "wp_id": "it01-r2-t1-P5-05",
+  "status": "pass",
+  "artifacts": [
+    "build_plan_it01_r2.json",
+    "build-report.json",
+    "netlist-readback.json",
+    "netdiff.json"
+  ],
+  "evidence_refs": [
+    "netdiff",
+    "sch-drc"
+  ],
+  "unresolved": [],
+  "next_suggestion": "P5 零差达成，本轮范围止于此",
+  "skill_version": "0.1.0"
+}

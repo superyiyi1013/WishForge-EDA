@@ -1,0 +1,33 @@
+{
+  "wp_id": "it01-r1-t1-P5-06",
+  "task_id": "it01-r1-t1",
+  "stage": "P5",
+  "role": "schematic",
+  "goal": "重派 P5：批次计划网络名保留 design 原拼写（nCE/INTn），避开大小写归一冲突",
+  "input_versions": {
+    "requirement": 1,
+    "scheme": 1,
+    "design": 1
+  },
+  "read_slice": [],
+  "skill": "common/handoff",
+  "skill_version": "0.2.0",
+  "expected_output": "build_plan",
+  "budget_cap": {
+    "model_cost_cap_cny": 0.5
+  },
+  "requirement_refs": [
+    "R-VIN",
+    "R-VOUT",
+    "R-POUT",
+    "R-MODE",
+    "R-OLED",
+    "R-KEY",
+    "R-IIN",
+    "R-EFF",
+    "R-OCP",
+    "R-OVP",
+    "R-SCP",
+    "R-OTP"
+  ]
+}

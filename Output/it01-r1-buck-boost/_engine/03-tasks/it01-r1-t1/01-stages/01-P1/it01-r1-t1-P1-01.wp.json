@@ -1,0 +1,16 @@
+{
+  "wp_id": "it01-r1-t1-P1-01",
+  "task_id": "it01-r1-t1",
+  "stage": "P1",
+  "role": "requirements",
+  "goal": "把 probe-01 原文拆成 16 项可验收指标：显式/派生分离，矛盾裁决，nonGoals 与验收口径冻结",
+  "input_versions": {},
+  "read_slice": [],
+  "skill": "common/requirement-clarify",
+  "skill_version": "0.2.0",
+  "expected_output": "requirement",
+  "budget_cap": {
+    "model_cost_cap_cny": 0.5
+  },
+  "requirement_refs": []
+}

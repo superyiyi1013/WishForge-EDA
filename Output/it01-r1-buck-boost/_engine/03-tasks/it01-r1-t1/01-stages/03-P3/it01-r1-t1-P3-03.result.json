@@ -1,0 +1,17 @@
+{
+  "wp_id": "it01-r1-t1-P3-03",
+  "status": "pass",
+  "artifacts": [
+    "verif_it01_r1.json",
+    "03-verify/verification-it01-r1.json"
+  ],
+  "evidence_refs": [
+    "E-DS-SC8815",
+    "E-DS-SC8815-APP"
+  ],
+  "unresolved": [
+    "仿真-计算交叉验证口径（子集 vs 全损）脚本未固化，本轮人工纠正，记 F-20"
+  ],
+  "next_suggestion": "三风险全 passed，无方案修订；进入 P4 电路设计与选型",
+  "skill_version": "0.1.0"
+}

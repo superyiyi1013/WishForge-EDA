@@ -1,0 +1,13 @@
+{
+  "wp_id": "it01-r2-t1-P2-02",
+  "status": "pass",
+  "artifacts": [
+    "scheme_it01_r2.json"
+  ],
+  "evidence_refs": [
+    "E-DS-SC8815"
+  ],
+  "unresolved": [],
+  "next_suggestion": "进入 P3",
+  "skill_version": "0.1.0"
+}

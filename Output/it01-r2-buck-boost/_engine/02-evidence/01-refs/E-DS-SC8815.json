@@ -1,0 +1,8 @@
+{
+  "evidence_id": "E-DS-SC8815",
+  "source": "https://uploadcdn.oneyac.com/upload/document/1659317209985_4381.pdf ; https://www.southchip.com/product/SC8815 ; https://www.southchip.com/rest/assets/577e3e95-a58f-45dc-886d-9db45825f550/SC8815_EVM_User%20guide_20241217.pdf",
+  "kind": "datasheet",
+  "excerpt": "SC8815放电模式(EN_OTG=1)：VBAT→VBUS升降压；VBUS推荐3–36V，I2C VBUSREF_I_SET动态设定，<10.24V用RATIO=5x步进10mV，>10.24V用12.5x步进25mV；IBUS/IBAT限流放电模式下仍有效且动态可调，最小限流>0.3A不可设0；内置10bit ADC读VBUS/VBAT电压电流；内置欠压/过压/过流/短路/热关断保护；外置MOS，QFN-32。EVM：电感峰值15A，IBUS最大6A@10mΩ（I2C配置），推荐应用功率60W typ。限流换算式含10mΩ/RS2因子：采样电阻减半则量程翻倍。",
+  "locator": "SC8815 datasheet §8.2 Discharging Mode；Southchip官网参数表（OTG voltage 2.7-36V, Prog. Ilim I2C prog.）；EVM User Guide Table 1",
+  "source_version": "2026-12-18检索"
+}

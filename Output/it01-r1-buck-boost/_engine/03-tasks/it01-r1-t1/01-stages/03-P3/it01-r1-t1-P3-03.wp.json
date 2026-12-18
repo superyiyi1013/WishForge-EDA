@@ -1,0 +1,24 @@
+{
+  "wp_id": "it01-r1-t1-P3-03",
+  "task_id": "it01-r1-t1",
+  "stage": "P3",
+  "role": "simulation",
+  "goal": "三方案级风险（效率/纹波/热）计算 + 理想开关稳态仿真交叉验证，结论回写方案",
+  "input_versions": {
+    "requirement": 1,
+    "scheme": 1
+  },
+  "read_slice": [],
+  "skill": "domain/power/buck-boost",
+  "skill_version": "0.2.0",
+  "expected_output": "verification",
+  "budget_cap": {
+    "model_cost_cap_cny": 0.5
+  },
+  "requirement_refs": [
+    "R-EFF",
+    "R-RIPPLE",
+    "R-OTP",
+    "R-POUT"
+  ]
+}

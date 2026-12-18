@@ -1,0 +1,1579 @@
+{
+  "version": "2.0.0",
+  "projectId": "21cf54d2e4fe592fdbcb9f4fde2422d632a5adf843f398fb03749f2a7d6d3e24",
+  "parts": [
+    {
+      "ref": "CACIN",
+      "name": "CAP",
+      "device": "CAP",
+      "footprint": "C0603",
+      "pins": {
+        "1": "ACIN",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "CAUX_IN1",
+      "name": "CAP",
+      "device": "CAP",
+      "footprint": "C1206",
+      "pins": {
+        "1": "VIN",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "CAUX_IN2",
+      "name": "CAP",
+      "device": "CAP",
+      "footprint": "C0603",
+      "pins": {
+        "1": "VIN",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "CAUX_O1",
+      "name": "CAP",
+      "device": "CAP",
+      "footprint": "C0805",
+      "pins": {
+        "1": "3V3",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "CAUX_O2",
+      "name": "CAP",
+      "device": "CAP",
+      "footprint": "C0805",
+      "pins": {
+        "1": "3V3",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "CB1",
+      "name": "={Manufacturer Part}",
+      "device": "贴片铝电解电容100uF,20%,35V,6.3*7.7",
+      "footprint": "CAP-SMD_BD6.3-L6.6-W6.6-LS7.4-FD",
+      "pins": {
+        "1": "VIN",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "CB2",
+      "name": "={Manufacturer Part}",
+      "device": "贴片铝电解电容100uF,20%,35V,6.3*7.7",
+      "footprint": "CAP-SMD_BD6.3-L6.6-W6.6-LS7.4-FD",
+      "pins": {
+        "1": "VOUT_PWR",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "CB3",
+      "name": "={Manufacturer Part}",
+      "device": "贴片铝电解电容100uF,20%,35V,6.3*7.7",
+      "footprint": "CAP-SMD_BD6.3-L6.6-W6.6-LS7.4-FD",
+      "pins": {
+        "1": "VOUT_PWR",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "CBOOT",
+      "name": "CAP",
+      "device": "CAP",
+      "footprint": "C0603",
+      "pins": {
+        "1": "BOOT_AUX",
+        "2": "SW_AUX"
+      }
+    },
+    {
+      "ref": "CBT1",
+      "name": "CAP",
+      "device": "CAP",
+      "footprint": "C0603",
+      "pins": {
+        "1": "BT1",
+        "2": "SW1"
+      }
+    },
+    {
+      "ref": "CBT2",
+      "name": "CAP",
+      "device": "CAP",
+      "footprint": "C0603",
+      "pins": {
+        "1": "BT2",
+        "2": "SW2"
+      }
+    },
+    {
+      "ref": "CC1",
+      "name": "CAP",
+      "device": "CAP",
+      "footprint": "C0603",
+      "pins": {
+        "1": "COMP_C",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "CDITH",
+      "name": "CAP",
+      "device": "CAP",
+      "footprint": "C0603",
+      "pins": {
+        "1": "DITH",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "CI1",
+      "name": "CAP",
+      "device": "CAP",
+      "footprint": "C1206",
+      "pins": {
+        "1": "VIN_PWR",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "CI2",
+      "name": "CAP",
+      "device": "CAP",
+      "footprint": "C1206",
+      "pins": {
+        "1": "VIN_PWR",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "CI3",
+      "name": "CAP",
+      "device": "CAP",
+      "footprint": "C1206",
+      "pins": {
+        "1": "VIN_PWR",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "CI4",
+      "name": "CAP",
+      "device": "CAP",
+      "footprint": "C1206",
+      "pins": {
+        "1": "VIN_PWR",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "CI5",
+      "name": "CAP",
+      "device": "CAP",
+      "footprint": "C1206",
+      "pins": {
+        "1": "VIN_PWR",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "CI6",
+      "name": "CAP",
+      "device": "CAP",
+      "footprint": "C1206",
+      "pins": {
+        "1": "VIN_PWR",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "CIN3",
+      "name": "CAP",
+      "device": "CAP",
+      "footprint": "C0603",
+      "pins": {
+        "1": "VIN",
+        "2": "VIN_PWR"
+      }
+    },
+    {
+      "ref": "CIN4",
+      "name": "CAP",
+      "device": "CAP",
+      "footprint": "C0603",
+      "pins": {
+        "1": "VOUT_PWR",
+        "2": "VOUT"
+      }
+    },
+    {
+      "ref": "CIN_HF1",
+      "name": "CAP",
+      "device": "CAP",
+      "footprint": "C0603",
+      "pins": {
+        "1": "VIN_PWR",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "CIN_HF2",
+      "name": "CAP",
+      "device": "CAP",
+      "footprint": "C0603",
+      "pins": {
+        "1": "VIN_PWR",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "CNRST",
+      "name": "CAP",
+      "device": "CAP",
+      "footprint": "C0603",
+      "pins": {
+        "1": "NRST",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "CNTC",
+      "name": "CAP",
+      "device": "CAP",
+      "footprint": "C0603",
+      "pins": {
+        "1": "NTC_ADC",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "CO1",
+      "name": "CAP",
+      "device": "CAP",
+      "footprint": "C1210",
+      "pins": {
+        "1": "VOUT_PWR",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "CO2",
+      "name": "CAP",
+      "device": "CAP",
+      "footprint": "C1210",
+      "pins": {
+        "1": "VOUT_PWR",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "CO3",
+      "name": "CAP",
+      "device": "CAP",
+      "footprint": "C1210",
+      "pins": {
+        "1": "VOUT_PWR",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "CO4",
+      "name": "CAP",
+      "device": "CAP",
+      "footprint": "C1210",
+      "pins": {
+        "1": "VOUT_PWR",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "CO5",
+      "name": "CAP",
+      "device": "CAP",
+      "footprint": "C1210",
+      "pins": {
+        "1": "VOUT_PWR",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "CO6",
+      "name": "CAP",
+      "device": "CAP",
+      "footprint": "C1210",
+      "pins": {
+        "1": "VOUT_PWR",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "CO7",
+      "name": "CAP",
+      "device": "CAP",
+      "footprint": "C1210",
+      "pins": {
+        "1": "VOUT_PWR",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "CO8",
+      "name": "CAP",
+      "device": "CAP",
+      "footprint": "C1210",
+      "pins": {
+        "1": "VOUT_PWR",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "COUT_HF1",
+      "name": "CAP",
+      "device": "CAP",
+      "footprint": "C0603",
+      "pins": {
+        "1": "VOUT_PWR",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "COUT_HF2",
+      "name": "CAP",
+      "device": "CAP",
+      "footprint": "C0603",
+      "pins": {
+        "1": "VOUT",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "CSN1",
+      "name": "CAP",
+      "device": "CAP",
+      "footprint": "C0603",
+      "pins": {
+        "1": "SN1",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "CSN2",
+      "name": "CAP",
+      "device": "CAP",
+      "footprint": "C0603",
+      "pins": {
+        "1": "SN2",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "CSNS1",
+      "name": "CAP",
+      "device": "CAP",
+      "footprint": "C0603",
+      "pins": {
+        "1": "SNS1P",
+        "2": "SNS1N"
+      }
+    },
+    {
+      "ref": "CSNS2",
+      "name": "CAP",
+      "device": "CAP",
+      "footprint": "C0603",
+      "pins": {
+        "1": "SNS2P",
+        "2": "SNS2N"
+      }
+    },
+    {
+      "ref": "CU2A",
+      "name": "CAP",
+      "device": "CAP",
+      "footprint": "C0603",
+      "pins": {
+        "1": "3V3",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "CU2B",
+      "name": "CAP",
+      "device": "CAP",
+      "footprint": "C0603",
+      "pins": {
+        "1": "3V3",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "CU2C",
+      "name": "CAP",
+      "device": "CAP",
+      "footprint": "C0603",
+      "pins": {
+        "1": "3V3",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "CU2D",
+      "name": "CAP",
+      "device": "CAP",
+      "footprint": "C0603",
+      "pins": {
+        "1": "3V3",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "CU2E",
+      "name": "CAP",
+      "device": "CAP",
+      "footprint": "C0603",
+      "pins": {
+        "1": "3V3",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "CU3",
+      "name": "CAP",
+      "device": "CAP",
+      "footprint": "C0603",
+      "pins": {
+        "1": "3V3",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "CU4",
+      "name": "CAP",
+      "device": "CAP",
+      "footprint": "C0603",
+      "pins": {
+        "1": "3V3",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "CVBAT",
+      "name": "CAP",
+      "device": "CAP",
+      "footprint": "C0603",
+      "pins": {
+        "1": "",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "CVBUS",
+      "name": "CAP",
+      "device": "CAP",
+      "footprint": "C0603",
+      "pins": {
+        "1": "",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "CVCC",
+      "name": "CAP",
+      "device": "CAP",
+      "footprint": "C0603",
+      "pins": {
+        "1": "VCC",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "CVDDA1",
+      "name": "CAP",
+      "device": "CAP",
+      "footprint": "C0603",
+      "pins": {
+        "1": "3V3",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "CVDDA2",
+      "name": "CAP",
+      "device": "CAP",
+      "footprint": "C0603",
+      "pins": {
+        "1": "3V3",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "CVDRV",
+      "name": "CAP",
+      "device": "CAP",
+      "footprint": "C0603",
+      "pins": {
+        "1": "VCC",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "J1",
+      "name": "={Manufacturer Part}",
+      "device": "WJ500V-5.08-02P-14-00A",
+      "footprint": "CONN-TH_2P-P5.08-WJ500V-5.08-2P",
+      "pins": {
+        "1": "VIN",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "J2",
+      "name": "={Manufacturer Part}",
+      "device": "WJ500V-5.08-02P-14-00A",
+      "footprint": "CONN-TH_2P-P5.08-WJ500V-5.08-2P",
+      "pins": {
+        "1": "VOUT",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "J3",
+      "name": "HDR_4P",
+      "device": "HDR_4P",
+      "footprint": "HDR-TH_4P",
+      "pins": {
+        "1": "GND",
+        "2": "3V3",
+        "3": "SCL",
+        "4": "SDA"
+      }
+    },
+    {
+      "ref": "J4",
+      "name": "HDR_4P",
+      "device": "HDR_4P",
+      "footprint": "HDR-TH_4P",
+      "pins": {
+        "1": "3V3",
+        "2": "SWDIO",
+        "3": "SWCLK",
+        "4": "GND"
+      }
+    },
+    {
+      "ref": "L1",
+      "name": "={Value}",
+      "device": "SPM12565VT-4R7M-D",
+      "footprint": "IND-SMD_L13.0-W12.8",
+      "pins": {
+        "1": "SW1",
+        "2": "SW2"
+      }
+    },
+    {
+      "ref": "L2",
+      "name": "IND",
+      "device": "IND",
+      "footprint": "L1008",
+      "pins": {
+        "1": "SW_AUX",
+        "2": "3V3"
+      }
+    },
+    {
+      "ref": "Q1",
+      "name": "={Manufacturer Part}",
+      "device": "CSD18540Q5B",
+      "footprint": "VSON-CLIP-8_L5.0-W6.0-P1.27-BL",
+      "pins": {
+        "1": "SW1",
+        "2": "SW1",
+        "3": "SW1",
+        "4": "G1",
+        "5": "VIN_PWR",
+        "6": "VIN_PWR",
+        "7": "VIN_PWR",
+        "8": "VIN_PWR"
+      }
+    },
+    {
+      "ref": "Q2",
+      "name": "={Manufacturer Part}",
+      "device": "CSD18540Q5B",
+      "footprint": "VSON-CLIP-8_L5.0-W6.0-P1.27-BL",
+      "pins": {
+        "1": "GND",
+        "2": "GND",
+        "3": "GND",
+        "4": "G2",
+        "5": "SW1",
+        "6": "SW1",
+        "7": "SW1",
+        "8": "SW1"
+      }
+    },
+    {
+      "ref": "Q3",
+      "name": "={Manufacturer Part}",
+      "device": "CSD18540Q5B",
+      "footprint": "VSON-CLIP-8_L5.0-W6.0-P1.27-BL",
+      "pins": {
+        "1": "GND",
+        "2": "GND",
+        "3": "GND",
+        "4": "G3",
+        "5": "SW2",
+        "6": "SW2",
+        "7": "SW2",
+        "8": "SW2"
+      }
+    },
+    {
+      "ref": "Q4",
+      "name": "={Manufacturer Part}",
+      "device": "CSD18540Q5B",
+      "footprint": "VSON-CLIP-8_L5.0-W6.0-P1.27-BL",
+      "pins": {
+        "1": "SW2",
+        "2": "SW2",
+        "3": "SW2",
+        "4": "G4",
+        "5": "VOUT_PWR",
+        "6": "VOUT_PWR",
+        "7": "VOUT_PWR",
+        "8": "VOUT_PWR"
+      }
+    },
+    {
+      "ref": "RA3",
+      "name": "RES",
+      "device": "RES",
+      "footprint": "R0603",
+      "pins": {
+        "1": "3V3",
+        "2": "ALERT_IN"
+      }
+    },
+    {
+      "ref": "RA4",
+      "name": "RES",
+      "device": "RES",
+      "footprint": "R0603",
+      "pins": {
+        "1": "3V3",
+        "2": "ALERT_OUT"
+      }
+    },
+    {
+      "ref": "RAUX_B",
+      "name": "RES",
+      "device": "RES",
+      "footprint": "R0603",
+      "pins": {
+        "1": "FB_AUX",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "RAUX_T",
+      "name": "RES",
+      "device": "RES",
+      "footprint": "R0603",
+      "pins": {
+        "1": "3V3",
+        "2": "FB_AUX"
+      }
+    },
+    {
+      "ref": "RBOOT",
+      "name": "RES",
+      "device": "RES",
+      "footprint": "R0603",
+      "pins": {
+        "1": "BOOT0",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "RC1",
+      "name": "RES",
+      "device": "RES",
+      "footprint": "R0603",
+      "pins": {
+        "1": "COMP",
+        "2": "COMP_C"
+      }
+    },
+    {
+      "ref": "RCE",
+      "name": "RES",
+      "device": "RES",
+      "footprint": "R0603",
+      "pins": {
+        "1": "NCE",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "REN",
+      "name": "RES",
+      "device": "RES",
+      "footprint": "R0603",
+      "pins": {
+        "1": "VIN",
+        "2": "EN_AUX"
+      }
+    },
+    {
+      "ref": "RG1",
+      "name": "RES",
+      "device": "RES",
+      "footprint": "R0603",
+      "pins": {
+        "1": "HD1",
+        "2": "G1"
+      }
+    },
+    {
+      "ref": "RG2",
+      "name": "RES",
+      "device": "RES",
+      "footprint": "R0603",
+      "pins": {
+        "1": "LD1",
+        "2": "G2"
+      }
+    },
+    {
+      "ref": "RG3",
+      "name": "RES",
+      "device": "RES",
+      "footprint": "R0603",
+      "pins": {
+        "1": "LD2",
+        "2": "G3"
+      }
+    },
+    {
+      "ref": "RG4",
+      "name": "RES",
+      "device": "RES",
+      "footprint": "R0603",
+      "pins": {
+        "1": "HD2",
+        "2": "G4"
+      }
+    },
+    {
+      "ref": "RINDET",
+      "name": "RES",
+      "device": "RES",
+      "footprint": "R0603",
+      "pins": {
+        "1": "INDET",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "RINT",
+      "name": "RES",
+      "device": "RES",
+      "footprint": "R0603",
+      "pins": {
+        "1": "INTN",
+        "2": "3V3"
+      }
+    },
+    {
+      "ref": "RNRST",
+      "name": "RES",
+      "device": "RES",
+      "footprint": "R0603",
+      "pins": {
+        "1": "3V3",
+        "2": "NRST"
+      }
+    },
+    {
+      "ref": "RNTC",
+      "name": "RES",
+      "device": "RES",
+      "footprint": "R0603",
+      "pins": {
+        "1": "3V3",
+        "2": "NTC_ADC"
+      }
+    },
+    {
+      "ref": "RP1",
+      "name": "RES",
+      "device": "RES",
+      "footprint": "R0603",
+      "pins": {
+        "1": "SCL",
+        "2": "3V3"
+      }
+    },
+    {
+      "ref": "RP2",
+      "name": "RES",
+      "device": "RES",
+      "footprint": "R0603",
+      "pins": {
+        "1": "SDA",
+        "2": "3V3"
+      }
+    },
+    {
+      "ref": "RPSTOP",
+      "name": "RES",
+      "device": "RES",
+      "footprint": "R0603",
+      "pins": {
+        "1": "PSTOP",
+        "2": "VCC"
+      }
+    },
+    {
+      "ref": "RS1",
+      "name": "RES",
+      "device": "RES",
+      "footprint": "R2512",
+      "pins": {
+        "1": "VOUT",
+        "2": "VOUT_PWR"
+      }
+    },
+    {
+      "ref": "RS1P",
+      "name": "RES",
+      "device": "RES",
+      "footprint": "R0603",
+      "pins": {
+        "1": "VOUT_PWR",
+        "2": "SNS1P"
+      }
+    },
+    {
+      "ref": "RS1N",
+      "name": "RES",
+      "device": "RES",
+      "footprint": "R0603",
+      "pins": {
+        "1": "VOUT",
+        "2": "SNS1N"
+      }
+    },
+    {
+      "ref": "RS2",
+      "name": "RES",
+      "device": "RES",
+      "footprint": "R2512",
+      "pins": {
+        "1": "VIN",
+        "2": "VIN_PWR"
+      }
+    },
+    {
+      "ref": "RS2P",
+      "name": "RES",
+      "device": "RES",
+      "footprint": "R0603",
+      "pins": {
+        "1": "VIN",
+        "2": "SNS2P"
+      }
+    },
+    {
+      "ref": "RS2N",
+      "name": "RES",
+      "device": "RES",
+      "footprint": "R0603",
+      "pins": {
+        "1": "VIN_PWR",
+        "2": "SNS2N"
+      }
+    },
+    {
+      "ref": "RSN1",
+      "name": "RES",
+      "device": "RES",
+      "footprint": "R0603",
+      "pins": {
+        "1": "SW1",
+        "2": "SN1"
+      }
+    },
+    {
+      "ref": "RSN2",
+      "name": "RES",
+      "device": "RES",
+      "footprint": "R0603",
+      "pins": {
+        "1": "SW2",
+        "2": "SN2"
+      }
+    },
+    {
+      "ref": "RT1",
+      "name": "={Manufacturer Part}",
+      "device": "SDNT1608X103F3950FTF",
+      "footprint": "R0603",
+      "pins": {
+        "1": "NTC_ADC",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "SW1",
+      "name": "SW_4P",
+      "device": "SW_4P",
+      "footprint": "SW-SMD_6x6",
+      "pins": {
+        "1": "KEY_SET",
+        "2": "",
+        "3": "GND",
+        "4": ""
+      }
+    },
+    {
+      "ref": "SW2",
+      "name": "SW_4P",
+      "device": "SW_4P",
+      "footprint": "SW-SMD_6x6",
+      "pins": {
+        "1": "KEY_UP",
+        "2": "",
+        "3": "GND",
+        "4": ""
+      }
+    },
+    {
+      "ref": "SW3",
+      "name": "SW_4P",
+      "device": "SW_4P",
+      "footprint": "SW-SMD_6x6",
+      "pins": {
+        "1": "KEY_DOWN",
+        "2": "",
+        "3": "GND",
+        "4": ""
+      }
+    },
+    {
+      "ref": "SW4",
+      "name": "SW_4P",
+      "device": "SW_4P",
+      "footprint": "SW-SMD_6x6",
+      "pins": {
+        "1": "KEY_OK",
+        "2": "",
+        "3": "GND",
+        "4": ""
+      }
+    },
+    {
+      "ref": "TP1",
+      "name": "TEST_POINT",
+      "device": "TEST_POINT",
+      "footprint": "TP-1.0",
+      "pins": {
+        "1": "VIN"
+      }
+    },
+    {
+      "ref": "TP2",
+      "name": "TEST_POINT",
+      "device": "TEST_POINT",
+      "footprint": "TP-1.0",
+      "pins": {
+        "1": "VOUT"
+      }
+    },
+    {
+      "ref": "TP3",
+      "name": "TEST_POINT",
+      "device": "TEST_POINT",
+      "footprint": "TP-1.0",
+      "pins": {
+        "1": "SW1"
+      }
+    },
+    {
+      "ref": "TP4",
+      "name": "TEST_POINT",
+      "device": "TEST_POINT",
+      "footprint": "TP-1.0",
+      "pins": {
+        "1": "SW2"
+      }
+    },
+    {
+      "ref": "TP5",
+      "name": "TEST_POINT",
+      "device": "TEST_POINT",
+      "footprint": "TP-1.0",
+      "pins": {
+        "1": "GND"
+      }
+    },
+    {
+      "ref": "U1",
+      "name": "={Manufacturer Part}",
+      "device": "SC8815QDER",
+      "footprint": "QFN-32_L4.0-W4.0-P0.40-BL-EP2.7",
+      "pins": {
+        "1": "SNS1P",
+        "2": "",
+        "3": "",
+        "4": "DITH",
+        "5": "INDET",
+        "6": "ACIN",
+        "7": "NCE",
+        "8": "PSTOP",
+        "9": "SCL",
+        "10": "SDA",
+        "11": "INTN",
+        "12": "GND",
+        "13": "GND",
+        "14": "",
+        "15": "COMP",
+        "16": "VIN",
+        "17": "SNS2N",
+        "18": "SNS2P",
+        "19": "VIN",
+        "20": "BT2",
+        "21": "HD2",
+        "22": "SW2",
+        "23": "LD2",
+        "24": "VCC",
+        "25": "VCC",
+        "26": "GND",
+        "27": "LD1",
+        "28": "SW1",
+        "29": "HD1",
+        "30": "BT1",
+        "31": "VOUT_PWR",
+        "32": "SNS1N",
+        "33": "GND"
+      }
+    },
+    {
+      "ref": "U2",
+      "name": "={Manufacturer Part}",
+      "device": "STM32F103C8T6",
+      "footprint": "LQFP-48_L7.0-W7.0-P0.50-LS9.0-BL",
+      "pins": {
+        "1": "3V3",
+        "2": "",
+        "3": "",
+        "4": "",
+        "5": "",
+        "6": "",
+        "7": "NRST",
+        "8": "GND",
+        "9": "3V3",
+        "10": "KEY_SET",
+        "11": "KEY_UP",
+        "12": "KEY_DOWN",
+        "13": "KEY_OK",
+        "14": "NTC_ADC",
+        "15": "",
+        "16": "",
+        "17": "",
+        "18": "NCE",
+        "19": "INTN",
+        "20": "",
+        "21": "ALERT_IN",
+        "22": "ALERT_OUT",
+        "23": "GND",
+        "24": "3V3",
+        "25": "",
+        "26": "",
+        "27": "",
+        "28": "",
+        "29": "",
+        "30": "",
+        "31": "",
+        "32": "",
+        "33": "",
+        "34": "SWDIO",
+        "35": "GND",
+        "36": "3V3",
+        "37": "SWCLK",
+        "38": "",
+        "39": "",
+        "40": "",
+        "41": "",
+        "42": "SCL",
+        "43": "SDA",
+        "44": "BOOT0",
+        "45": "",
+        "46": "",
+        "47": "GND",
+        "48": "3V3"
+      }
+    },
+    {
+      "ref": "U3",
+      "name": "={Manufacturer Part}",
+      "device": "INA226AIDGSR",
+      "footprint": "MSOP-10_L3.0-W3.0-P0.50-LS5.0-BL",
+      "pins": {
+        "1": "GND",
+        "2": "GND",
+        "3": "ALERT_IN",
+        "4": "SDA",
+        "5": "SCL",
+        "6": "3V3",
+        "7": "GND",
+        "8": "VIN",
+        "9": "",
+        "10": "VIN"
+      }
+    },
+    {
+      "ref": "U4",
+      "name": "={Manufacturer Part}",
+      "device": "INA226AIDGSR",
+      "footprint": "MSOP-10_L3.0-W3.0-P0.50-LS5.0-BL",
+      "pins": {
+        "1": "GND",
+        "2": "3V3",
+        "3": "ALERT_OUT",
+        "4": "SDA",
+        "5": "SCL",
+        "6": "3V3",
+        "7": "GND",
+        "8": "VOUT",
+        "9": "VOUT",
+        "10": "VOUT_PWR"
+      }
+    },
+    {
+      "ref": "U5",
+      "name": "={Manufacturer Part}",
+      "device": "TPS54202DDCR",
+      "footprint": "SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL",
+      "pins": {
+        "1": "GND",
+        "2": "SW_AUX",
+        "3": "VIN",
+        "4": "FB_AUX",
+        "5": "EN_AUX",
+        "6": "BOOT_AUX"
+      }
+    }
+  ],
+  "nets": {
+    "3V3": [
+      "CAUX_O1.1",
+      "CAUX_O2.1",
+      "CU2A.1",
+      "CU2B.1",
+      "CU2C.1",
+      "CU2D.1",
+      "CU2E.1",
+      "CU3.1",
+      "CU4.1",
+      "CVDDA1.1",
+      "CVDDA2.1",
+      "J3.2",
+      "J4.1",
+      "L2.2",
+      "RA3.1",
+      "RA4.1",
+      "RAUX_T.1",
+      "RINT.2",
+      "RNRST.1",
+      "RNTC.1",
+      "RP1.2",
+      "RP2.2",
+      "U2.1",
+      "U2.24",
+      "U2.36",
+      "U2.48",
+      "U2.9",
+      "U3.6",
+      "U4.2",
+      "U4.6"
+    ],
+    "ACIN": [
+      "CACIN.1",
+      "U1.6"
+    ],
+    "ALERT_IN": [
+      "RA3.2",
+      "U2.21",
+      "U3.3"
+    ],
+    "ALERT_OUT": [
+      "RA4.2",
+      "U2.22",
+      "U4.3"
+    ],
+    "BOOT0": [
+      "RBOOT.1",
+      "U2.44"
+    ],
+    "BOOT_AUX": [
+      "CBOOT.1",
+      "U5.6"
+    ],
+    "BT1": [
+      "CBT1.1",
+      "U1.30"
+    ],
+    "BT2": [
+      "CBT2.1",
+      "U1.20"
+    ],
+    "COMP": [
+      "RC1.1",
+      "U1.15"
+    ],
+    "COMP_C": [
+      "CC1.1",
+      "RC1.2"
+    ],
+    "DITH": [
+      "CDITH.1",
+      "U1.4"
+    ],
+    "EN_AUX": [
+      "REN.2",
+      "U5.5"
+    ],
+    "FB_AUX": [
+      "RAUX_B.1",
+      "RAUX_T.2",
+      "U5.4"
+    ],
+    "G1": [
+      "Q1.4",
+      "RG1.2"
+    ],
+    "G2": [
+      "Q2.4",
+      "RG2.2"
+    ],
+    "G3": [
+      "Q3.4",
+      "RG3.2"
+    ],
+    "G4": [
+      "Q4.4",
+      "RG4.2"
+    ],
+    "GND": [
+      "CACIN.2",
+      "CAUX_IN1.2",
+      "CAUX_IN2.2",
+      "CAUX_O1.2",
+      "CAUX_O2.2",
+      "CB1.2",
+      "CB2.2",
+      "CB3.2",
+      "CC1.2",
+      "CDITH.2",
+      "CI1.2",
+      "CI2.2",
+      "CI3.2",
+      "CI4.2",
+      "CI5.2",
+      "CI6.2",
+      "CIN_HF1.2",
+      "CIN_HF2.2",
+      "CNRST.2",
+      "CNTC.2",
+      "CO1.2",
+      "CO2.2",
+      "CO3.2",
+      "CO4.2",
+      "CO5.2",
+      "CO6.2",
+      "CO7.2",
+      "CO8.2",
+      "COUT_HF1.2",
+      "COUT_HF2.2",
+      "CSN1.2",
+      "CSN2.2",
+      "CU2A.2",
+      "CU2B.2",
+      "CU2C.2",
+      "CU2D.2",
+      "CU2E.2",
+      "CU3.2",
+      "CU4.2",
+      "CVBAT.2",
+      "CVBUS.2",
+      "CVCC.2",
+      "CVDDA1.2",
+      "CVDDA2.2",
+      "CVDRV.2",
+      "J1.2",
+      "J2.2",
+      "J3.1",
+      "J4.4",
+      "Q2.1",
+      "Q2.2",
+      "Q2.3",
+      "Q3.1",
+      "Q3.2",
+      "Q3.3",
+      "RAUX_B.2",
+      "RBOOT.2",
+      "RCE.2",
+      "RINDET.2",
+      "RT1.2",
+      "SW1.3",
+      "SW2.3",
+      "SW3.3",
+      "SW4.3",
+      "TP5.1",
+      "U1.12",
+      "U1.13",
+      "U1.26",
+      "U1.33",
+      "U2.23",
+      "U2.35",
+      "U2.47",
+      "U2.8",
+      "U3.1",
+      "U3.2",
+      "U3.7",
+      "U4.1",
+      "U4.7",
+      "U5.1"
+    ],
+    "HD1": [
+      "RG1.1",
+      "U1.29"
+    ],
+    "HD2": [
+      "RG4.1",
+      "U1.21"
+    ],
+    "INDET": [
+      "RINDET.1",
+      "U1.5"
+    ],
+    "INTN": [
+      "RINT.1",
+      "U1.11",
+      "U2.19"
+    ],
+    "KEY_DOWN": [
+      "SW3.1",
+      "U2.12"
+    ],
+    "KEY_OK": [
+      "SW4.1",
+      "U2.13"
+    ],
+    "KEY_SET": [
+      "SW1.1",
+      "U2.10"
+    ],
+    "KEY_UP": [
+      "SW2.1",
+      "U2.11"
+    ],
+    "LD1": [
+      "RG2.1",
+      "U1.27"
+    ],
+    "LD2": [
+      "RG3.1",
+      "U1.23"
+    ],
+    "NCE": [
+      "RCE.1",
+      "U1.7",
+      "U2.18"
+    ],
+    "NRST": [
+      "CNRST.1",
+      "RNRST.2",
+      "U2.7"
+    ],
+    "NTC_ADC": [
+      "CNTC.1",
+      "RNTC.2",
+      "RT1.1",
+      "U2.14"
+    ],
+    "PSTOP": [
+      "RPSTOP.1",
+      "U1.8"
+    ],
+    "SCL": [
+      "J3.3",
+      "RP1.1",
+      "U1.9",
+      "U2.42",
+      "U3.5",
+      "U4.5"
+    ],
+    "SDA": [
+      "J3.4",
+      "RP2.1",
+      "U1.10",
+      "U2.43",
+      "U3.4",
+      "U4.4"
+    ],
+    "SN1": [
+      "CSN1.1",
+      "RSN1.2"
+    ],
+    "SN2": [
+      "CSN2.1",
+      "RSN2.2"
+    ],
+    "SNS1N": [
+      "CSNS1.2",
+      "RS1N.2",
+      "U1.32"
+    ],
+    "SNS1P": [
+      "CSNS1.1",
+      "RS1P.2",
+      "U1.1"
+    ],
+    "SNS2N": [
+      "CSNS2.2",
+      "RS2N.2",
+      "U1.17"
+    ],
+    "SNS2P": [
+      "CSNS2.1",
+      "RS2P.2",
+      "U1.18"
+    ],
+    "SW1": [
+      "CBT1.2",
+      "L1.1",
+      "Q1.1",
+      "Q1.2",
+      "Q1.3",
+      "Q2.5",
+      "Q2.6",
+      "Q2.7",
+      "Q2.8",
+      "RSN1.1",
+      "TP3.1",
+      "U1.28"
+    ],
+    "SW2": [
+      "CBT2.2",
+      "L1.2",
+      "Q3.5",
+      "Q3.6",
+      "Q3.7",
+      "Q3.8",
+      "Q4.1",
+      "Q4.2",
+      "Q4.3",
+      "RSN2.1",
+      "TP4.1",
+      "U1.22"
+    ],
+    "SWCLK": [
+      "J4.3",
+      "U2.37"
+    ],
+    "SWDIO": [
+      "J4.2",
+      "U2.34"
+    ],
+    "SW_AUX": [
+      "CBOOT.2",
+      "L2.1",
+      "U5.2"
+    ],
+    "VCC": [
+      "CVCC.1",
+      "CVDRV.1",
+      "RPSTOP.2",
+      "U1.24",
+      "U1.25"
+    ],
+    "VIN": [
+      "CAUX_IN1.1",
+      "CAUX_IN2.1",
+      "CB1.1",
+      "CIN3.1",
+      "J1.1",
+      "REN.1",
+      "RS2.1",
+      "RS2P.1",
+      "TP1.1",
+      "U1.16",
+      "U1.19",
+      "U3.10",
+      "U3.8",
+      "U5.3"
+    ],
+    "VIN_PWR": [
+      "CI1.1",
+      "CI2.1",
+      "CI3.1",
+      "CI4.1",
+      "CI5.1",
+      "CI6.1",
+      "CIN3.2",
+      "CIN_HF1.1",
+      "CIN_HF2.1",
+      "Q1.5",
+      "Q1.6",
+      "Q1.7",
+      "Q1.8",
+      "RS2.2",
+      "RS2N.1"
+    ],
+    "VOUT": [
+      "CIN4.2",
+      "COUT_HF2.1",
+      "J2.1",
+      "RS1.1",
+      "RS1N.1",
+      "TP2.1",
+      "U4.8",
+      "U4.9"
+    ],
+    "VOUT_PWR": [
+      "CB2.1",
+      "CB3.1",
+      "CIN4.1",
+      "CO1.1",
+      "CO2.1",
+      "CO3.1",
+      "CO4.1",
+      "CO5.1",
+      "CO6.1",
+      "CO7.1",
+      "CO8.1",
+      "COUT_HF1.1",
+      "Q4.5",
+      "Q4.6",
+      "Q4.7",
+      "Q4.8",
+      "RS1.2",
+      "RS1P.1",
+      "U1.31",
+      "U4.10"
+    ]
+  },
+  "stats": {
+    "parts": 104,
+    "pins": 336,
+    "nets": 50
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "step": "build",
+  "ok": false,
+  "closed_sessions": [],
+  "error": "RuntimeError: build.js 无 JSON 输出: created wishforge-buck-boost at D:\\TRAE_Project\\智能体开发研究\\WishForge-EDA\\Output\\it01-r1-buck-boost\\_engine\\04-eda\\01-board\nschematic: 104 parts in 0 blocks across 4 sheet(s), 301 wire segments, 136 power ",
+  "trace": "Traceback (most recent call last):\n  File \"C:\\Users\\11236\\AppData\\Local\\Doubao\\User Data\\Default\\.doubao\\agent_mode\\workspace\\.sessions\\38461069361484546\\agents\\m_0cwrBUEgVlp\\p5_build.py\", line 31, in main\n    value = ad._node(\"build.js\", [\"--design\", str(BUILD / \"board.recipe-geom.json\"),\n                                  \"--dir\", str(OUT), \"--schematic-only\",\n                                  \"--report\", str(REPORT)], timeout=1500)\n  File \"D:\\TRAE_Project\\智能体开发研究\\WishForge-EDA\\EDA_Agent\\src\\wishwright\\eda\\adapter.py\", line 109, in _node\n    raise RuntimeError(f\"{script} 无 JSON 输出: {txt[:200]} {r.stderr[:200]}\")\nRuntimeError: build.js 无 JSON 输出: created wishforge-buck-boost at D:\\TRAE_Project\\智能体开发研究\\WishForge-EDA\\Output\\it01-r1-buck-boost\\_engine\\04-eda\\01-board\nschematic: 104 parts in 0 blocks across 4 sheet(s), 301 wire segments, 136 power \n",
+  "elapsed_s": 66.5
+}

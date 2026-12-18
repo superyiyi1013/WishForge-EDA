@@ -1,0 +1,25 @@
+{
+  "board_id": "_engine",
+  "name": "Buck-Boost Digital Power (probe-01, r2)",
+  "mode": "new",
+  "baseline_version": 0,
+  "active_task": "it01-r2-t1",
+  "eda_path": "04-eda/",
+  "interaction": "auto",
+  "envelope": {
+    "board_cost_cap_cny": 80,
+    "model_cost_cap_cny": 50,
+    "max_layers": 4,
+    "destructive_allowed": false,
+    "external_fetch": "ask",
+    "non_goals": [
+      "射频与天线",
+      "高速串行",
+      "机械结构件",
+      "EMC预认证",
+      "量产DFT",
+      "电池充电管理",
+      "USB-PD协议"
+    ]
+  }
+}

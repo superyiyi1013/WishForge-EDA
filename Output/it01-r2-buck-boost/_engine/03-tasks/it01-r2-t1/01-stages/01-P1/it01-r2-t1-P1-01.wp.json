@@ -1,0 +1,16 @@
+{
+  "wp_id": "it01-r2-t1-P1-01",
+  "task_id": "it01-r2-t1",
+  "stage": "P1",
+  "role": "requirements",
+  "goal": "probe-01 原文拆 16 指标（第二轮热跑）",
+  "input_versions": {},
+  "read_slice": [],
+  "skill": "common/requirement-clarify",
+  "skill_version": "0.2.0",
+  "expected_output": "requirement",
+  "budget_cap": {
+    "model_cost_cap_cny": 0.5
+  },
+  "requirement_refs": []
+}

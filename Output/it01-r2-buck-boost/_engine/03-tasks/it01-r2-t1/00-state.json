@@ -1,0 +1,166 @@
+{
+  "task_id": "it01-r2-t1",
+  "stage": "P5",
+  "status": "done",
+  "work_packages": [
+    {
+      "wp_id": "it01-r2-t1-P1-01",
+      "stage": "P1",
+      "role": "requirements",
+      "path": "03-tasks/it01-r2-t1/01-stages/01-P1/it01-r2-t1-P1-01.wp.json",
+      "status": "pass",
+      "input_versions": {},
+      "requirement_refs": []
+    },
+    {
+      "wp_id": "it01-r2-t1-P2-02",
+      "stage": "P2",
+      "role": "system-design",
+      "path": "03-tasks/it01-r2-t1/01-stages/02-P2/it01-r2-t1-P2-02.wp.json",
+      "status": "pass",
+      "input_versions": {
+        "requirement": 1
+      },
+      "requirement_refs": [
+        "R-VIN",
+        "R-VOUT",
+        "R-STEP",
+        "R-POUT",
+        "R-MODE",
+        "R-OLED",
+        "R-KEY",
+        "R-ILIM",
+        "R-EFF",
+        "R-RIPPLE",
+        "R-OCP",
+        "R-OVP",
+        "R-SCP",
+        "R-OTP",
+        "R-IIN",
+        "R-CONN"
+      ]
+    },
+    {
+      "wp_id": "it01-r2-t1-P3-03",
+      "stage": "P3",
+      "role": "simulation",
+      "path": "03-tasks/it01-r2-t1/01-stages/03-P3/it01-r2-t1-P3-03.wp.json",
+      "status": "pass",
+      "input_versions": {
+        "requirement": 1,
+        "scheme": 1
+      },
+      "requirement_refs": [
+        "R-EFF",
+        "R-RIPPLE",
+        "R-OTP",
+        "R-POUT"
+      ]
+    },
+    {
+      "wp_id": "it01-r2-t1-P4-04",
+      "stage": "P4",
+      "role": "hardware-design",
+      "path": "03-tasks/it01-r2-t1/01-stages/04-P4/it01-r2-t1-P4-04.wp.json",
+      "status": "pass",
+      "input_versions": {
+        "requirement": 1,
+        "scheme": 1
+      },
+      "requirement_refs": [
+        "R-VIN",
+        "R-VOUT",
+        "R-STEP",
+        "R-POUT",
+        "R-MODE",
+        "R-OLED",
+        "R-KEY",
+        "R-ILIM",
+        "R-EFF",
+        "R-RIPPLE",
+        "R-OCP",
+        "R-OVP",
+        "R-SCP",
+        "R-OTP",
+        "R-IIN",
+        "R-CONN"
+      ]
+    },
+    {
+      "wp_id": "it01-r2-t1-P5-05",
+      "stage": "P5",
+      "role": "schematic",
+      "path": "03-tasks/it01-r2-t1/01-stages/05-P5/it01-r2-t1-P5-05.wp.json",
+      "status": "pass",
+      "input_versions": {
+        "requirement": 1,
+        "scheme": 1,
+        "design": 1
+      },
+      "requirement_refs": [
+        "R-VIN",
+        "R-VOUT",
+        "R-STEP",
+        "R-POUT",
+        "R-MODE",
+        "R-OLED",
+        "R-KEY",
+        "R-ILIM",
+        "R-EFF",
+        "R-RIPPLE",
+        "R-OCP",
+        "R-OVP",
+        "R-SCP",
+        "R-OTP",
+        "R-IIN",
+        "R-CONN"
+      ]
+    }
+  ],
+  "checkpoints": [
+    {
+      "label": "it01-r2-t1-P1-01",
+      "at": "2026-12-18T12:34:30+00:00",
+      "data": {
+        "status": "pass",
+        "result": "03-tasks/it01-r2-t1/01-stages/01-P1/it01-r2-t1-P1-01.result.json"
+      }
+    },
+    {
+      "label": "it01-r2-t1-P2-02",
+      "at": "2026-12-18T12:34:31+00:00",
+      "data": {
+        "status": "pass",
+        "result": "03-tasks/it01-r2-t1/01-stages/02-P2/it01-r2-t1-P2-02.result.json"
+      }
+    },
+    {
+      "label": "it01-r2-t1-P3-03",
+      "at": "2026-12-18T12:34:31+00:00",
+      "data": {
+        "status": "pass",
+        "result": "03-tasks/it01-r2-t1/01-stages/03-P3/it01-r2-t1-P3-03.result.json"
+      }
+    },
+    {
+      "label": "it01-r2-t1-P4-04",
+      "at": "2026-12-18T12:34:31+00:00",
+      "data": {
+        "status": "pass",
+        "result": "03-tasks/it01-r2-t1/01-stages/04-P4/it01-r2-t1-P4-04.result.json"
+      }
+    },
+    {
+      "label": "it01-r2-t1-P5-05",
+      "at": "2026-12-18T12:36:50+00:00",
+      "data": {
+        "status": "pass",
+        "result": "03-tasks/it01-r2-t1/01-stages/05-P5/it01-r2-t1-P5-05.result.json"
+      }
+    }
+  ],
+  "blocked_reason": null,
+  "stale": [],
+  "heartbeat": "2026-12-18T12:36:50+00:00",
+  "next_action": "下一工作包"
+}

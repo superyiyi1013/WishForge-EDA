@@ -1,0 +1,6 @@
+{"wp_id": "it01-r1-t1-P1-01", "input_hash": "cef58d8518eafbee", "cost_cny": 0, "failure": null, "status": "pass"}
+{"wp_id": "it01-r1-t1-P2-02", "input_hash": "60412d3307d4c262", "cost_cny": 0, "failure": null, "status": "pass"}
+{"wp_id": "it01-r1-t1-P3-03", "input_hash": "50cf66fe8f80dd5c", "cost_cny": 0, "failure": null, "status": "pass"}
+{"wp_id": "it01-r1-t1-P4-04", "input_hash": "888aa7bd0c6a4d39", "cost_cny": 0, "failure": null, "status": "pass"}
+{"wp_id": "it01-r1-t1-P5-05", "input_hash": "12914af156bbe9e6", "cost_cny": 0, "failure": "expected_nets", "status": "return_upstream"}
+{"wp_id": "it01-r1-t1-P5-06", "input_hash": "b2bbd91c64191c7c", "cost_cny": 0, "failure": null, "status": "pass"}

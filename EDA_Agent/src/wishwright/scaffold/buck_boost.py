@@ -101,6 +101,19 @@ def loss_breakdown(vin: float, vout: float, iout: float, p: dict | None = None) 
     }
 
 
+def conduction_subset_eta(vin: float, vout: float, iout: float, p: dict | None = None) -> float:
+    """导通路径子集效率（F-20）：只计 cond+dcr+sense，与 simulate_steady 的 eta_sim 可比。
+
+    交叉验证的唯一正确基准。全损效率 loss_breakdown().eta 包含开关/栅驱/死区/磁芯/静态，
+    与本函数不可直接比较（差 4–6pp 属模型上界差异，不是错误）。
+    """
+    res = loss_breakdown(vin, vout, iout, p)
+    lw = res["loss_w"]
+    subset = lw["cond"] + lw["dcr"] + lw["sense"]
+    pout = iout * vout
+    return pout / (pout + subset)
+
+
 def ripple_estimate(vin: float, vout: float, iout: float, p: dict | None = None) -> dict:
     """输出纹波估算。buck：ΔI·ESR+ΔI/(8fC)；boost：Iout·D/(fC)+ESR·I_L_peak（保守上界）。"""
     q = dict(DEFAULT_PARASITICS); q.update(p or {})
@@ -192,6 +205,7 @@ def simulate_steady(vin: float, vout_target: float, iout: float,
     return {"mode": "buck" if buck else "boost", "vout_mean": vmean,
             "ripple_pp_v": vmax - vmin, "i_in_mean": imean,
             "eta_sim": pout / (vin * imean) if imean > 0 else 0.0,
+            "eta_basis": "conduction_subset",
             "eta_sim_scope": "导通路径子集效率（上界）；开关/栅驱/磁芯/静态损耗见loss_breakdown",
             "duty_quantization": f"±{0.5 / steps_per_cycle:.4f}（时间网格半步）",
             "note": "理想开关固定占空比稳态仿真；不含厂商环路模型；闭环会补偿固定占空比压降"}

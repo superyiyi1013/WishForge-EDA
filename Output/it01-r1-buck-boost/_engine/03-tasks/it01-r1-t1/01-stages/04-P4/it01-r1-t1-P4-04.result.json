@@ -1,0 +1,18 @@
+{
+  "wp_id": "it01-r1-t1-P4-04",
+  "status": "pass",
+  "artifacts": [
+    "design_it01_r1.json"
+  ],
+  "evidence_refs": [
+    "E-LIB-P4-DEVICES",
+    "E-LIB-SC8815",
+    "E-PASSIVE",
+    "E-DS-SC8815"
+  ],
+  "unresolved": [
+    "inline 封装为 IPC-7351B 名义 land pattern，实物以客户端/厂商推荐复核（P5 读回后核对）"
+  ],
+  "next_suggestion": "H4 合并后按 build_plan 分批施工原理图，客户端网表读回逐脚零差",
+  "skill_version": "0.1.0"
+}

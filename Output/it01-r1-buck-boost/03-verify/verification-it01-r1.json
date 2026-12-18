@@ -1,0 +1,268 @@
+{
+  "verification_id": "VER-IT01-R1-P3-01",
+  "scheme_version": 1,
+  "parasitics": {
+    "rds": 0.003,
+    "dcr": 0.003,
+    "qg": 2.5e-08,
+    "c_eff": 0.000136,
+    "esr": 0.002
+  },
+  "sweep_points": 21,
+  "peak_eta": {
+    "value": 0.9674,
+    "at": [
+      12.0,
+      12.0,
+      2.0
+    ]
+  },
+  "worst_ripple_mvpp": {
+    "value": 17.69,
+    "at": [
+      11.1,
+      24.0,
+      1.0
+    ]
+  },
+  "worst_loss": {
+    "value": 1.948,
+    "at": [
+      12.6,
+      3.3,
+      7.272727272727273
+    ]
+  },
+  "thermal": {
+    "hotspot_c": 67.9,
+    "rises": {
+      "fet_each": 7.8,
+      "inductor": 8.8,
+      "sense_out": 11.9,
+      "board": 42.9
+    }
+  },
+  "sim": [
+    {
+      "vin": 12.6,
+      "vout": 3.3,
+      "iout": 7.27,
+      "vout_mean": 3.1907,
+      "ripple_mvpp": 3.66,
+      "eta_sim": 0.9654,
+      "eta_calc": 0.9249,
+      "eta_gap_pct": 4.05
+    },
+    {
+      "vin": 12.6,
+      "vout": 5.0,
+      "iout": 4.8,
+      "vout_mean": 4.9236,
+      "ripple_mvpp": 4.38,
+      "eta_sim": 0.9839,
+      "eta_calc": 0.943,
+      "eta_gap_pct": 4.09
+    },
+    {
+      "vin": 11.1,
+      "vout": 24.0,
+      "iout": 1.0,
+      "vout_mean": 23.8968,
+      "ripple_mvpp": 12.75,
+      "eta_sim": 0.991,
+      "eta_calc": 0.9319,
+      "eta_gap_pct": 5.91
+    }
+  ],
+  "rows": [
+    {
+      "vin": 11.1,
+      "vout": 3.3,
+      "iout": 7.273,
+      "mode": "buck",
+      "eta": 0.9267,
+      "loss_w": 1.898,
+      "ripple_mvpp": 5.3
+    },
+    {
+      "vin": 11.1,
+      "vout": 5.0,
+      "iout": 4.8,
+      "mode": "buck",
+      "eta": 0.9452,
+      "loss_w": 1.392,
+      "ripple_mvpp": 6.28
+    },
+    {
+      "vin": 11.1,
+      "vout": 9.0,
+      "iout": 2.667,
+      "mode": "buck",
+      "eta": 0.9622,
+      "loss_w": 0.944,
+      "ripple_mvpp": 3.89
+    },
+    {
+      "vin": 11.1,
+      "vout": 12.0,
+      "iout": 2.0,
+      "mode": "boost",
+      "eta": 0.9659,
+      "loss_w": 0.847,
+      "ripple_mvpp": 7.68
+    },
+    {
+      "vin": 11.1,
+      "vout": 15.0,
+      "iout": 1.6,
+      "mode": "boost",
+      "eta": 0.9583,
+      "loss_w": 1.044,
+      "ripple_mvpp": 13.69
+    },
+    {
+      "vin": 11.1,
+      "vout": 18.0,
+      "iout": 1.333,
+      "mode": "boost",
+      "eta": 0.9488,
+      "loss_w": 1.294,
+      "ripple_mvpp": 16.22
+    },
+    {
+      "vin": 11.1,
+      "vout": 24.0,
+      "iout": 1.0,
+      "mode": "boost",
+      "eta": 0.9319,
+      "loss_w": 1.753,
+      "ripple_mvpp": 17.69
+    },
+    {
+      "vin": 12.0,
+      "vout": 3.3,
+      "iout": 7.273,
+      "mode": "buck",
+      "eta": 0.9256,
+      "loss_w": 1.928,
+      "ripple_mvpp": 5.47
+    },
+    {
+      "vin": 12.0,
+      "vout": 5.0,
+      "iout": 4.8,
+      "mode": "buck",
+      "eta": 0.9439,
+      "loss_w": 1.427,
+      "ripple_mvpp": 6.67
+    },
+    {
+      "vin": 12.0,
+      "vout": 9.0,
+      "iout": 2.667,
+      "mode": "buck",
+      "eta": 0.96,
+      "loss_w": 0.999,
+      "ripple_mvpp": 5.14
+    },
+    {
+      "vin": 12.0,
+      "vout": 12.0,
+      "iout": 2.0,
+      "mode": "boost",
+      "eta": 0.9674,
+      "loss_w": 0.81,
+      "ripple_mvpp": 4.13
+    },
+    {
+      "vin": 12.0,
+      "vout": 15.0,
+      "iout": 1.6,
+      "mode": "boost",
+      "eta": 0.9615,
+      "loss_w": 0.961,
+      "ripple_mvpp": 11.32
+    },
+    {
+      "vin": 12.0,
+      "vout": 18.0,
+      "iout": 1.333,
+      "mode": "boost",
+      "eta": 0.9517,
+      "loss_w": 1.219,
+      "ripple_mvpp": 14.5
+    },
+    {
+      "vin": 12.0,
+      "vout": 24.0,
+      "iout": 1.0,
+      "mode": "boost",
+      "eta": 0.9327,
+      "loss_w": 1.731,
+      "ripple_mvpp": 16.67
+    },
+    {
+      "vin": 12.6,
+      "vout": 3.3,
+      "iout": 7.273,
+      "mode": "buck",
+      "eta": 0.9249,
+      "loss_w": 1.948,
+      "ripple_mvpp": 5.57
+    },
+    {
+      "vin": 12.6,
+      "vout": 5.0,
+      "iout": 4.8,
+      "mode": "buck",
+      "eta": 0.943,
+      "loss_w": 1.45,
+      "ripple_mvpp": 6.89
+    },
+    {
+      "vin": 12.6,
+      "vout": 9.0,
+      "iout": 2.667,
+      "mode": "buck",
+      "eta": 0.9585,
+      "loss_w": 1.039,
+      "ripple_mvpp": 5.88
+    },
+    {
+      "vin": 12.6,
+      "vout": 12.0,
+      "iout": 2.0,
+      "mode": "buck",
+      "eta": 0.9673,
+      "loss_w": 0.811,
+      "ripple_mvpp": 1.31
+    },
+    {
+      "vin": 12.6,
+      "vout": 15.0,
+      "iout": 1.6,
+      "mode": "boost",
+      "eta": 0.9635,
+      "loss_w": 0.908,
+      "ripple_mvpp": 9.73
+    },
+    {
+      "vin": 12.6,
+      "vout": 18.0,
+      "iout": 1.333,
+      "mode": "boost",
+      "eta": 0.9537,
+      "loss_w": 1.165,
+      "ripple_mvpp": 13.36
+    },
+    {
+      "vin": 12.6,
+      "vout": 24.0,
+      "iout": 1.0,
+      "mode": "boost",
+      "eta": 0.9335,
+      "loss_w": 1.709,
+      "ripple_mvpp": 16.0
+    }
+  ]
+}

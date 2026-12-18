@@ -60,6 +60,29 @@ FP = {
 PRESET_FP = {"C0603", "R0603", "C0402", "R0402", "L0603", "L0402", "LED0603"}
 
 
+def geometry_guard(design: dict, recipe: dict) -> list:
+    """F-26：复用既有几何前必须校验器件集一致，否则拒用。
+
+    几何是按"某一套器件"评审过的，器件集合一变，旧坐标会静默错位——比直接报错更危险。
+    返回软告警（无源件引脚数不符）；位号集合不一致是硬错，直接 SystemExit。
+    """
+    devs = {d["refdes"]: d for d in design.get("devices", []) if isinstance(d, dict)}
+    parts = {p.get("id"): p for p in recipe.get("parts", []) if isinstance(p, dict)}
+    missing = sorted(set(devs) - set(parts))
+    extra = sorted(set(parts) - set(devs))
+    if missing or extra:
+        raise SystemExit(f"几何复用不成立：设计↔配方器件集不一致 missing={missing} extra={extra}")
+    problems = []
+    for ref, d in devs.items():
+        lib = str(d.get("lib_id", ""))
+        if lib.startswith("C") and lib[1:].isdigit():
+            continue  # 系统库器件由 autoNC 补脚，脚数天然不等
+        want, got = len(d.get("pins") or {}), len(parts[ref].get("pins") or {})
+        if want and got and want != got:
+            problems.append(f"{ref}: 设计 {want} 脚 vs 配方 {got} 脚")
+    return problems
+
+
 def fp_key(package: str) -> str:
     for k in FP:
         if package.startswith(k):
@@ -154,7 +177,18 @@ def convert(design: dict) -> dict:
 
 
 if __name__ == "__main__":
-    src, dst = Path(sys.argv[1]), Path(sys.argv[2])
-    recipe = convert(json.loads(src.read_text(encoding="utf-8")))
+    argv = sys.argv[1:]
+    recipe_in = None
+    if "--recipe" in argv:
+        i = argv.index("--recipe")
+        recipe_in = Path(argv[i + 1])
+        del argv[i:i + 2]
+    src, dst = Path(argv[0]), Path(argv[1])
+    design = json.loads(src.read_text(encoding="utf-8"))
+    if recipe_in:
+        warns = geometry_guard(design, json.loads(recipe_in.read_text(encoding="utf-8")))
+        if warns:
+            print("geometry 告警:", warns)
+    recipe = convert(design)
     dst.write_text(json.dumps(recipe, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"recipe: {len(recipe['parts'])} parts, {len(recipe['blocks'])} sheets -> {dst}")

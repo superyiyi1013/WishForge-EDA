@@ -1,0 +1,18 @@
+{
+  "decision_id": "D-CONTROL",
+  "requirement_refs": [
+    "R-KEY",
+    "R-STEP",
+    "R-ILIM",
+    "R-MODE"
+  ],
+  "choice": "STM32F103C8T6(LQFP48,C8734)作I2C主机与监督控制器；4按键SET/UP/DOWN/OK：SET切换电压/限流编辑态，UP/DOWN步进0.1V/0.1A，长按加速；电压设定换算VBUSREF_I_SET(RATIO 5x/12.5x分档)，限流换算IBUS寄存器；工作模式读SC8815状态+Vin/Vout比较显示",
+  "basis": "用户熟悉STM32F103生态（课程项目沿用）；系统库C8734在库（build.md示例已验证引用路径）；I2C 400kHz满足OLED刷新与采样轮询；SC8815寄存器接口见E-DS-SC8815",
+  "affects": [
+    "M-CTRL",
+    "M-UI",
+    "固件接口契约",
+    "P4最小系统电路"
+  ],
+  "version": 1
+}

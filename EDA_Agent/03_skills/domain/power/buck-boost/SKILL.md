@@ -2,7 +2,7 @@
 name: buck-boost
 scope: domain/power
 type: text
-version: 0.2.0
+version: 0.3.0
 loads: [system-design, hardware-design, simulation, schematic, pcb, firmware]
 ---
 
@@ -61,3 +61,20 @@ library_resolve 真机官方库查引脚/封装（available，4.1.123 实测）�
 
 ## ID 链示例
 R-POUT → D-TOPOLOGY → 预期网络(VBUS/功率级) → 施工批次 → 网表读回 → 损耗/纹波复算。改采样电阻时沿链重算限流量程与效率。
+## 7 死路与判据注记（ITER-01 沉淀，别重踩）
+
+- **仿真↔计算交叉验证只认导通子集口径**：`simulate_steady().eta_sim` 是上界（不含开关/栅驱/磁芯/静态），
+  与 `loss_breakdown().eta`（全损）比会差 4–6pp，不是错误。用 `conduction_subset_eta()` 对比，判据 <3pp；
+  仿真输出带 `eta_basis=conduction_subset` 字段，报告里必须写明口径。
+- **P5 结案必须先跑 `wf.py netdiff`**：引擎会去 `03-tasks/*/02-build/netdiff.json` 找读回零差证据，
+  没有就 `return_upstream`（field=netlist_diff）。空网络名=故意悬空 NC，归 `nc_unconnected` 不计差。
+- **批次计划的网络名与设计拼写可以不同**：校验已 upper 归一（nCE/INTn 与 NCE/INTN 等价），
+  但设计真相仍按原作者拼写保存，别为了过门去改设计命名。
+- **真机入口先 preflight**：RealAdapter 会跑 `lceda-pro doctor`，connected=false 直接抛 BridgeDownError。
+  客户端掉线先 `lceda-pro activate` 唤醒窗口，别靠重派工作包试错（会白烧 5–60s）。
+- **build.js 的 stdout 是文本**：结构化回执只在 `--report` 文件里；adapter 已按 report 解析，
+  自己调脚本时不要去找 stdout 的 JSON。
+- **只做原理图要显式 schematic-only**：不传该参数会顺带落 placed-only PCB（无铜但越 P5 边界）；
+  `pcb/` 为空目录才是 P5 该有的样子。
+- **几何复用先过 `geometry_guard()`**：位号集合必须全等；分页表/板框仍写死在转换层，
+  换料或加器件时先改转换层，别复用旧坐标。

@@ -1,0 +1,11 @@
+{
+  "task_id": "it01-r2-t1",
+  "board_id": "_engine",
+  "mode": "new",
+  "goal": "Buck-Boost Digital Power (probe-01, r2) 首版设计",
+  "input_baseline_version": 0,
+  "budget": {
+    "model_cost_cap_cny": 50
+  },
+  "changes_ref": null
+}

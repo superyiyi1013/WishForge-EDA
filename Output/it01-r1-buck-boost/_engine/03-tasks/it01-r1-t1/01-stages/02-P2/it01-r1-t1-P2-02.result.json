@@ -1,0 +1,18 @@
+{
+  "wp_id": "it01-r1-t1-P2-02",
+  "status": "pass",
+  "artifacts": [
+    "scheme_it01_r1.json"
+  ],
+  "evidence_refs": [
+    "E-DS-SC8815",
+    "E-DS-TPS552882",
+    "E-DS-SC8802",
+    "E-LIB-SC8815"
+  ],
+  "unresolved": [
+    "TPS55288 系选型陷阱已在 D-TOPOLOGY 书面排除，正式选型证据待 P4 复核"
+  ],
+  "next_suggestion": "H2S 通过后进入 P3，对效率/纹波/热三个方案级风险做计算或仿真",
+  "skill_version": "0.1.0"
+}

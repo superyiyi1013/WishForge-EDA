@@ -1,0 +1,146 @@
+{
+  "requirement_id": "REQ-IT01-R2-001",
+  "version": 1,
+  "source_probe": "Research/probe/probe-01.md",
+  "metrics": [
+    {
+      "id": "R-VIN",
+      "text": "输入电压范围 11.1–12.6V（3S 锂电池组）",
+      "kind": "must",
+      "source": "probe-01 原文",
+      "assumption": false
+    },
+    {
+      "id": "R-VOUT",
+      "text": "输出电压 3.3–24V，通过按键调节",
+      "kind": "must",
+      "source": "probe-01 原文",
+      "assumption": false
+    },
+    {
+      "id": "R-STEP",
+      "text": "电压设定步进 0.1V；限流设定步进 0.1A",
+      "kind": "must",
+      "source": "代理推定（Q-IT01-03）",
+      "assumption": true
+    },
+    {
+      "id": "R-POUT",
+      "text": "额定输出功率 ≥24W，全输出电压范围可交付（3.3V 时 ≥7.27A）",
+      "kind": "must",
+      "source": "probe-01 原文 + 代理解释（Q-IT01-01）",
+      "assumption": true
+    },
+    {
+      "id": "R-MODE",
+      "text": "输入低于输出设定值时自动升压、高于时自动降压，切换无需人工干预",
+      "kind": "must",
+      "source": "probe-01 原文",
+      "assumption": false
+    },
+    {
+      "id": "R-OLED",
+      "text": "OLED 显示六项：输入电压、输出电压、输出电流、输出功率、转换效率、工作模式",
+      "kind": "must",
+      "source": "probe-01 原文",
+      "assumption": false
+    },
+    {
+      "id": "R-KEY",
+      "text": "按键完成输出电压设定与限流设定",
+      "kind": "must",
+      "source": "probe-01 原文",
+      "assumption": false
+    },
+    {
+      "id": "R-ILIM",
+      "text": "限流设定范围 0.5–8.0A（覆盖 3.3V@7.27A 额定工况）",
+      "kind": "must",
+      "source": "代理推定（Q-IT01-02）",
+      "assumption": true
+    },
+    {
+      "id": "R-EFF",
+      "text": "峰值效率 ≥90%（工作包络内最大值口径，非逐工作点）",
+      "kind": "must",
+      "source": "probe-01 原文 + 代理口径（Q-IT01-04）",
+      "assumption": true
+    },
+    {
+      "id": "R-RIPPLE",
+      "text": "输出纹波 ≤50mVpp（额定负载、20MHz 带宽限制口径）",
+      "kind": "must",
+      "source": "probe-01 原文 + 代理口径（Q-IT01-05）",
+      "assumption": true
+    },
+    {
+      "id": "R-OCP",
+      "text": "过流保护：检测→限流/关断→hiccup 自动恢复",
+      "kind": "must",
+      "source": "probe-01 原文 + 代理恢复行为（Q-IT01-06）",
+      "assumption": true
+    },
+    {
+      "id": "R-OVP",
+      "text": "过压保护：输出超设定值 +10% 容差→关断→故障消除后自动恢复",
+      "kind": "must",
+      "source": "probe-01 原文 + 代理阈值（Q-IT01-06）",
+      "assumption": true
+    },
+    {
+      "id": "R-SCP",
+      "text": "短路保护：输出短路→立即限流/关断→hiccup 自动恢复",
+      "kind": "must",
+      "source": "probe-01 原文 + 代理恢复行为（Q-IT01-06）",
+      "assumption": true
+    },
+    {
+      "id": "R-OTP",
+      "text": "过温保护：板级 NTC ≥85°C 关断→降至 70°C 以下自动恢复",
+      "kind": "must",
+      "source": "probe-01 原文 + 代理阈值（Q-IT01-07）",
+      "assumption": true
+    },
+    {
+      "id": "R-IIN",
+      "text": "输入侧电压电流采样（η=Pout/(Vin×Iin) 的派生必要条件）",
+      "kind": "must",
+      "source": "代理派生（Q-IT01-08，由 R-OLED 效率项派生）",
+      "assumption": true
+    },
+    {
+      "id": "R-CONN",
+      "text": "输入/输出接线端子（5.08mm 螺钉端子或等效）",
+      "kind": "prefer",
+      "source": "代理推定",
+      "assumption": true
+    }
+  ],
+  "non_goals": [
+    "电池充电管理",
+    "USB-PD协议",
+    "多模块并联",
+    "射频与天线",
+    "高速串行",
+    "机械结构件",
+    "EMC预认证",
+    "量产DFT",
+    "防水防尘"
+  ],
+  "contradictions": [
+    {
+      "id": "C-IT01-01",
+      "text": "全范围 24W（3.3V@7.27A）与峰值效率 ≥90% 是否矛盾",
+      "status": "resolved",
+      "resolution": "不矛盾：峰值效率取工作包络内最大值口径；3.3V 满载等极端点允许低于 90%（代理，Q-IT01-04）"
+    }
+  ],
+  "acceptance": [
+    "ERC 与客户端 sch-DRC 真机真跑且 0 err（未执行项如实标注）",
+    "设计↔原理图↔客户端读回网表逐脚比对零差异（故意悬空 NC 归一后不计差）",
+    "效率损耗分项计算：包络内峰值 ≥90%（设计阶段口径，实物测量待打样）",
+    "输出纹波估算 ≤50mVpp（设计阶段口径，实物测量待打样）",
+    "保护矩阵 4 项 ×（检测/关断/恢复）完整且器件可溯源",
+    "16 指标逐项有产物证据（无证据者标未执行，不得写成通过）"
+  ]
+}

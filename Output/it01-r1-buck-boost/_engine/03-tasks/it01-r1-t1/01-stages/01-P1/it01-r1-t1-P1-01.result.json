@@ -1,0 +1,13 @@
+{
+  "wp_id": "it01-r1-t1-P1-01",
+  "status": "pass",
+  "artifacts": [
+    "req_it01_r1.json"
+  ],
+  "evidence_refs": [
+    "Research/probe/probe-01.md"
+  ],
+  "unresolved": [],
+  "next_suggestion": "H1 通过后按 16 指标进入 P2 系统方案与预算",
+  "skill_version": "0.1.0"
+}

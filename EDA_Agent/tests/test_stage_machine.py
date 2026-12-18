@@ -11,6 +11,7 @@ from pathlib import Path
 from wishwright.artifacts import store
 from wishwright.checks import gates
 from wishwright.runtime import dispatch, state as st
+from wishwright import layout
 
 
 class TestStageMachine(unittest.TestCase):
@@ -162,6 +163,11 @@ class TestStageMachine(unittest.TestCase):
         self.assertIn("签认", str(out.get("blocked_reason", "")))
 
     # ---- P5–P8 前置 ----
+    def _netdiff_ok(self):
+        """F-21：P5 结案必须有读回零差证据。"""
+        store.write_json(self.board / layout.TASKS / self.task / layout.BUILD / "netdiff.json",
+                         {"match": True, "pins": 1, "miss": [], "wrong": [], "extra": []})
+
     def test_p6_requires_p5_pass(self):
         self._merge_h4()
         ok, _ = gates.check_prereq(self.board, "P6", st.load_state(self.board, self.task))
@@ -169,6 +175,7 @@ class TestStageMachine(unittest.TestCase):
         wp5 = dispatch.make_wp(self.board, self.task, "P5", "schematic", "批次计划",
                                "common/handoff", {"design": 1}, "build_plan",
                                requirement_refs=list(H.ALL8))
+        self._netdiff_ok()
         dispatch.accept_result(self.board, self.task, wp5["wp_id"],
                                H.result(wp5["wp_id"], stage="P5"),
                                design=store.read_json(H.FIX / "build-plan-buck.json"))
@@ -209,6 +216,7 @@ class TestStageMachine(unittest.TestCase):
         wp5 = dispatch.make_wp(self.board, self.task, "P5", "schematic", "批次计划",
                                "common/handoff", {"design": 1}, "build_plan",
                                requirement_refs=list(H.ALL8))
+        self._netdiff_ok()
         out = dispatch.accept_result(self.board, self.task, wp5["wp_id"],
                                      H.result(wp5["wp_id"], stage="P5"),
                                      design=store.read_json(H.FIX / "build-plan-buck.json"))

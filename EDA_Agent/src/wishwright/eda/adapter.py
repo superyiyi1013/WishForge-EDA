@@ -11,6 +11,10 @@ class StaticConstructionError(RuntimeError):
     """静态施工期禁止真机 EDA / 仿真。"""
 
 
+class BridgeDownError(RuntimeError):
+    """F-22：客户端桥接不可用（未连接/版本不匹配）。入口即拦，不让下游烧失败。"""
+
+
 REAL_ENABLED = False
 
 
@@ -96,14 +100,17 @@ class RealAdapter:
             raise PermissionError(f"H4 授权状态 {auth.get('status')}，真机操作拒执行")
         return auth
 
-    def _node(self, script, args, timeout=600):
+    def _node(self, script, args, timeout=600, json_required=True):
         self._auth()
+        self.preflight()
         env = dict(os.environ)
         env.setdefault("LCEDA_PRO_CLI", "D:/anzhuang/lceda-pro/lceda-pro.exe")
         cmd = ["node", str(self.skill / "scripts" / script)] + args
         r = subprocess.run(cmd, cwd=str(self.skill), env=env, capture_output=True,
                            text=True, timeout=timeout, encoding="utf-8", errors="replace")
         txt = (r.stdout or "").strip()
+        if not json_required:
+            return txt
         start = txt.find("{")
         if start < 0:
             raise RuntimeError(f"{script} 无 JSON 输出: {txt[:200]} {r.stderr[:200]}")
@@ -112,14 +119,50 @@ class RealAdapter:
             raise RuntimeError(f"{script} 失败: {out.get('error')}")
         return out.get("value")
 
-    def build(self, recipe, outdir, force=False, report=None):
+    def doctor(self, cli=None):
+        """F-22：把 lceda-pro doctor 的 value 拿回来（断连时也返回 dict，不抛）。"""
+        exe = cli or os.environ.get("LCEDA_PRO_CLI", "D:/anzhuang/lceda-pro/lceda-pro.exe")
+        r = subprocess.run([exe, "doctor"], capture_output=True, text=True,
+                           timeout=60, encoding="utf-8", errors="replace")
+        txt = r.stdout or ""
+        start = txt.find("{")
+        if start < 0:
+            return {"connected": False, "raw": txt[:200]}
+        return json.loads(txt[start:]).get("value") or {}
+
+    def preflight(self):
+        """F-22：真机入口统一前置——桥接连通 + 版本匹配，否则抛 BridgeDownError。"""
+        info = self.doctor()
+        if not info.get("connected"):
+            raise BridgeDownError(
+                "EDA 客户端桥接未连接（doctor: connected=false"
+                f"{', endpoint=' + str(info['endpoint']) if info.get('endpoint') else ''}）。"
+                "先 lceda-pro activate 唤醒客户端窗口，再重试；不要用重派工作包的方式试错。")
+        if info.get("versionMatch") is False:
+            raise BridgeDownError(
+                f"CLI 与客户端桥版本不匹配（bridge={info.get('bridgeVersion')}），先升级/对齐版本再施工")
+        return info
+
+    def build(self, recipe, outdir, force=False, report=None, schematic_only=False):
         close_stale_sessions(outdir)
         args = ["--design", str(recipe), "--dir", str(outdir)]
         if force:
             args.append("--force")
+        if schematic_only:
+            args.append("--schematic-only")
         if report:
             args += ["--report", str(report)]
-        return self._node("build.js", args, timeout=900)
+        # F-23：build.js 成功路径打人读文本，机器可读回执在 --report 文件里。
+        txt = self._node("build.js", args, timeout=900, json_required=False)
+        if report and Path(report).exists():
+            return json.loads(Path(report).read_text(encoding="utf-8"))
+        start = txt.find("{")
+        if start >= 0:
+            try:
+                return json.loads(txt[start:])
+            except json.JSONDecodeError:
+                pass
+        raise RuntimeError(f"build.js 未产出 --report 回执且 stdout 非 JSON：{txt[:200]}")
 
     def netlist(self, project_dir, out):
         close_stale_sessions(project_dir)

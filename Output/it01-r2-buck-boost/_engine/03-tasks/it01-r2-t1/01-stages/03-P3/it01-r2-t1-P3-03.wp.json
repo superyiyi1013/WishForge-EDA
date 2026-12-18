@@ -1,0 +1,24 @@
+{
+  "wp_id": "it01-r2-t1-P3-03",
+  "task_id": "it01-r2-t1",
+  "stage": "P3",
+  "role": "simulation",
+  "goal": "三方案级风险计算 + 子集口径仿真交叉验证（F-20 新口径）",
+  "input_versions": {
+    "requirement": 1,
+    "scheme": 1
+  },
+  "read_slice": [],
+  "skill": "domain/power/buck-boost",
+  "skill_version": "0.2.0",
+  "expected_output": "verification",
+  "budget_cap": {
+    "model_cost_cap_cny": 0.5
+  },
+  "requirement_refs": [
+    "R-EFF",
+    "R-RIPPLE",
+    "R-OTP",
+    "R-POUT"
+  ]
+}

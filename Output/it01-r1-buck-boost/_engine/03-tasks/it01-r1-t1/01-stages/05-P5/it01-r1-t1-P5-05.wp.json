@@ -1,0 +1,33 @@
+{
+  "wp_id": "it01-r1-t1-P5-05",
+  "task_id": "it01-r1-t1",
+  "stage": "P5",
+  "role": "schematic",
+  "goal": "四页块原理图分批施工，客户端网表读回逐脚零差，ERC 与 sch-DRC 真跑",
+  "input_versions": {
+    "requirement": 1,
+    "scheme": 1,
+    "design": 1
+  },
+  "read_slice": [],
+  "skill": "common/handoff",
+  "skill_version": "0.2.0",
+  "expected_output": "build_plan",
+  "budget_cap": {
+    "model_cost_cap_cny": 0.5
+  },
+  "requirement_refs": [
+    "R-VIN",
+    "R-VOUT",
+    "R-POUT",
+    "R-MODE",
+    "R-OLED",
+    "R-KEY",
+    "R-IIN",
+    "R-EFF",
+    "R-OCP",
+    "R-OVP",
+    "R-SCP",
+    "R-OTP"
+  ]
+}

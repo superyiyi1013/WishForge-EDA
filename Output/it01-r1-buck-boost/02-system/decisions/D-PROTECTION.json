@@ -1,0 +1,18 @@
+{
+  "decision_id": "D-PROTECTION",
+  "requirement_refs": [
+    "R-OCP",
+    "R-OVP",
+    "R-SCP",
+    "R-OTP"
+  ],
+  "choice": "双层保护矩阵：第一层SC8815内部（IBUS限流+短路hiccup+VBUS OVP+热关断）；第二层MCU监督（INA226输出过流>设定限流+容差、过压>Vset×1.1、NTC≥85°C）拉/CE关断，故障消除（电流回落/电压回落/温度≤70°C）自动恢复；每项含检测-关断-恢复三要素",
+  "basis": "E-DS-SC8815内置保护清单；Q-IT01-06代理裁决恢复行为；双层冗余保证单点失效仍安全；/CE关断路径在P4落到具体引脚网络",
+  "affects": [
+    "M-PROT",
+    "M-CTRL",
+    "P4保护矩阵逐项链路",
+    "design_check保护硬检查"
+  ],
+  "version": 1
+}

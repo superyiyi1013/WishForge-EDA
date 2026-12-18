@@ -1,0 +1,39 @@
+{
+  "verification_id": "VER-IT01-R2-P3-SIM",
+  "rows": [
+    {
+      "vin": 12.6,
+      "vout": 3.3,
+      "iout": 7.27,
+      "eta_sim": 0.9654,
+      "eta_subset": 0.9686,
+      "eta_full": 0.9249,
+      "gap_subset_pp": -0.32,
+      "gap_full_pp": 4.05,
+      "basis": "conduction_subset"
+    },
+    {
+      "vin": 12.6,
+      "vout": 5.0,
+      "iout": 4.8,
+      "eta_sim": 0.9839,
+      "eta_subset": 0.9852,
+      "eta_full": 0.943,
+      "gap_subset_pp": -0.13,
+      "gap_full_pp": 4.09,
+      "basis": "conduction_subset"
+    },
+    {
+      "vin": 11.1,
+      "vout": 24.0,
+      "iout": 1.0,
+      "eta_sim": 0.991,
+      "eta_subset": 0.9952,
+      "eta_full": 0.9319,
+      "gap_subset_pp": -0.42,
+      "gap_full_pp": 5.91,
+      "basis": "conduction_subset"
+    }
+  ],
+  "criterion": "|eta_sim-eta_subset| < 3pp；全损口径仅记录不作判据"
+}

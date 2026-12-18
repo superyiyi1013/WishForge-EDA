@@ -1,0 +1,35 @@
+{
+  "verification_id": "VER-IT01-R2-P3-01",
+  "scheme_version": 1,
+  "risks": [
+    {
+      "risk_id": "RK-EFF",
+      "result": "passed",
+      "method": "calculation",
+      "conditions": "21 工作点八分项损耗（真实 BOM 声明寄生：rds=3mΩ/dcr=3mΩ/qg=25nC/c_eff=136µF/esr=2mΩ）：峰值 η=96.74% @12.0→12.0V/2.0A ≥90%（包络最大值口径）；最差全载点 12.6→3.3V/7.27A η=92.49% 仍 ≥90%"
+    },
+    {
+      "risk_id": "RK-RIPPLE",
+      "result": "passed",
+      "method": "calculation",
+      "conditions": "21 点最差 17.69mVpp @11.1→24V/1.0A ≤50mVpp；buck 口径 ΔI·ESR+ΔI/(8fC)，boost 口径 Iout·D/(fC)+ESR·I_L_peak（保守上界）；bulk 铝电解不计入 400kHz 纹波容量"
+    },
+    {
+      "risk_id": "RK-THERM",
+      "result": "passed",
+      "method": "calculation",
+      "conditions": "集中参数估算 hotspot 67.9°C@25°C 环境（最差损耗 1.948W@12.6→3.3V/7.27A），低于 NTC 关断阈值 85°C；θJA 为带铺铜经验值，P6 按实际铜皮复核；非热仿真"
+    },
+    {
+      "risk_id": "RK-SIM",
+      "result": "passed",
+      "method": "simulation",
+      "conditions": "理想开关固定占空比稳态仿真 3 点交叉验证：按 conduction_subset_eta 口径（引擎新增 eta_basis 字段）η_sim−η_subset=−0.13…−0.42pp（<3pp 判据）；全损口径差 4–6pp 属上界差异，由新回归 TC-01 锁死不作判据"
+    }
+  ],
+  "signoff": {
+    "approved_by": "代理审核（豆包智能体；用户 2026-12-18 授权代提问/代审核，留痕标注，不冒充用户本人）",
+    "conditions": "执行条件=400 步/周期+3000 周期+辛欧拉+整数化占空比；寄生参数为 P4 声明值；仿真仅断言导通子集交叉验证与物理单调性",
+    "scope": "P3 方案级风险验证；不含实物测量与闭环动态，未执行项如实标注"
+  }
+}
