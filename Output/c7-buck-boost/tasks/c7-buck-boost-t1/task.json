@@ -1,0 +1,11 @@
+{
+  "task_id": "c7-buck-boost-t1",
+  "board_id": "c7-buck-boost",
+  "mode": "new",
+  "goal": "升降压数控电源（愿望探针c7升级版） 首版设计",
+  "input_baseline_version": 0,
+  "budget": {
+    "model_cost_cap_cny": 50
+  },
+  "changes_ref": null
+}

@@ -1,0 +1,29 @@
+{
+  "board_id": "c7-buck-boost",
+  "name": "升降压数控电源（愿望探针c7升级版）",
+  "mode": "new",
+  "baseline_version": 0,
+  "active_task": "c7-buck-boost-t1",
+  "eda_path": "eda/",
+  "interaction": "auto",
+  "envelope": {
+    "board_cost_cap_cny": 80,
+    "model_cost_cap_cny": 50,
+    "max_layers": 4,
+    "destructive_allowed": false,
+    "non_goals": [
+      "射频与天线",
+      "高速串行",
+      "机械结构件",
+      "EMC预认证",
+      "量产DFT",
+      "电池充电管理",
+      "USB-PD协议"
+    ],
+    "external_fetch": "ask",
+    "board_size_max_cm": {
+      "x_cm": 10,
+      "y_cm": 10
+    }
+  }
+}

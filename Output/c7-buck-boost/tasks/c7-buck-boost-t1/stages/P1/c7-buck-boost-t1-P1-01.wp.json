@@ -1,0 +1,16 @@
+{
+  "wp_id": "c7-buck-boost-t1-P1-01",
+  "task_id": "c7-buck-boost-t1",
+  "stage": "P1",
+  "role": "requirements",
+  "goal": "升级c7愿望冻结为可验收需求基线REQ-C7BB-001（90%效率+六参显示）",
+  "input_versions": {},
+  "read_slice": [],
+  "skill": "common/requirement-clarify",
+  "skill_version": "0.2.0",
+  "expected_output": "requirement",
+  "budget_cap": {
+    "model_cost_cap_cny": 0.5
+  },
+  "requirement_refs": []
+}

@@ -1,0 +1,12 @@
+{
+  "action": "fetch_public_datasheets_and_product_params",
+  "source": "TI.com / Southchip官网 / 立创商城商品页 / 公开datasheet镜像",
+  "purpose": "核实升降压候选器件的24V输出能力、I2C电压/限流控制范围、效率特性，作为P2选型证据",
+  "items": [
+    "TPS55288 / TPS552882 datasheet（输出电压范围确证）",
+    "SC8815 datasheet（放电模式输出电压/限流范围）",
+    "SC8802 datasheet（同上，备选）",
+    "LM5176 datasheet（备选路线：FB基准与限流机制）"
+  ],
+  "scope": "reference_only"
+}

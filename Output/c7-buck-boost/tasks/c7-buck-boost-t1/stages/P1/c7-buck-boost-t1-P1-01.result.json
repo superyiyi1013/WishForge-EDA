@@ -1,0 +1,15 @@
+{
+  "wp_id": "c7-buck-boost-t1-P1-01",
+  "status": "pass",
+  "artifacts": [
+    "tasks/c7-buck-boost-t1/stages/P1/requirement.json",
+    "baseline/requirement/requirement.md",
+    "baseline/requirement/questions.json"
+  ],
+  "evidence_refs": [
+    "E-WISH-01"
+  ],
+  "unresolved": [],
+  "next_suggestion": "P2系统方案：真机库查升降压控制器/MCU/采样器件，功能分块架构与整板预算闭合，H2S冻结",
+  "cost_cny": 0.1
+}

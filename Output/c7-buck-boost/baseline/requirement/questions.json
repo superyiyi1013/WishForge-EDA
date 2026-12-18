@@ -1,0 +1,17 @@
+{
+  "record_type": "proxy_answers",
+  "authorization": "用户2026-12-18明确授权：提问和审核环节由智能体代理执行；所有代理答复如实标注，不冒充用户本人",
+  "requirement_id": "REQ-C7BB-001",
+  "questions": [
+    {"id": "Q-01", "question": "额定24W是否要求在3.3–24V全范围可交付？", "recommendation": "全范围，3.3V时≥7.27A", "answer": "采纳推荐值", "basis": "题面未限定电压点，取严格读法；驱动功率级选型", "proxy": true},
+    {"id": "Q-02", "question": "限流设定范围与步进？", "recommendation": "0.5–8.0A，步进0.1A", "answer": "采纳推荐值", "basis": "覆盖3.3V@7.27A额定工况并留裕量", "proxy": true},
+    {"id": "Q-03", "question": "电压设定步进？", "recommendation": "0.1V", "answer": "采纳推荐值", "basis": "208档，按键短按步进/长按加速交互可达", "proxy": true},
+    {"id": "Q-04", "question": "峰值效率≥90%是逐工作点还是包络最大值？", "recommendation": "包络内最大值口径", "answer": "采纳推荐值", "basis": "峰值惯例口径；逐点90%在低压大电流点不现实", "proxy": true},
+    {"id": "Q-05", "question": "纹波≤50mVpp的测量口径？", "recommendation": "额定负载、20MHz带宽限制", "answer": "采纳推荐值", "basis": "行业惯例口径；实物测量待打样", "proxy": true},
+    {"id": "Q-06", "question": "四保护的恢复行为？", "recommendation": "OCP/SCP hiccup自动恢复；OVP/OTP故障消除后自动恢复", "answer": "采纳推荐值", "basis": "桌面电源模块惯例，避免锁死需断电重启", "proxy": true},
+    {"id": "Q-07", "question": "过温保护阈值？", "recommendation": "NTC≥85°C关断，≤70°C恢复", "answer": "采纳推荐值", "basis": "器件结温裕量反推；P3热计算复核后可修订", "proxy": true},
+    {"id": "Q-08", "question": "效率显示是否派生输入侧采流需求？", "recommendation": "是，新增R-IIN", "answer": "采纳推荐值", "basis": "η=Pout/(Vin×Iin)，仅输出侧采样无法计算效率", "proxy": true}
+  ],
+  "resolved_at": "2026-12-18",
+  "note": "H1以auto模式合并（推荐值落定+假设记录为本运行时设计的合法路径）；本文件是代理裁决的完整留痕，用户推翻任一裁决即重过H1并递增版本。"
+}

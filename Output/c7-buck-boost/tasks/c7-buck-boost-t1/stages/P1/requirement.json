@@ -1,0 +1,35 @@
+{
+  "requirement_id": "REQ-C7BB-001",
+  "version": 1,
+  "metrics": [
+    {"id": "R-VIN", "text": "输入电压范围11.1–12.6V（3S锂电池组）", "kind": "must", "source": "用户愿望2026-12-18", "assumption": false},
+    {"id": "R-VOUT", "text": "输出电压3.3–24V，通过按键调节", "kind": "must", "source": "用户愿望2026-12-18", "assumption": false},
+    {"id": "R-STEP", "text": "电压设定步进0.1V；限流设定步进0.1A", "kind": "must", "source": "代理推定2026-12-18（Q-03）", "assumption": true},
+    {"id": "R-POUT", "text": "额定输出功率≥24W，全输出电压范围可交付（3.3V时≥7.27A）", "kind": "must", "source": "用户愿望2026-12-18+代理解释（Q-01）", "assumption": true},
+    {"id": "R-MODE", "text": "输入低于输出设定值时自动升压，高于时自动降压，切换无需人工干预", "kind": "must", "source": "用户愿望2026-12-18", "assumption": false},
+    {"id": "R-OLED", "text": "OLED显示六项：输入电压、输出电压、输出电流、输出功率、转换效率、工作模式", "kind": "must", "source": "用户愿望2026-12-18", "assumption": false},
+    {"id": "R-KEY", "text": "按键完成输出电压设定与限流设定", "kind": "must", "source": "用户愿望2026-12-18", "assumption": false},
+    {"id": "R-ILIM", "text": "限流设定范围0.5–8.0A（覆盖3.3V@7.27A额定工况）", "kind": "must", "source": "代理推定2026-12-18（Q-02）", "assumption": true},
+    {"id": "R-EFF", "text": "峰值效率≥90%（工作包络内最大值口径，非逐工作点≥90%）", "kind": "must", "source": "用户愿望2026-12-18+代理口径确认（Q-04）", "assumption": true},
+    {"id": "R-RIPPLE", "text": "输出纹波≤50mVpp（额定负载、20MHz带宽限制测量口径）", "kind": "must", "source": "用户愿望2026-12-18+代理测量口径（Q-05）", "assumption": true},
+    {"id": "R-OCP", "text": "过流保护：检测→限流/关断→hiccup自动恢复", "kind": "must", "source": "用户愿望2026-12-18+代理恢复行为（Q-06）", "assumption": true},
+    {"id": "R-OVP", "text": "过压保护：输出超设定值+10%容差→关断→故障消除后自动恢复", "kind": "must", "source": "用户愿望2026-12-18+代理阈值与恢复（Q-06）", "assumption": true},
+    {"id": "R-SCP", "text": "短路保护：输出短路→立即限流/关断→hiccup自动恢复", "kind": "must", "source": "用户愿望2026-12-18+代理恢复行为（Q-06）", "assumption": true},
+    {"id": "R-OTP", "text": "过温保护：板级NTC≥85°C关断→降至70°C以下自动恢复", "kind": "must", "source": "用户愿望2026-12-18+代理阈值（Q-07）", "assumption": true},
+    {"id": "R-IIN", "text": "输入侧电压电流采样（效率显示η=Pout/(Vin×Iin)的派生必要条件）", "kind": "must", "source": "代理派生2026-12-18（Q-08，由R-OLED效率项派生）", "assumption": true},
+    {"id": "R-CONN", "text": "输入/输出接线端子（5.08mm螺钉端子或等效）", "kind": "prefer", "source": "代理推定2026-12-18", "assumption": true}
+  ],
+  "non_goals": ["电池充电管理", "USB-PD协议", "多模块并联", "射频与天线", "高速串行", "机械结构件", "EMC预认证", "量产DFT", "防水防尘"],
+  "contradictions": [
+    {"id": "C-01", "text": "全范围24W（3.3V@7.27A）与峰值效率≥90%是否矛盾", "status": "resolved", "resolution": "不矛盾：峰值效率取工作包络内最大值口径；3.3V满载等极端工作点效率允许低于90%。代理确认2026-12-18，实物测量待打样。"}
+  ],
+  "acceptance": [
+    "ERC与DRC真机真跑且通过（本地脚本+客户端双证据，未执行项如实标注）",
+    "设计↔原理图↔PCB网表逐脚比对零差异",
+    "效率损耗分项计算+仿真报告：包络内峰值≥90%（设计阶段验证口径，实物测量待打样）",
+    "输出纹波估算≤50mVpp（设计阶段验证口径，实物测量待打样）",
+    "保护矩阵4项×（检测/关断/恢复）完整且器件可溯源",
+    "制造文件（Gerber/BOM/坐标）保存后导出且哈希一致",
+    "增量改版案例：未涉及页/网零变化，diff=预期，受影响指标复验"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "task_id": "c7-buck-boost-t1",
+  "stage": "P1",
+  "status": "done",
+  "work_packages": [
+    {
+      "wp_id": "c7-buck-boost-t1-P1-01",
+      "stage": "P1",
+      "role": "requirements",
+      "path": "tasks/c7-buck-boost-t1/stages/P1/c7-buck-boost-t1-P1-01.wp.json",
+      "status": "pass",
+      "input_versions": {},
+      "requirement_refs": []
+    }
+  ],
+  "checkpoints": [
+    {
+      "label": "c7-buck-boost-t1-P1-01",
+      "at": "2026-12-18T06:35:57+00:00",
+      "data": {
+        "status": "pass",
+        "result": "tasks/c7-buck-boost-t1/stages/P1/c7-buck-boost-t1-P1-01.result.json"
+      }
+    }
+  ],
+  "blocked_reason": null,
+  "stale": [],
+  "heartbeat": "2026-12-18T06:35:57+00:00",
+  "next_action": "下一工作包"
+}
