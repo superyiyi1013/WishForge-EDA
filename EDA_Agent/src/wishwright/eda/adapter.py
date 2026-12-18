@@ -113,6 +113,7 @@ class RealAdapter:
         return out.get("value")
 
     def build(self, recipe, outdir, force=False, report=None):
+        close_stale_sessions(outdir)
         args = ["--design", str(recipe), "--dir", str(outdir)]
         if force:
             args.append("--force")
@@ -121,13 +122,16 @@ class RealAdapter:
         return self._node("build.js", args, timeout=900)
 
     def netlist(self, project_dir, out):
+        close_stale_sessions(project_dir)
         return self._node("eda.js", ["netlist", "--dir", str(project_dir), "--out", str(out)],
                           timeout=300)
 
     def sch_drc(self, project_dir):
+        close_stale_sessions(project_dir)
         return self._node("eda.js", ["sch-drc", "--dir", str(project_dir)], timeout=300)
 
     def run_script(self, project_dir, script, pcb=False, save=False, timeout=900):
+        close_stale_sessions(project_dir)
         args = ["run", "--dir", str(project_dir), "--file", str(script),
                 "--timeout", str(timeout * 1000)]
         if pcb:
@@ -135,3 +139,35 @@ class RealAdapter:
         if save:
             args.append("--save")
         return self._node("eda.js", args, timeout=timeout + 60)
+
+
+def close_stale_sessions(project_dir, cli=None):
+    """F-19 固化：施工/读回前清理占用目标工程的遗留 cli 会话。
+
+    遗留 alive 会话持有 .eprj3 双向同步句柄，会使同路径 importChanges 返回 false
+    （F-19 实测）。只处置 origin=cli 且 status=alive 且路径匹配者；origin=user 不动。
+    CLI 不可达（客户端未启动）时返回空列表，不阻断后续由 build 自行报错。
+    """
+    exe = cli or os.environ.get("LCEDA_PRO_CLI", "D:/anzhuang/lceda-pro/lceda-pro.exe")
+    target = str(Path(project_dir).resolve()).replace("\\", "/").lower()
+    try:
+        r = subprocess.run([exe, "session", "list"], capture_output=True, text=True,
+                           timeout=60, encoding="utf-8", errors="replace")
+        txt = (r.stdout or "")
+        out = json.loads(txt[txt.find("{"):])
+        sessions = out.get("value") or []
+    except Exception:
+        return []
+    closed = []
+    for s in sessions:
+        if s.get("origin") != "cli" or s.get("status") != "alive":
+            continue
+        p = (s.get("path") or "").replace("\\", "/").lower()
+        if not p or not (target == p or target.startswith(p.rstrip("/") + "/")
+                         or p.startswith(target.rstrip("/") + "/")):
+            continue
+        subprocess.run([exe, "session", "close", "--session", s["sessionId"], "--destroy"],
+                       capture_output=True, text=True, timeout=60,
+                       encoding="utf-8", errors="replace")
+        closed.append(s["sessionId"])
+    return closed

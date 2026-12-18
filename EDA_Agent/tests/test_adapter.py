@@ -1,7 +1,10 @@
 import _bootstrap  # noqa: F401
 import os
 import tempfile
+import json
+import subprocess
 import unittest
+from unittest import mock
 from pathlib import Path
 
 from wishwright.eda import adapter
@@ -46,7 +49,7 @@ class TestRealAdapter(unittest.TestCase):
         ra = adapter.RealAdapter(board)
         with tempfile.TemporaryDirectory(prefix="wf-adp-g-") as td:
             out = Path(td) / "netlist.json"
-            v = ra.netlist(board / "04-eda" / "02-board", out)
+            v = ra.netlist(board / "04-eda" / "01-board", out)
             self.assertEqual(v["parts"], 104)
             self.assertEqual(v["nets"], 50)
             self.assertTrue(out.exists())
@@ -54,3 +57,43 @@ class TestRealAdapter(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+class TestSessionHygiene(unittest.TestCase):
+    """F-19 固化：施工前清理占用目标工程的遗留 cli 会话；user 会话与 closed 不动。"""
+
+    def _run(self, sessions):
+        from wishwright.eda import adapter
+        calls = []
+
+        def fake(cmd, **kw):
+            calls.append(list(cmd))
+            if cmd[1:3] == ["session", "list"]:
+                return subprocess.CompletedProcess(cmd, 0, json.dumps({"ok": True, "value": sessions}), "")
+            return subprocess.CompletedProcess(cmd, 0, json.dumps({"ok": True, "value": {}}), "")
+
+        with mock.patch.object(adapter.subprocess, "run", side_effect=fake):
+            closed = adapter.close_stale_sessions("D:/proj/04-eda/01-board", cli="fake.exe")
+        return calls, closed
+
+    def test_closes_only_alive_cli_on_target(self):
+        sessions = [
+            {"sessionId": "s1", "origin": "cli", "status": "alive",
+             "path": "D:/proj/04-eda/01-board/wishforge.eprj3"},
+            {"sessionId": "s2", "origin": "user", "status": "alive",
+             "path": "D:/proj/04-eda/01-board/wishforge.eprj3"},
+            {"sessionId": "s3", "origin": "cli", "status": "closed",
+             "path": "D:/proj/04-eda/01-board/wishforge.eprj3"},
+            {"sessionId": "s4", "origin": "cli", "status": "alive",
+             "path": "D:/other/x.eprj3"},
+        ]
+        calls, closed = self._run(sessions)
+        self.assertEqual(closed, ["s1"])
+        self.assertTrue(any(c[1:3] == ["session", "close"] and "--destroy" in c and "s1" in c
+                            for c in calls))
+        self.assertFalse(any("s2" in c or "s3" in c or "s4" in c for c in calls[1:]))
+
+    def test_no_alive_no_close(self):
+        calls, closed = self._run([{"sessionId": "s9", "origin": "cli", "status": "closed",
+                                    "path": "D:/proj/04-eda/01-board/w.eprj3"}])
+        self.assertEqual(closed, [])
+        self.assertEqual(len(calls), 1)

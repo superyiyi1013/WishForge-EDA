@@ -2,8 +2,8 @@
   "wp_id": "c7-buck-boost-t1-P5-09",
   "status": "pass",
   "artifacts": [
-    "04-eda/02-board/wishforge-buck-boost.eprj3",
-    "04-eda/02-board/build.json",
+    "04-eda/01-board/wishforge-buck-boost.eprj3",
+    "04-eda/01-board/build.json",
     "03-tasks/c7-buck-boost-t1/03-review/01-review-netlist-board.json",
     "03-tasks/c7-buck-boost-t1/03-review/02-zero-diff.json",
     "03-tasks/c7-buck-boost-t1/02-build/board.recipe-geom.json"

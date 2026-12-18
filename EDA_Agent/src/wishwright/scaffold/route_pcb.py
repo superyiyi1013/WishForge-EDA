@@ -17,6 +17,14 @@ POWER_W = {"VIN": 100, "VOUT_PWR": 100, "VOUT": 100, "SW1": 60, "SW2": 60,
 VIA_D, VIA_DR = 24, 12
 
 
+def point_seg_dist(pt, seg):
+    (x, y), ((x1, y1), (x2, y2)) = pt, seg
+    vx, vy = x2 - x1, y2 - y1
+    L = vx * vx + vy * vy
+    t = 0 if L == 0 else max(0.0, min(1.0, ((x - x1) * vx + (y - y1) * vy) / L))
+    return ((x - x1 - t * vx) ** 2 + (y - y1 - t * vy) ** 2) ** 0.5
+
+
 def main(recipe_p, geom_p, out_p):
     recipe = json.loads(Path(recipe_p).read_text(encoding="utf-8"))
     geom = json.loads(Path(geom_p).read_text(encoding="utf-8"))
@@ -43,7 +51,9 @@ def main(recipe_p, geom_p, out_p):
 
     def pad_grid(half):
         g = bytearray(W * H)
-        r = half + CLR
+        # 预留未来 via-in-pad 半径：他网铜须离盘边 half+CLR+VIA_R，
+        # 否则后续在该盘打孔必与他网铜 clearance 冲突（fixture 实证）。
+        r = half + CLR + VIA_D / 2
         for (x1, y1, x2, y2) in all_rects:
             for gy in range(max(0, int((y1 - r) // STEP)), min(H, int((y2 + r) // STEP) + 1)):
                 for gx in range(max(0, int((x1 - r) // STEP)), min(W, int((x2 + r) // STEP) + 1)):
@@ -75,7 +85,7 @@ def main(recipe_p, geom_p, out_p):
 
     def own_for(net, half):
         cells = set()
-        r = half + CLR
+        r = half + CLR + VIA_D / 2
         for p in pads[net]:
             x1, y1 = p["x"] - p["w"] / 2 - r, p["y"] - p["h"] / 2 - r
             x2, y2 = p["x"] + p["w"] / 2 + r, p["y"] + p["h"] / 2 + r
@@ -242,15 +252,31 @@ def main(recipe_p, geom_p, out_p):
                 snap.append(best or [p["x"], p["y"]])
             pts[0], pts[-1] = snap[0], snap[1]
             if layer == 2:
-                rw = (VIA_D // 2 + CLR) // STEP + 1
+                # 精确几何冲突测试（无网格量化）：过孔圆 vs 他网铜段/盘矩形
                 ok = True
                 for sp in snap:
-                    for dy in range(-rw, rw + 1):
-                        for dx in range(-rw, rw + 1):
-                            gx, gy = int(sp[0] // STEP) + dx, int(sp[1] // STEP) + dy
-                            j = gy * W + gx
-                            if 0 <= gx < W and 0 <= gy < H and (area[0][j] or area[1][j]) and j not in marks_area.get(net, ()):
+                    vx, vy = sp
+                    for t in tracks:
+                        if t["net"] == net:
+                            continue
+                        for a, b in zip(t["points"], t["points"][1:]):
+                            if point_seg_dist((vx, vy), (tuple(a), tuple(b))) < \
+                                    VIA_D / 2 + CLR + t["width"] / 2:
                                 ok = False
+                    if not ok:
+                        break
+                    for other, ps in pads.items():
+                        if other == net:
+                            continue
+                        for p in ps:
+                            dx = max(abs(vx - p["x"]) - p["w"] / 2, 0)
+                            dy = max(abs(vy - p["y"]) - p["h"] / 2, 0)
+                            if (dx * dx + dy * dy) ** 0.5 < VIA_D / 2 + CLR:
+                                ok = False
+                        if not ok:
+                            break
+                    if not ok:
+                        break
                 if not ok:
                     fails.append(f"{net}:{cur['ref']}.{cur['num']}->{nxt['ref']}.{nxt['num']}(via-conflict)")
                     cur = nxt
