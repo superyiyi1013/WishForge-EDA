@@ -1,0 +1,99 @@
+{
+  "name": "wishforge-buck-boost",
+  "owner_uuid": "ddd70e3a03545b66328b27f25bae8d56",
+  "creator_uuid": "ddd70e3a03545b66328b27f25bae8d56",
+  "created_at": "2026-12-18 16:28:44",
+  "updated_at": "2026-12-18 16:28:45",
+  "modifier_uuid": "ddd70e3a03545b66328b27f25bae8d56",
+  "content": "",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "",
+  "branch_uuid": "",
+  "pcb_count": 1,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "11fbb0da894278fd": {
+        "uuid": "11fbb0da894278fd",
+        "title": "Board1",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "28763407be14cf36": {
+        "uuid": "28763407be14cf36",
+        "name": "Schematic1",
+        "board": "11fbb0da894278fd",
+        "source": "",
+        "version": "1797582587176",
+        "updateTime": 1797582587176
+      }
+    },
+    "sheets": {
+      "3e37d0dda98d38df": {
+        "uuid": "3e37d0dda98d38df",
+        "title": "AUXPWR",
+        "schematic_uuid": "28763407be14cf36",
+        "zIndex": 1,
+        "source": "",
+        "version": "1797582560905",
+        "updateTime": 1797582560905
+      },
+      "13fa133cdf0cca3a": {
+        "uuid": "13fa133cdf0cca3a",
+        "title": "CONTROL",
+        "schematic_uuid": "28763407be14cf36",
+        "zIndex": 1.25,
+        "source": "",
+        "version": "1797582585817",
+        "updateTime": 1797582585817
+      },
+      "dd0418e2d5886102": {
+        "uuid": "dd0418e2d5886102",
+        "title": "POWER",
+        "schematic_uuid": "28763407be14cf36",
+        "zIndex": 1.5,
+        "source": "",
+        "version": "1797582586491",
+        "updateTime": 1797582586491
+      },
+      "3682e08d70babdaa": {
+        "uuid": "3682e08d70babdaa",
+        "title": "SENSE",
+        "schematic_uuid": "28763407be14cf36",
+        "zIndex": 1.75,
+        "source": "",
+        "version": "1797582587176",
+        "updateTime": 1797582587176
+      }
+    },
+    "pcbs": {
+      "26deda0026986059": {
+        "uuid": "26deda0026986059",
+        "title": "PCB1",
+        "board": "11fbb0da894278fd",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1797582575774",
+        "updateTime": 1797582575774
+      }
+    },
+    "panels": {},
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "ddd70e3a03545b66328b27f25bae8d56"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "",
+    "settings": {}
+  }
+}

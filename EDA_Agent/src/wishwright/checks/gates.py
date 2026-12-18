@@ -47,8 +47,12 @@ def _confirmation(gate: str, questions: list) -> dict:
     return {"gate": gate, "questions": questions, "answers": [], "auto_resolved": False}
 
 
-def _mark_stale_downstream(board: Path, new_scheme_version: int) -> list:
-    """方案锁版本递增 → 依赖旧版本的下游工作包标记待重算（§5.3 仿真回环）。"""
+def _mark_stale_downstream(board: Path, versions: dict) -> list:
+    """锁版本递增 → 依赖旧版本的下游工作包标记待重算（§5.3 仿真回环）。
+
+    F-13：方案锁与设计锁同权传播；只看 scheme 会漏掉设计修订后的旧输入工作包。
+    versions 形如 {"scheme": 2} 或 {"design": 2}。
+    """
     from ..runtime import state as st
     b = store.read_json(layout.board_file(board))
     task_id = b.get("active_task")
@@ -58,15 +62,17 @@ def _mark_stale_downstream(board: Path, new_scheme_version: int) -> list:
     marked = []
     for wp in state.get("work_packages", []):
         iv = wp.get("input_versions", {})
-        if iv.get("scheme") is not None and iv["scheme"] < new_scheme_version \
-                and wp.get("status") in ("pending", "running", "pass"):
+        hit = [k for k, v in versions.items()
+               if iv.get(k) is not None and iv[k] < v]
+        if hit and wp.get("status") in ("pending", "running", "pass"):
             wp["status"] = "stale"
             marked.append(wp["wp_id"])
     if marked:
         st.mark_stale(state, marked)
+        desc = "/".join(f"{k}锁 v{v}" for k, v in versions.items())
         st.transition(state, state["stage"], "blocked",
-                      next_action=f"方案锁 v{new_scheme_version}：重派受影响工作包",
-                      blocked_reason="上游方案修订，下游产物待重算")
+                      next_action=f"{desc}：重派受影响工作包",
+                      blocked_reason="上游修订，下游产物待重算")
         st.save_state(board, task_id, state)
     return marked
 
@@ -142,7 +148,7 @@ def h2s(board: Path, scheme: dict, auto: bool = False, answers=None) -> dict:
             "hash": store.sha256_file(des_dir / "architecture.json"),
             "auto_resolved": auto, "answers": answers or []}
     store.write_json(des_dir / "scheme-lock.json", lock)
-    lock["stale_marked"] = _mark_stale_downstream(board, version)
+    lock["stale_marked"] = _mark_stale_downstream(board, {"scheme": version})
     return lock
 
 
@@ -174,7 +180,18 @@ def h4(board: Path, design: dict, envelope: dict | None = None, auto: bool = Fal
              "impact": "H4 是唯一 EDA 写入授权点，授权后执行器方可施工"}])}
     des_dir = board / layout.DESIGN
     store.write_json(des_dir / "design.json", design)
-    lock = {"version": design.get("version", 1), "hash": store.sha256_file(des_dir / "design.json"),
+    new_hash = store.sha256_file(des_dir / "design.json")
+    prev = design_lock(board)
+    # F-14：锁版本=单调合并计数（内容变即递增），不再信任文件 version 字段；
+    # 文件 version 仅作下限，修订链漏改字段也不会让锁停摆。
+    if prev is None:
+        version = 1
+    elif prev.get("hash") != new_hash:
+        version = prev["version"] + 1
+    else:
+        version = prev["version"]
+    version = max(version, int(design.get("version", 1)))
+    lock = {"version": version, "hash": new_hash,
             "requirement_hash": req.get("hash"), "scheme_version": sch.get("version")}
     store.write_json(des_dir / "design-lock.json", lock)
     auth = {"status": "merged", "gate": "H4", "scope": scope, "design_version": lock["version"],
@@ -182,6 +199,7 @@ def h4(board: Path, design: dict, envelope: dict | None = None, auto: bool = Fal
             "destructive_allowed": bool((envelope or {}).get("destructive_allowed", False)),
             "answers": answers or []}
     store.write_json(des_dir / "authorization.json", auth)
+    auth["stale_marked"] = _mark_stale_downstream(board, {"design": version})
     return auth
 
 

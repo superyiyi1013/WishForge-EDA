@@ -101,6 +101,30 @@ class TestGatesHardening(unittest.TestCase):
                        answers=[{"question": "写入范围", "answer": "同意 schematic+pcb"}])
         self.assertEqual(out["status"], "merged")
 
+    # ---- F-13/F-14：设计锁单调版本 + 设计修订传播 stale ----
+    def test_h4_revision_bumps_lock_and_marks_stale(self):
+        from wishwright.runtime import state as st
+        H.seed(self.board)
+        task = store.read_json(layout.board_file(self.board))["active_task"]
+        state = st.load_state(self.board, task)
+        state["work_packages"].append(
+            {"wp_id": f"{task}-P5-01", "stage": "P5", "status": "pending",
+             "input_versions": {"design": 1, "scheme": 1}})
+        st.save_state(self.board, task, state)
+        d = H.complete_design()
+        out = gates.h4(self.board, d, envelope=H.ENV, auto=True)
+        self.assertEqual(out["design_version"], 1)
+        d2 = H.complete_design()
+        d2["revisions"] = [{"id": "REV-1", "change": "COUT_HF2 改接 VOUT"}]
+        out2 = gates.h4(self.board, d2, envelope=H.ENV, auto=True)
+        self.assertEqual(out2["design_version"], 2)
+        self.assertIn(f"{task}-P5-01", out2["stale_marked"])
+        state = st.load_state(self.board, task)
+        wp = [w for w in state["work_packages"] if w["wp_id"] == f"{task}-P5-01"][0]
+        self.assertEqual(wp["status"], "stale")
+        out3 = gates.h4(self.board, d2, envelope=H.ENV, auto=True)
+        self.assertEqual(out3["design_version"], 2)  # 同内容重并不递增
+
     # ---- H2R：任何模式不自动豁免 ----
     def test_h2r_never_auto_exempt(self):
         out = gates.h2r(self.board, {"action": "获取外部参考", "source": "http://example"})

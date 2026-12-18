@@ -1,0 +1,117 @@
+{
+  "version": "2.0.0",
+  "projectId": "045768b003d136a81b9ec7e7f37293d6340fbee656fccb55ccfa8819411de3df",
+  "parts": [
+    {
+      "ref": "C1",
+      "name": "CAP",
+      "device": "CAP",
+      "footprint": "C0603",
+      "pins": {
+        "1": "VIN",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "C2",
+      "name": "CAP",
+      "device": "CAP",
+      "footprint": "C0603",
+      "pins": {
+        "1": "5V",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "C3",
+      "name": "CAP",
+      "device": "CAP",
+      "footprint": "C0603",
+      "pins": {
+        "1": "BOOT_AUX",
+        "2": "SW_AUX"
+      }
+    },
+    {
+      "ref": "L1",
+      "name": "IND",
+      "device": "IND",
+      "footprint": "L0603",
+      "pins": {
+        "1": "SW_AUX",
+        "2": "5V"
+      }
+    },
+    {
+      "ref": "R1",
+      "name": "RES",
+      "device": "RES",
+      "footprint": "R0603",
+      "pins": {
+        "1": "5V",
+        "2": "FB_AUX"
+      }
+    },
+    {
+      "ref": "R2",
+      "name": "RES",
+      "device": "RES",
+      "footprint": "R0603",
+      "pins": {
+        "1": "FB_AUX",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "U1",
+      "name": "={Manufacturer Part}",
+      "device": "TPS54202DDCR",
+      "footprint": "SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL",
+      "pins": {
+        "1": "GND",
+        "2": "SW_AUX",
+        "3": "VIN",
+        "4": "FB_AUX",
+        "5": "VIN",
+        "6": "BOOT_AUX"
+      }
+    }
+  ],
+  "nets": {
+    "5V": [
+      "C2.1",
+      "L1.2",
+      "R1.1"
+    ],
+    "BOOT_AUX": [
+      "C3.1",
+      "U1.6"
+    ],
+    "FB_AUX": [
+      "R1.2",
+      "R2.1",
+      "U1.4"
+    ],
+    "GND": [
+      "C1.2",
+      "C2.2",
+      "R2.2",
+      "U1.1"
+    ],
+    "SW_AUX": [
+      "C3.2",
+      "L1.1",
+      "U1.2"
+    ],
+    "VIN": [
+      "C1.1",
+      "U1.3",
+      "U1.5"
+    ]
+  },
+  "stats": {
+    "parts": 7,
+    "pins": 18,
+    "nets": 6
+  }
+}

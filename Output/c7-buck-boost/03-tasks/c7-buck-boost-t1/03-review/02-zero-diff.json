@@ -1,0 +1,9 @@
+{
+ "expected_pins": 298,
+ "client_connected_pins": 298,
+ "missing": [],
+ "wrong": [],
+ "extra": [],
+ "zero_diff": true,
+ "sheet_slug": "auxpwr (F-15 reserved-name fix)"
+}

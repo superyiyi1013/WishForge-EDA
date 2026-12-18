@@ -1,0 +1,380 @@
+{
+  "dir": "D:\\TRAE_Project\\智能体开发研究\\WishForge-EDA\\Output\\c7-buck-boost\\04-eda\\01-spike-aux",
+  "design": "D:\\TRAE_Project\\智能体开发研究\\WishForge-EDA\\Output\\c7-buck-boost\\03-tasks\\c7-buck-boost-t1\\02-build\\spike-aux.design.json",
+  "name": "spike-aux",
+  "schematic": {
+    "parts": 7,
+    "blocks": [],
+    "wiring": "ai-authored",
+    "segments": 18,
+    "flags": 5,
+    "ports": 0,
+    "layout": {
+      "strategy": "ai-authored"
+    }
+  },
+  "pcb": {
+    "parts": 7,
+    "mode": "placed-only",
+    "source": "client-update",
+    "layout": "ai-authored",
+    "tracks": 0,
+    "vias": 0,
+    "board": {
+      "width": 600,
+      "height": 400
+    },
+    "rats": 6
+  },
+  "bom": [
+    {
+      "ref": "U1",
+      "device": "TPS54202DDCR",
+      "value": null,
+      "footprint": "SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL",
+      "lcsc": "C191884"
+    },
+    {
+      "ref": "L1",
+      "device": null,
+      "value": "4.7uH",
+      "footprint": "L0603",
+      "lcsc": null
+    },
+    {
+      "ref": "C1",
+      "device": null,
+      "value": "10uF",
+      "footprint": "C0603",
+      "lcsc": null
+    },
+    {
+      "ref": "C2",
+      "device": null,
+      "value": "22uF",
+      "footprint": "C0603",
+      "lcsc": null
+    },
+    {
+      "ref": "C3",
+      "device": null,
+      "value": "100nF",
+      "footprint": "C0603",
+      "lcsc": null
+    },
+    {
+      "ref": "R1",
+      "device": null,
+      "value": "75k",
+      "footprint": "R0603",
+      "lcsc": null
+    },
+    {
+      "ref": "R2",
+      "device": null,
+      "value": "10k",
+      "footprint": "R0603",
+      "lcsc": null
+    }
+  ],
+  "elapsed_ms": 57060,
+  "generatedAt": "2026-12-18T07:53:53.837Z",
+  "issues": [],
+  "schDrc": {
+    "passed": true,
+    "counts": {
+      "fatalError": 0,
+      "error": 0,
+      "warn": 0
+    },
+    "total": 0,
+    "violations": []
+  },
+  "validate": {
+    "errors": [],
+    "warnings": [
+      "D:\\TRAE_Project\\智能体开发研究\\WishForge-EDA\\Output\\c7-buck-boost\\04-eda\\01-spike-aux\\sch\\Schematic1: unexpected file p1.esch2",
+      "D:\\TRAE_Project\\智能体开发研究\\WishForge-EDA\\Output\\c7-buck-boost\\04-eda\\01-spike-aux\\sch\\Schematic1: unexpected file schematic1.ecfg"
+    ]
+  },
+  "erc": {
+    "errors": [],
+    "warnings": [],
+    "stats": {
+      "sheets": [
+        {
+          "sheet": "Schematic1/P1",
+          "components": 13,
+          "pins": 23,
+          "nets": 6,
+          "unconnected": 0
+        }
+      ],
+      "pcbs": [
+        {
+          "pcb": "PCB1",
+          "pads": 18,
+          "nets": 6
+        }
+      ]
+    }
+  },
+  "netcheck": {
+    "match": true,
+    "summary": {
+      "schematic": {
+        "pins": 18,
+        "nets": 6,
+        "parts": 7
+      },
+      "pcb": [
+        {
+          "pcb": "PCB1",
+          "pads": 18
+        }
+      ],
+      "unconnected": 0
+    },
+    "issues": []
+  },
+  "audit": {
+    "ok": true,
+    "specAvailable": true,
+    "netcheck": {
+      "match": true,
+      "summary": {
+        "schematic": {
+          "pins": 18,
+          "nets": 6,
+          "parts": 7
+        },
+        "pcb": [
+          {
+            "pcb": "PCB1",
+            "pads": 18
+          }
+        ],
+        "unconnected": 0
+      },
+      "issues": []
+    },
+    "diff": {
+      "ok": true,
+      "nets": []
+    },
+    "missingPins": [],
+    "pinTwice": {
+      "spec": [],
+      "built": []
+    },
+    "ncViolations": [],
+    "suspicions": []
+  },
+  "intent": {
+    "errors": [],
+    "warnings": [],
+    "checks": [
+      {
+        "id": "polarity",
+        "parts": 2
+      }
+    ],
+    "stats": {
+      "rules": 8,
+      "ran": 1
+    }
+  },
+  "lint": {
+    "sheets": [
+      {
+        "sheet": "Schematic1/P1",
+        "file": "D:\\TRAE_Project\\智能体开发研究\\WishForge-EDA\\Output\\c7-buck-boost\\04-eda\\01-spike-aux\\sch\\Schematic1\\P1.esch2",
+        "findings": [
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 420,410 touches nothing",
+            "at": "420,410"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 420,400 touches nothing",
+            "at": "420,400"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 420,390 touches nothing",
+            "at": "420,390"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 580,390 touches nothing",
+            "at": "580,390"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 580,400 touches nothing",
+            "at": "580,400"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 580,410 touches nothing",
+            "at": "580,410"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 750,400 touches nothing",
+            "at": "750,400"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 850,400 touches nothing",
+            "at": "850,400"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 650,600 touches nothing",
+            "at": "650,600"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 750,600 touches nothing",
+            "at": "750,600"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 850,600 touches nothing",
+            "at": "850,600"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 950,600 touches nothing",
+            "at": "950,600"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 850,250 touches nothing",
+            "at": "850,250"
+          }
+        ],
+        "score": 74,
+        "counts": {
+          "parts": 7,
+          "wires": 18
+        }
+      }
+    ],
+    "findings": [
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 420,410 touches nothing",
+        "at": "420,410"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 420,400 touches nothing",
+        "at": "420,400"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 420,390 touches nothing",
+        "at": "420,390"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 580,390 touches nothing",
+        "at": "580,390"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 580,400 touches nothing",
+        "at": "580,400"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 580,410 touches nothing",
+        "at": "580,410"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 750,400 touches nothing",
+        "at": "750,400"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 850,400 touches nothing",
+        "at": "850,400"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 650,600 touches nothing",
+        "at": "650,600"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 750,600 touches nothing",
+        "at": "750,600"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 850,600 touches nothing",
+        "at": "850,600"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 950,600 touches nothing",
+        "at": "950,600"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 850,250 touches nothing",
+        "at": "850,250"
+      }
+    ],
+    "errors": 0,
+    "warnings": 13,
+    "score": 74
+  },
+  "drc": {
+    "mode": "placed-only",
+    "skipped": [
+      "D004",
+      "D006"
+    ],
+    "findings": [],
+    "errors": 0,
+    "warnings": 0,
+    "score": 100,
+    "counts": {
+      "pads": 18,
+      "tracks": 0,
+      "vias": 0,
+      "pours": 0
+    }
+  }
+}

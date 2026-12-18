@@ -1,0 +1,52 @@
+{
+  "wp_id": "c7-buck-boost-t1-P5-09",
+  "status": "pass",
+  "artifacts": [
+    "04-eda/02-board/wishforge-buck-boost.eprj3",
+    "04-eda/02-board/build.json",
+    "03-tasks/c7-buck-boost-t1/03-review/01-review-netlist-board.json",
+    "03-tasks/c7-buck-boost-t1/03-review/02-zero-diff.json",
+    "03-tasks/c7-buck-boost-t1/02-build/board.recipe-geom.json"
+  ],
+  "evidence_refs": [
+    "E-SPIKE-RISK01",
+    "F-08",
+    "F-09",
+    "F-10",
+    "F-11",
+    "F-12",
+    "F-13",
+    "F-14"
+  ],
+  "gate_summary": {
+    "erc_errors": 0,
+    "erc_warnings": 7,
+    "client_sch_drc": {
+      "fatalError": 0,
+      "error": 0,
+      "warn": 0
+    },
+    "netcheck_match": true,
+    "intent_errors": 0,
+    "intent_warnings": 1,
+    "lint_score": 60,
+    "lint_errors": 0,
+    "lint_warnings": 87,
+    "drc_score_placed_only": 100,
+    "client_netlist_zero_diff": {
+      "expected_pins": 298,
+      "client_connected_pins": 298,
+      "missing": 0,
+      "wrong": 0,
+      "extra": 0
+    }
+  },
+  "unresolved": [
+    "L010×87 为命名短截线风格的外端点几何悬空告警：电气连通已由客户端真实网表逐脚零差证明，属可接受风格告警，交付说明中声明",
+    "ERC 7 warn / intent 1 warn 明细见 build.json，P6 复核时逐条裁决",
+    "PCB 为 placed-only：铜线/铺铜/routed DRC 属 P6 工作包",
+    "getGerberFile 落点、实物测量属 P7/打样后范围"
+  ],
+  "next_suggestion": "P6：PCB 分区布线+铺铜+routed DRC；随后 P7 导出与 H5",
+  "cost_cny": 0.4
+}

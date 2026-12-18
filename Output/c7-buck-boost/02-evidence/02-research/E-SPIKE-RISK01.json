@@ -1,0 +1,23 @@
+{
+  "evidence_id": "E-SPIKE-RISK01",
+  "kind": "real-machine-probe",
+  "date": "2026-12-18",
+  "risk_ref": "RISK-01",
+  "project": "Output/c7-buck-boost/04-eda/01-spike-aux",
+  "facts": [
+    "build.js 真实写盘：spike-aux.eprj3（1702B）+ sch/ pcb/ 目录；7 器件 18 导线段；ERC 0 错误、netcheck OK（18 pins）、客户端 sch_Drc 0 fatal/0 error/0 warn；lint 74/100（13 警告均为命名短截线端点 L010，spike 口径预期）；drc 100/100（placed-only 口径，非交付板）。",
+    "ic 客户端解析路径实测可用：TPS54202DDCR C191884 经 lib_Symbol/lib_Footprint.getGeometry 返回真实引脚/焊盘几何。",
+    "RISK-01 open：eda.js netlist 对仓库 Output 内工程（客户端可写根之外）headless open 成功，导出 7 parts/18 pins/6 nets → 无需目录联接。",
+    "RISK-01 导出 API 面实测：pcb_ManufactureData 含 getGerberFile/getPickAndPlaceFile/getBomFile/getIpcD356AFile 等；sch_ManufactureData 含 getBomFile/getNetlistFile/getPngFile 等。",
+    "getGerberFile() 无参调用 ok:true 但 result={}：文件落点未验证 → 遗留 P7 带导出配置复测并核验落盘文件，不得声称已导出。"
+  ],
+  "conclusion": "写路径与根外 open 不受限；制造导出 API 存在且可调；Gerber 文件落点待 P7 核验。",
+  "artifacts": [
+    "04-eda/01-spike-aux/spike-aux.eprj3",
+    "04-eda/01-spike-aux/build.json",
+    "04-eda/01-spike-aux/review-netlist.json",
+    "03-tasks/c7-buck-boost-t1/02-build/spike-aux.design.json",
+    "03-tasks/c7-buck-boost-t1/02-build/spike-probe-api.js",
+    "03-tasks/c7-buck-boost-t1/02-build/spike-probe-gerber.js"
+  ]
+}

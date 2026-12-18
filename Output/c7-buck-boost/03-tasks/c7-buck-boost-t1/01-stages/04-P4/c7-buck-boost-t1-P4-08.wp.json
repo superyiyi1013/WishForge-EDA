@@ -1,0 +1,22 @@
+{
+  "wp_id": "c7-buck-boost-t1-P4-08",
+  "task_id": "c7-buck-boost-t1",
+  "stage": "P4",
+  "role": "hardware-design",
+  "goal": "修订v2：COUT_HF2移至VOUT端子侧补对地HF去耦（F-11）",
+  "input_versions": {
+    "scheme": 2,
+    "requirement": 1
+  },
+  "read_slice": [],
+  "skill": "domain/power/buck-boost",
+  "skill_version": "0.2.0",
+  "expected_output": "design",
+  "budget_cap": {
+    "model_cost_cap_cny": 0.5
+  },
+  "requirement_refs": [
+    "R-RIPPLE",
+    "R-OVP"
+  ]
+}

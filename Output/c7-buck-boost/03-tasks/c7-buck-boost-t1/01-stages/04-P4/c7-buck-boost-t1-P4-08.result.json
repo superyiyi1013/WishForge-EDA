@@ -1,0 +1,17 @@
+{
+  "wp_id": "c7-buck-boost-t1-P4-08",
+  "status": "pass",
+  "artifacts": [
+    "03-tasks/c7-buck-boost-t1/01-stages/04-P4/design.json"
+  ],
+  "evidence_refs": [
+    "E-SPIKE-RISK01"
+  ],
+  "unresolved": [
+    "FREQ_SET 档位/DIS_ShortFoldBack 位地址待完整寄存器表",
+    "3.3–3.6V 与 5mΩ 限流精度实物校准待打样"
+  ],
+  "next_suggestion": "H4 v2 合并后重派 P5 施工工作包（design 版本递增）",
+  "cost_cny": 0.1,
+  "revision_note": "F-11：build I002 暴露 VOUT 端子轨无对地 HF 去耦；COUT_HF2 pin1 由 VOUT_PWR 移至 VOUT。其余网表/器件/引脚不变。代理审核留痕。"
+}

@@ -1,6 +1,6 @@
 {
   "design_id": "DES-C7BB-01",
-  "version": 1,
+  "version": 2,
   "scheme_version": 2,
   "requirement_refs": [
     "R-VIN",
@@ -1884,10 +1884,6 @@
           "pin": "1"
         },
         {
-          "device": "COUT_HF2",
-          "pin": "1"
-        },
-        {
           "device": "U1",
           "pin": "31"
         },
@@ -1943,6 +1939,10 @@
         {
           "device": "CIN4",
           "pin": "2"
+        },
+        {
+          "device": "COUT_HF2",
+          "pin": "1"
         }
       ],
       "decision_refs": [
@@ -3093,5 +3093,15 @@
     "INT上拉接3V3（开漏，偏离应用笔记VCC上拉建议，MCU电平安全优先）",
     "固件接口契约已交付（module_design.md §7）；完整固件源码与实物联调属后续阶段",
     "TVS输入防护延后为P8增量变更候选"
+  ],
+  "revisions": [
+    {
+      "rev": 2,
+      "date": "2026-12-18",
+      "change": "COUT_HF2 pin1 VOUT_PWR->VOUT：输出端子轨缺对地HF去耦（build I002 真缺陷 F-11）",
+      "refs": [
+        "R-RIPPLE"
+      ]
+    }
   ]
 }

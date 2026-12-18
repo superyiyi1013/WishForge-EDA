@@ -1,0 +1,57 @@
+{
+  "name": "spike-aux",
+  "notes": [
+    "F-06 纠正序第一步：写路径 spike。辅助电源子模块最小真实工程，证伪 RISK-01（build 写盘/客户端 open/导出限制）。",
+    "非交付板：placed-only 草稿口径，只验证写路径与客户端可打开性；交付板另行全量施工。",
+    "TPS54202DDCR：同步整流/500kHz/内部补偿/FB 0.596V/无外部二极管（TI datasheet，E-DS 证据链）。75k/10k → 5.066V。"
+  ],
+  "board": { "width": 600, "height": 400, "layers": 2 },
+  "powers": { "GND": "down", "VIN": "up", "5V": "up" },
+  "blocks": [ { "title": "AUX", "parts": ["U1", "L1", "C1", "C2", "C3", "R1", "R2"] } ],
+  "parts": [
+    { "id": "U1", "ic": "TPS54202DDCR", "lcsc": "C191884", "autoNC": true,
+      "pins": { "1": "GND", "2": "SW_AUX", "3": "VIN", "4": "FB_AUX", "5": "VIN", "6": "BOOT_AUX" } },
+    { "id": "L1", "symbol": "IND", "footprint": "L0603", "value": "4.7uH", "pins": { "1": "SW_AUX", "2": "5V" } },
+    { "id": "C1", "symbol": "CAP", "footprint": "C0603", "value": "10uF", "polarity": { "1": "+", "2": "-" }, "pins": { "1": "VIN", "2": "GND" } },
+    { "id": "C2", "symbol": "CAP", "footprint": "C0603", "value": "22uF", "polarity": { "1": "+", "2": "-" }, "pins": { "1": "5V", "2": "GND" } },
+    { "id": "C3", "symbol": "CAP", "footprint": "C0603", "value": "100nF", "pins": { "1": "BOOT_AUX", "2": "SW_AUX" } },
+    { "id": "R1", "symbol": "RES", "footprint": "R0603", "value": "75k", "pins": { "1": "5V", "2": "FB_AUX" } },
+    { "id": "R2", "symbol": "RES", "footprint": "R0603", "value": "10k", "pins": { "1": "FB_AUX", "2": "GND" } }
+  ],
+  "sch": {
+    "place": { "U1": [500, 400, 0], "L1": [800, 400, 0], "C1": [300, 400, 0], "C2": [1000, 400, 0], "C3": [700, 600, 0], "R1": [900, 600, 0], "R2": [900, 250, 0] },
+    "wires": [
+      { "net": "GND", "points": [[450, 410], [420, 410]] },
+      { "net": "SW_AUX", "points": [[450, 400], [420, 400]] },
+      { "net": "VIN", "points": [[450, 390], [420, 390]] },
+      { "net": "FB_AUX", "points": [[550, 390], [580, 390]] },
+      { "net": "VIN", "points": [[550, 400], [580, 400]] },
+      { "net": "BOOT_AUX", "points": [[550, 410], [580, 410]] },
+      { "net": "SW_AUX", "points": [[780, 400], [750, 400]] },
+      { "net": "5V", "points": [[820, 400], [850, 400]] },
+      { "net": "VIN", "points": [[280, 400], [280, 440]] },
+      { "net": "GND", "points": [[320, 400], [320, 360]] },
+      { "net": "5V", "points": [[980, 400], [980, 440]] },
+      { "net": "GND", "points": [[1020, 400], [1020, 360]] },
+      { "net": "BOOT_AUX", "points": [[680, 600], [650, 600]] },
+      { "net": "SW_AUX", "points": [[720, 600], [750, 600]] },
+      { "net": "5V", "points": [[880, 600], [850, 600]] },
+      { "net": "FB_AUX", "points": [[920, 600], [950, 600]] },
+      { "net": "FB_AUX", "points": [[880, 250], [850, 250]] },
+      { "net": "GND", "points": [[920, 250], [920, 210]] }
+    ],
+    "flags": [
+      { "net": "VIN", "at": [280, 440], "kind": "up" },
+      { "net": "GND", "at": [320, 360], "kind": "down" },
+      { "net": "5V", "at": [980, 440], "kind": "up" },
+      { "net": "GND", "at": [1020, 360], "kind": "down" },
+      { "net": "GND", "at": [920, 210], "kind": "down" }
+    ]
+  },
+  "pcb": {
+    "mode": "placed-only",
+    "place": { "U1": [300, 200, 0], "L1": [420, 200, 0], "C1": [180, 200, 0], "C2": [520, 200, 0], "C3": [300, 300, 0], "R1": [420, 300, 0], "R2": [420, 120, 0] },
+    "tracks": [],
+    "vias": []
+  }
+}
