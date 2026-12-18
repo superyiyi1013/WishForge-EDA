@@ -1,0 +1,8 @@
+{
+  "evidence_id": "E-DS-SC8815-APP",
+  "source": "https://uploadcdn.oneyac.com/upload/document/1659317209985_4381.pdf ; https://www.southchip.com/rest/assets/577e3e95-a58f-45dc-886d-9db45825f550/SC8815_EVM_User%20guide_20241217.pdf",
+  "kind": "datasheet",
+  "excerpt": "引脚表(官方库33脚含EP)：1 SNS1P 2 GPO 3 CP 4 PGATE/DITHER 5 INDET 6 ACIN 7 #CE 8 PSTOP 9 SCL 10 SDA 11 INT 12 AGND 13 ADIN 14 FB 15 COMP 16 VBATS 17 SNS2N 18 SNS2P 19 VBAT 20 BT2 21 HD2 22 SW2 23 LD2 24 VCC 25 VDRV 26 PGND 27 LD1 28 SW1 29 HD1 30 BT1 31 VBUS 32 SNS1N 33 EP。VCC=内部5V LDO(25mA)接1µF；VDRV直连VCC，CP悬空(电荷泵不推荐)→栅驱5V。BT1/BT2各100nF到SWx。VBAT脚1µF到PGND近IC。PGND/AGND在EP热焊盘下汇接。#CE内部下拉，高电平关断且I2C禁用。RSNS1推荐10mΩ(VBUS侧)、RSNS2 5/10mΩ(VBAT侧)；IBUS_LIM(A)=(SET+1)/256×IBUS_RATIO×10mΩ/RS1，例RS1=10mΩ默认3A；其他阻值按公式缩放(EVM含10mΩ/RS因子)。I2C 7bit地址0x74。寄存器：0x01/02 VBUSREF_I_SET，0x05 IBUS_LIM_SET，0x08 RATIO，0x09 CTRL0(EN_OTG bit7/FREQ/DT)，0x0A CTRL1(FB_SEL bit4/DIS_OVP)，0x0B CTRL2(EN_DITHER/SLEW)。内部DAC精度档：5x=3.6–10.24V，12.5x=9–24V；§8.2推荐3–36V。放电软启动~10ms，VBUS<1V限流折返1/10，带载启动需DIS_ShortFoldBack=1。布局：驱动信号≥15mil，HDx与SWx并行近走，LDx与PGND并行，栅阻近MOS，SWx可加RC吸收。",
+  "locator": "SC8815 datasheet §5典型应用/§8.2放电/§8.8 VCC/§9.3采样电阻/§9.6布局/§10寄存器表；EVM User Guide BOM与外部FB默认配置",
+  "source_version": "2026-12-18检索"
+}

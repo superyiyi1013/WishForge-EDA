@@ -1,6 +1,6 @@
 {
   "task_id": "c7-buck-boost-t1",
-  "stage": "P3",
+  "stage": "P4",
   "status": "done",
   "work_packages": [
     {
@@ -43,7 +43,7 @@
       "stage": "P3",
       "role": "simulation",
       "path": "tasks/c7-buck-boost-t1/stages/P3/c7-buck-boost-t1-P3-03.wp.json",
-      "status": "pass",
+      "status": "stale",
       "input_versions": {
         "scheme": 1
       },
@@ -52,6 +52,80 @@
         "R-RIPPLE",
         "R-POUT",
         "R-OTP"
+      ]
+    },
+    {
+      "wp_id": "c7-buck-boost-t1-P3-04",
+      "stage": "P3",
+      "role": "simulation",
+      "path": "tasks/c7-buck-boost-t1/stages/P3/c7-buck-boost-t1-P3-04.wp.json",
+      "status": "pass",
+      "input_versions": {
+        "scheme": 2
+      },
+      "requirement_refs": [
+        "R-EFF",
+        "R-RIPPLE",
+        "R-POUT",
+        "R-OTP"
+      ]
+    },
+    {
+      "wp_id": "c7-buck-boost-t1-P4-05",
+      "stage": "P4",
+      "role": "hardware-design",
+      "path": "tasks/c7-buck-boost-t1/stages/P4/c7-buck-boost-t1-P4-05.wp.json",
+      "status": "return_upstream",
+      "input_versions": {
+        "scheme": 2,
+        "requirement": 1
+      },
+      "requirement_refs": [
+        "R-VIN",
+        "R-VOUT",
+        "R-STEP",
+        "R-POUT",
+        "R-MODE",
+        "R-OLED",
+        "R-KEY",
+        "R-ILIM",
+        "R-EFF",
+        "R-RIPPLE",
+        "R-OCP",
+        "R-OVP",
+        "R-SCP",
+        "R-OTP",
+        "R-IIN",
+        "R-CONN"
+      ]
+    },
+    {
+      "wp_id": "c7-buck-boost-t1-P4-06",
+      "stage": "P4",
+      "role": "hardware-design",
+      "path": "tasks/c7-buck-boost-t1/stages/P4/c7-buck-boost-t1-P4-06.wp.json",
+      "status": "pass",
+      "input_versions": {
+        "scheme": 2,
+        "requirement": 1
+      },
+      "requirement_refs": [
+        "R-VIN",
+        "R-VOUT",
+        "R-STEP",
+        "R-POUT",
+        "R-MODE",
+        "R-OLED",
+        "R-KEY",
+        "R-ILIM",
+        "R-EFF",
+        "R-RIPPLE",
+        "R-OCP",
+        "R-OVP",
+        "R-SCP",
+        "R-OTP",
+        "R-IIN",
+        "R-CONN"
       ]
     }
   ],
@@ -79,10 +153,36 @@
         "status": "pass",
         "result": "tasks/c7-buck-boost-t1/stages/P3/c7-buck-boost-t1-P3-03.result.json"
       }
+    },
+    {
+      "label": "c7-buck-boost-t1-P3-04",
+      "at": "2026-12-18T07:02:49+00:00",
+      "data": {
+        "status": "pass",
+        "result": "tasks/c7-buck-boost-t1/stages/P3/c7-buck-boost-t1-P3-04.result.json"
+      }
+    },
+    {
+      "label": "c7-buck-boost-t1-P4-05",
+      "at": "2026-12-18T07:07:31+00:00",
+      "data": {
+        "status": "return_upstream",
+        "result": "tasks/c7-buck-boost-t1/stages/P4/c7-buck-boost-t1-P4-05.result.json"
+      }
+    },
+    {
+      "label": "c7-buck-boost-t1-P4-06",
+      "at": "2026-12-18T07:08:36+00:00",
+      "data": {
+        "status": "pass",
+        "result": "tasks/c7-buck-boost-t1/stages/P4/c7-buck-boost-t1-P4-06.result.json"
+      }
     }
   ],
   "blocked_reason": null,
-  "stale": [],
-  "heartbeat": "2026-12-18T06:49:29+00:00",
+  "stale": [
+    "c7-buck-boost-t1-P3-03"
+  ],
+  "heartbeat": "2026-12-18T07:08:36+00:00",
   "next_action": "下一工作包"
 }

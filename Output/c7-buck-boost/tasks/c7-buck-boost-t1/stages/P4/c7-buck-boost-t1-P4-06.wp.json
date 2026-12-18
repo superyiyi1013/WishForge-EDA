@@ -1,0 +1,36 @@
+{
+  "wp_id": "c7-buck-boost-t1-P4-06",
+  "task_id": "c7-buck-boost-t1",
+  "stage": "P4",
+  "role": "hardware-design",
+  "goal": "F-05修订：补全104器件pins表（官方引脚表+封装规则），修正轻触按键同侧引脚陷阱1+2→1+3，重提H4",
+  "input_versions": {
+    "scheme": 2,
+    "requirement": 1
+  },
+  "read_slice": [],
+  "skill": "domain/power/buck-boost",
+  "skill_version": "0.1.0",
+  "expected_output": "design",
+  "budget_cap": {
+    "model_cost_cap_cny": 0.5
+  },
+  "requirement_refs": [
+    "R-VIN",
+    "R-VOUT",
+    "R-STEP",
+    "R-POUT",
+    "R-MODE",
+    "R-OLED",
+    "R-KEY",
+    "R-ILIM",
+    "R-EFF",
+    "R-RIPPLE",
+    "R-OCP",
+    "R-OVP",
+    "R-SCP",
+    "R-OTP",
+    "R-IIN",
+    "R-CONN"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "status": "merged",
+  "gate": "H4",
+  "scope": "schematic+pcb",
+  "design_version": 1,
+  "envelope": {
+    "board_cost_cap_cny": 80,
+    "model_cost_cap_cny": 50,
+    "max_layers": 4,
+    "destructive_allowed": false,
+    "board_size_max_cm": {
+      "x_cm": 10,
+      "y_cm": 10
+    }
+  },
+  "auto_preauthorized": true,
+  "destructive_allowed": false,
+  "answers": []
+}

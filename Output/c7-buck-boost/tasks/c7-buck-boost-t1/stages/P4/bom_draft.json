@@ -1,0 +1,30 @@
+{
+  "bom_id": "BOM-C7BB-DRAFT-01",
+  "design_ref": "DES-C7BB-01",
+  "note": "单价为估算（立创商城量级，待P7导出核价）；OLED模组外置不计；DNP项不计成本",
+  "groups": [
+    {"mpn": "SC8815QDER", "lcsc": "C429908", "qty": 1, "refdes": ["U1"], "unit_cny_est": 12.0},
+    {"mpn": "STM32F103C8T6", "lcsc": "C8734", "qty": 1, "refdes": ["U2"], "unit_cny_est": 8.0},
+    {"mpn": "INA226AIDGSR", "lcsc": "C49851", "qty": 2, "refdes": ["U3", "U4"], "unit_cny_est": 6.0},
+    {"mpn": "TPS54202DDCR", "lcsc": "C191884", "qty": 1, "refdes": ["U5"], "unit_cny_est": 2.0},
+    {"mpn": "CSD18540Q5B", "lcsc": "C86513", "qty": 4, "refdes": ["Q1", "Q2", "Q3", "Q4"], "unit_cny_est": 3.0},
+    {"mpn": "SPM12565VT-4R7M-D", "lcsc": "C2048059", "qty": 1, "refdes": ["L1"], "unit_cny_est": 6.0},
+    {"mpn": "屏蔽电感4.7µH/1A 1008", "lcsc": "通用", "qty": 1, "refdes": ["L2"], "unit_cny_est": 0.8},
+    {"mpn": "WJ500V-5.08-02P-14-00A", "lcsc": "C138464", "qty": 2, "refdes": ["J1", "J2"], "unit_cny_est": 1.0},
+    {"mpn": "排针1x4P-2.54", "lcsc": "通用", "qty": 2, "refdes": ["J3", "J4"], "unit_cny_est": 0.2},
+    {"mpn": "轻触6x6", "lcsc": "通用", "qty": 4, "refdes": ["SW1", "SW2", "SW3", "SW4"], "unit_cny_est": 0.15},
+    {"mpn": "SDNT1608X103F3950FTF", "lcsc": "C279936", "qty": 1, "refdes": ["RT1"], "unit_cny_est": 0.3},
+    {"mpn": "贴片铝电解100µF/35V", "lcsc": "C9900003690", "qty": 3, "refdes": ["CB1", "CB2", "CB3"], "unit_cny_est": 0.5},
+    {"mpn": "合金采样电阻2512 5mΩ/10mΩ 1W 1%", "lcsc": "通用", "qty": 2, "refdes": ["RS1", "RS2"], "unit_cny_est": 1.5},
+    {"mpn": "MLCC 10µF/25V 1206", "lcsc": "通用", "qty": 7, "refdes": ["CI1-CI6", "CAUX_IN1"], "unit_cny_est": 0.25},
+    {"mpn": "MLCC 22µF/35V 1210", "lcsc": "通用", "qty": 8, "refdes": ["CO1-CO8"], "unit_cny_est": 0.6},
+    {"mpn": "MLCC 22µF/10V 0805", "lcsc": "通用", "qty": 2, "refdes": ["CAUX_O1", "CAUX_O2"], "unit_cny_est": 0.2},
+    {"mpn": "MLCC 0603各值(100nF/1µF/2.2µF/22nF/4.7µF)", "lcsc": "通用", "qty": 30, "refdes": ["CVBAT", "CVBUS", "CVCC", "CVDRV", "CBT1", "CBT2", "CC1", "CDITH", "CACIN", "CSNS1", "CSNS2", "CU3", "CU4", "CIN3", "CIN4", "CU2A-D", "CU2E", "CVDDA1", "CVDDA2", "CNRST", "CNTC", "CBOOT", "CAUX_IN2", "CIN_HF1", "CIN_HF2", "COUT_HF1", "COUT_HF2"], "unit_cny_est": 0.05},
+    {"mpn": "电阻0603各值(0Ω/2Ω/10k/4.7k/100k/45.3k)", "lcsc": "通用", "qty": 23, "refdes": ["RS1P", "RS1N", "RS2P", "RS2N", "RG1-RG4", "RC1", "RCE", "RPSTOP", "RINT", "RINDET", "RP1", "RP2", "RA3", "RA4", "RNRST", "RBOOT", "RNTC", "RAUX_T", "RAUX_B", "REN"], "unit_cny_est": 0.03},
+    {"mpn": "测试点", "lcsc": "通用", "qty": 5, "refdes": ["TP1-TP5"], "unit_cny_est": 0.02},
+    {"mpn": "DNP预留(吸收RSN 0Ω×2+CSN NC×2)", "lcsc": "通用", "qty": 4, "refdes": ["RSN1", "RSN2", "CSN1", "CSN2"], "unit_cny_est": 0.0},
+    {"mpn": "PCB 4层 9x7.5cm", "lcsc": "嘉立创", "qty": 1, "refdes": ["PCB"], "unit_cny_est": 8.0}
+  ],
+  "total_est_cny": 77.84,
+  "budget_cap_cny": 80
+}

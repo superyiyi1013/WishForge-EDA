@@ -1,0 +1,30 @@
+{
+  "architecture": {
+    "modules": [
+      {"module_id": "M-PWR", "function": "SC8815QDER放电模式同步升降压功率级：VBAT(输入11.1–12.6V)→VBUS(输出3.3–24V)，外置4×N-FET+4.7µH电感，VBUS侧5mΩ/VBAT侧10mΩ采样电阻，输入输出5.08mm端子", "requirement_refs": ["R-VIN", "R-VOUT", "R-POUT", "R-MODE", "R-ILIM", "R-EFF", "R-RIPPLE", "R-CONN"]},
+      {"module_id": "M-CTRL", "function": "STM32F103C8T6最小系统+固件：I2C主机(SC8815/INA226×2/OLED)，按键状态机(短按步进/长按加速)，电压电流设定换算寄存器，保护监督与/CE关断，效率计算η=Pout/(Vin×Iin)", "requirement_refs": ["R-KEY", "R-STEP", "R-ILIM", "R-MODE", "R-OCP", "R-OVP", "R-SCP", "R-OTP"]},
+      {"module_id": "M-SENSE", "function": "INA226×2双侧采样(输入10mΩ/输出5mΩ，与SC8815采样电阻共用)＋NTC 10k B3950板级测温分压", "requirement_refs": ["R-IIN", "R-EFF", "R-OLED", "R-OTP", "R-OVP", "R-OCP"]},
+      {"module_id": "M-UI", "function": "0.96寸SSD1306 OLED(I2C,4P排针接口)＋4轻触按键(SET/UP/DOWN/OK)", "requirement_refs": ["R-OLED", "R-KEY"]},
+      {"module_id": "M-AUX", "function": "输入侧独立3.3V辅助电源(TPS54202DDCR降压，4.5–28V/2A活跃料；F-04修订：SY8089耐压5.5V不合、MP1584官方NRFND)，不随输出设定变化，MCU/采样/显示常供电", "requirement_refs": []},
+      {"module_id": "M-PROT", "function": "双层保护矩阵：第一层SC8815内部(限流hiccup/OVP/短路/热关断)；第二层MCU监督(INA226阈值+NTC 85°C)经/CE脚关断，故障消除自动恢复", "requirement_refs": ["R-OCP", "R-OVP", "R-SCP", "R-OTP"]}
+    ],
+    "budget": {
+      "power_w": 30,
+      "cost_cny": 80,
+      "area_cm2": 100,
+      "layers": 4,
+      "allocations": [
+        {"module_id": "M-PWR", "cost_cny": 38, "power_w": 28.5, "area_cm2": 45},
+        {"module_id": "M-CTRL", "cost_cny": 12, "power_w": 0.3, "area_cm2": 15},
+        {"module_id": "M-SENSE", "cost_cny": 10, "power_w": 0.1, "area_cm2": 8},
+        {"module_id": "M-UI", "cost_cny": 4, "power_w": 0.2, "area_cm2": 12},
+        {"module_id": "M-AUX", "cost_cny": 3, "power_w": 0.5, "area_cm2": 6},
+        {"module_id": "M-PROT", "cost_cny": 2, "power_w": 0.05, "area_cm2": 4},
+        {"module_id": "PCB", "cost_cny": 8, "power_w": 0, "area_cm2": 10}
+      ]
+    },
+    "board_size_recommendation": {"x_cm": 9.0, "y_cm": 7.5},
+    "route_choice": "SC8815放电模式同步升降压（I2C数字设定电压/限流）+ STM32F103监督控制 + INA226双侧采样；排除TPS55288系（22V上限）与SC8802（无I2C）"
+  },
+  "decision_refs": ["D-TOPOLOGY", "D-CONTROL", "D-SENSING", "D-PROTECTION", "D-AUXPOWER"]
+}

@@ -1,3 +1,6 @@
 {"wp_id": "c7-buck-boost-t1-P1-01", "input_hash": "dcb347a56dfac6ae", "cost_cny": 0.1, "failure": null, "status": "pass"}
 {"wp_id": "c7-buck-boost-t1-P2-02", "input_hash": "8eb6a6051edaeaa1", "cost_cny": 0.3, "failure": null, "status": "pass"}
 {"wp_id": "c7-buck-boost-t1-P3-03", "input_hash": "619ded78d08b94a5", "cost_cny": 0.4, "failure": null, "status": "pass"}
+{"wp_id": "c7-buck-boost-t1-P3-04", "input_hash": "c6318286b86f43c6", "cost_cny": 0.2, "failure": null, "status": "pass"}
+{"wp_id": "c7-buck-boost-t1-P4-05", "input_hash": "b3ea2334b8acea2a", "cost_cny": 0.6, "failure": "id_chain", "status": "return_upstream"}
+{"wp_id": "c7-buck-boost-t1-P4-06", "input_hash": "88141fb704c2bec1", "cost_cny": 0.3, "failure": null, "status": "pass"}

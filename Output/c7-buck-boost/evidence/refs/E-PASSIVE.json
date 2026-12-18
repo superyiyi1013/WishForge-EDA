@@ -1,0 +1,8 @@
+{
+  "evidence_id": "E-PASSIVE",
+  "source": "EDA_Agent/03_skills/easyeda-eprj3-skill/docs/footprint-evidence.md（技能内置封装证据：JEDEC/IPC-7351B命名与真实立创商城器件对照）",
+  "kind": "footprint-standard",
+  "excerpt": "通用阻容感/接插件/按键/测试点采用技能预置封装（R0603/R2512/C0603/C1206/C1210/L1008/HDR-TH_4P-P2.54/SW-SMD_6x6/TP-1.0/CAP-SMD_D6.3），焊盘尺寸按IPC-7351B与footprint-evidence.md所列真实LCSC器件封装核对。采样电阻2512合金1W：RS1=5mΩ（输出侧，偏离datasheet推荐10mΩ，依据EVM公式10mΩ/RS1缩放支持，8A限流必需，实物需校准）、RS2=10mΩ（输入侧，符合推荐）。NTC与bulk铝电解为真实库器件（见E-LIB-P4-DEVICES），不在通用件范围。TPS54202同步整流无需续流二极管。",
+  "locator": "docs/footprint-evidence.md 预置封装表",
+  "source_version": "技能v当前"
+}

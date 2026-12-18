@@ -50,7 +50,7 @@
     },
     {
       "module_id": "M-AUX",
-      "function": "输入侧独立3.3V辅助电源(SY8089A1AAC降压)，不随输出设定变化，MCU/采样/显示常供电",
+      "function": "输入侧独立3.3V辅助电源(TPS54202DDCR降压，4.5–28V/2A活跃料；F-04修订：SY8089耐压5.5V不合、MP1584官方NRFND)，不随输出设定变化，MCU/采样/显示常供电",
       "requirement_refs": []
     },
     {

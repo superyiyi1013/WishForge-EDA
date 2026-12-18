@@ -1,0 +1,23 @@
+{
+  "wp_id": "c7-buck-boost-t1-P3-04",
+  "task_id": "c7-buck-boost-t1",
+  "stage": "P3",
+  "role": "simulation",
+  "goal": "方案锁v2（F-04辅助电源修订）后复跑早期验证：真实BOM声明寄生参数重算21工作点损耗/纹波/热+3点稳态仿真交叉验证",
+  "input_versions": {
+    "scheme": 2
+  },
+  "read_slice": [],
+  "skill": "domain/power/buck-boost",
+  "skill_version": "0.1.0",
+  "expected_output": "verification",
+  "budget_cap": {
+    "model_cost_cap_cny": 0.5
+  },
+  "requirement_refs": [
+    "R-EFF",
+    "R-RIPPLE",
+    "R-POUT",
+    "R-OTP"
+  ]
+}
