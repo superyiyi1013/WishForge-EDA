@@ -1,0 +1,8 @@
+{
+  "evidence_id": "E-LIB-SC8815",
+  "source": "嘉立创EDA专业版4.1.123系统库 lib_Device.search 真机实测（eda.js search --q SC8815）",
+  "kind": "library",
+  "excerpt": "name: SC8815QDER; uuid: 4ab1d03a8f4b4bdda4b944dc050c6feb; libraryUuid: 0819f05c4eef4c71ace90d822a990e87; supplierId: C429908; manufacturer: SOUTHCHIP(南芯); symbolName: SC8815QDER; footprintName: QFN-32_L4.0-W4.0-P0.40-BL-EP2.7",
+  "locator": "Output/c7-buck-boost/tasks/c7-buck-boost-t1/stages/P2/（搜索回执见devlog 2026-12-18）",
+  "source_version": "4.1.123.e61f456f"
+}

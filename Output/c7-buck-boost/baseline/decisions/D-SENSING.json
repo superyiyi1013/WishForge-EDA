@@ -1,0 +1,8 @@
+{
+  "decision_id": "D-SENSING",
+  "requirement_refs": ["R-IIN", "R-EFF", "R-OLED", "R-OTP"],
+  "choice": "INA226×2（输入侧10mΩ/输出侧5mΩ，与SC8815采样电阻共用，Kelvin接法）；NTC 10k B3950贴功率级附近，分压进MCU ADC；效率η=Pout/(Vin×Iin)由MCU计算",
+  "basis": "SC8815内置10bit ADC分辨率粗（36V量程~35mV/LSB），显示与保护阈值需16bit INA226；共用采样电阻省BOM且两路读数可交叉校验；R-IIN为R-OLED效率项派生必要（Q-08）",
+  "affects": ["M-SENSE", "P4采样电路与地址规划(0x40/0x41)", "P6 Kelvin布线约束"],
+  "version": 1
+}

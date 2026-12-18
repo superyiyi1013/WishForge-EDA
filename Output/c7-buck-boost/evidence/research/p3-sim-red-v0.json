@@ -1,0 +1,522 @@
+{
+  "envelope": [
+    {
+      "vin": 11.1,
+      "vout": 3.3,
+      "iout": 7.273,
+      "mode": "buck",
+      "eta": 0.9253,
+      "loss_total_w": 1.938,
+      "ripple_pp_mv": 4.79,
+      "dI_pp_a": 1.233,
+      "loss_w": {
+        "cond": 0.3181,
+        "dcr": 0.1591,
+        "sense": 0.3112,
+        "sw": 0.3229,
+        "gate": 0.24,
+        "dead": 0.0815,
+        "core": 0.1217,
+        "fixed": 0.3833,
+        "total": 1.9378
+      }
+    },
+    {
+      "vin": 11.1,
+      "vout": 5.0,
+      "iout": 4.8,
+      "mode": "buck",
+      "eta": 0.9437,
+      "loss_total_w": 1.432,
+      "ripple_pp_mv": 5.67,
+      "dI_pp_a": 1.462,
+      "loss_w": {
+        "cond": 0.1393,
+        "dcr": 0.0697,
+        "sense": 0.1619,
+        "sw": 0.2131,
+        "gate": 0.24,
+        "dead": 0.0538,
+        "core": 0.1709,
+        "fixed": 0.3833,
+        "total": 1.432
+      }
+    },
+    {
+      "vin": 11.1,
+      "vout": 9.0,
+      "iout": 2.667,
+      "mode": "buck",
+      "eta": 0.9606,
+      "loss_total_w": 0.984,
+      "ripple_pp_mv": 3.89,
+      "dI_pp_a": 0.906,
+      "loss_w": {
+        "cond": 0.0431,
+        "dcr": 0.0215,
+        "sense": 0.0823,
+        "sw": 0.1184,
+        "gate": 0.24,
+        "dead": 0.0299,
+        "core": 0.0656,
+        "fixed": 0.3833,
+        "total": 0.9841
+      }
+    },
+    {
+      "vin": 11.1,
+      "vout": 12.0,
+      "iout": 2.0,
+      "mode": "boost",
+      "eta": 0.9643,
+      "loss_total_w": 0.887,
+      "ripple_pp_mv": 7.68,
+      "dI_pp_a": 0.443,
+      "loss_w": {
+        "cond": 0.0303,
+        "dcr": 0.0151,
+        "sense": 0.0703,
+        "sw": 0.1076,
+        "gate": 0.24,
+        "dead": 0.0251,
+        "core": 0.0157,
+        "fixed": 0.3833,
+        "total": 0.8874
+      }
+    },
+    {
+      "vin": 11.1,
+      "vout": 15.0,
+      "iout": 1.6,
+      "mode": "boost",
+      "eta": 0.9568,
+      "loss_total_w": 1.084,
+      "ripple_pp_mv": 13.7,
+      "dI_pp_a": 1.535,
+      "loss_w": {
+        "cond": 0.0318,
+        "dcr": 0.0159,
+        "sense": 0.0639,
+        "sw": 0.1356,
+        "gate": 0.24,
+        "dead": 0.0253,
+        "core": 0.1885,
+        "fixed": 0.3833,
+        "total": 1.0843
+      }
+    },
+    {
+      "vin": 11.1,
+      "vout": 20.0,
+      "iout": 1.2,
+      "mode": "boost",
+      "eta": 0.9413,
+      "loss_total_w": 1.498,
+      "ripple_pp_mv": 17.04,
+      "dI_pp_a": 2.627,
+      "loss_w": {
+        "cond": 0.0351,
+        "dcr": 0.0176,
+        "sense": 0.06,
+        "sw": 0.1838,
+        "gate": 0.24,
+        "dead": 0.0257,
+        "core": 0.5523,
+        "fixed": 0.3833,
+        "total": 1.4977
+      }
+    },
+    {
+      "vin": 11.1,
+      "vout": 24.0,
+      "iout": 1.0,
+      "mode": "boost",
+      "eta": 0.9305,
+      "loss_total_w": 1.793,
+      "ripple_pp_mv": 17.7,
+      "dI_pp_a": 3.174,
+      "loss_w": {
+        "cond": 0.0374,
+        "dcr": 0.0187,
+        "sense": 0.059,
+        "sw": 0.2231,
+        "gate": 0.24,
+        "dead": 0.026,
+        "core": 0.8057,
+        "fixed": 0.3833,
+        "total": 1.7933
+      }
+    },
+    {
+      "vin": 12.0,
+      "vout": 3.3,
+      "iout": 7.273,
+      "mode": "buck",
+      "eta": 0.9242,
+      "loss_total_w": 1.968,
+      "ripple_pp_mv": 4.94,
+      "dI_pp_a": 1.273,
+      "loss_w": {
+        "cond": 0.3182,
+        "dcr": 0.1591,
+        "sense": 0.3045,
+        "sw": 0.3491,
+        "gate": 0.24,
+        "dead": 0.0815,
+        "core": 0.1296,
+        "fixed": 0.386,
+        "total": 1.9678
+      }
+    },
+    {
+      "vin": 12.0,
+      "vout": 5.0,
+      "iout": 4.8,
+      "mode": "buck",
+      "eta": 0.9424,
+      "loss_total_w": 1.467,
+      "ripple_pp_mv": 6.02,
+      "dI_pp_a": 1.551,
+      "loss_w": {
+        "cond": 0.1394,
+        "dcr": 0.0697,
+        "sense": 0.1552,
+        "sw": 0.2304,
+        "gate": 0.24,
+        "dead": 0.0538,
+        "core": 0.1926,
+        "fixed": 0.386,
+        "total": 1.4671
+      }
+    },
+    {
+      "vin": 12.0,
+      "vout": 9.0,
+      "iout": 2.667,
+      "mode": "buck",
+      "eta": 0.9585,
+      "loss_total_w": 1.039,
+      "ripple_pp_mv": 5.14,
+      "dI_pp_a": 1.197,
+      "loss_w": {
+        "cond": 0.0434,
+        "dcr": 0.0217,
+        "sense": 0.0756,
+        "sw": 0.128,
+        "gate": 0.24,
+        "dead": 0.0299,
+        "core": 0.1146,
+        "fixed": 0.386,
+        "total": 1.0391
+      }
+    },
+    {
+      "vin": 12.0,
+      "vout": 12.0,
+      "iout": 2.0,
+      "mode": "boost",
+      "eta": 0.9658,
+      "loss_total_w": 0.85,
+      "ripple_pp_mv": 4.14,
+      "dI_pp_a": 0.0,
+      "loss_w": {
+        "cond": 0.0257,
+        "dcr": 0.0129,
+        "sense": 0.0629,
+        "sw": 0.0994,
+        "gate": 0.24,
+        "dead": 0.0232,
+        "core": 0.0,
+        "fixed": 0.386,
+        "total": 0.8501
+      }
+    },
+    {
+      "vin": 12.0,
+      "vout": 15.0,
+      "iout": 1.6,
+      "mode": "boost",
+      "eta": 0.96,
+      "loss_total_w": 1.001,
+      "ripple_pp_mv": 11.33,
+      "dI_pp_a": 1.277,
+      "loss_w": {
+        "cond": 0.0269,
+        "dcr": 0.0134,
+        "sense": 0.0562,
+        "sw": 0.125,
+        "gate": 0.24,
+        "dead": 0.0233,
+        "core": 0.1304,
+        "fixed": 0.386,
+        "total": 1.0012
+      }
+    },
+    {
+      "vin": 12.0,
+      "vout": 20.0,
+      "iout": 1.2,
+      "mode": "boost",
+      "eta": 0.9435,
+      "loss_total_w": 1.438,
+      "ripple_pp_mv": 15.62,
+      "dI_pp_a": 2.553,
+      "loss_w": {
+        "cond": 0.0302,
+        "dcr": 0.0151,
+        "sense": 0.0521,
+        "sw": 0.1696,
+        "gate": 0.24,
+        "dead": 0.0237,
+        "core": 0.5215,
+        "fixed": 0.386,
+        "total": 1.4383
+      }
+    },
+    {
+      "vin": 12.0,
+      "vout": 24.0,
+      "iout": 1.0,
+      "mode": "boost",
+      "eta": 0.9313,
+      "loss_total_w": 1.771,
+      "ripple_pp_mv": 16.68,
+      "dI_pp_a": 3.191,
+      "loss_w": {
+        "cond": 0.0328,
+        "dcr": 0.0164,
+        "sense": 0.0511,
+        "sw": 0.2062,
+        "gate": 0.24,
+        "dead": 0.0241,
+        "core": 0.8148,
+        "fixed": 0.386,
+        "total": 1.7713
+      }
+    },
+    {
+      "vin": 12.6,
+      "vout": 3.3,
+      "iout": 7.273,
+      "mode": "buck",
+      "eta": 0.9235,
+      "loss_total_w": 1.988,
+      "ripple_pp_mv": 5.03,
+      "dI_pp_a": 1.296,
+      "loss_w": {
+        "cond": 0.3182,
+        "dcr": 0.1591,
+        "sense": 0.3007,
+        "sw": 0.3665,
+        "gate": 0.24,
+        "dead": 0.0815,
+        "core": 0.1343,
+        "fixed": 0.3878,
+        "total": 1.9881
+      }
+    },
+    {
+      "vin": 12.6,
+      "vout": 5.0,
+      "iout": 4.8,
+      "mode": "buck",
+      "eta": 0.9415,
+      "loss_total_w": 1.49,
+      "ripple_pp_mv": 6.23,
+      "dI_pp_a": 1.604,
+      "loss_w": {
+        "cond": 0.1395,
+        "dcr": 0.0698,
+        "sense": 0.1515,
+        "sw": 0.2419,
+        "gate": 0.24,
+        "dead": 0.0538,
+        "core": 0.2059,
+        "fixed": 0.3878,
+        "total": 1.4901
+      }
+    },
+    {
+      "vin": 12.6,
+      "vout": 9.0,
+      "iout": 2.667,
+      "mode": "buck",
+      "eta": 0.957,
+      "loss_total_w": 1.079,
+      "ripple_pp_mv": 5.88,
+      "dI_pp_a": 1.368,
+      "loss_w": {
+        "cond": 0.0436,
+        "dcr": 0.0218,
+        "sense": 0.0718,
+        "sw": 0.1344,
+        "gate": 0.24,
+        "dead": 0.0299,
+        "core": 0.1497,
+        "fixed": 0.3878,
+        "total": 1.079
+      }
+    },
+    {
+      "vin": 12.6,
+      "vout": 12.0,
+      "iout": 2.0,
+      "mode": "buck",
+      "eta": 0.9658,
+      "loss_total_w": 0.851,
+      "ripple_pp_mv": 1.31,
+      "dI_pp_a": 0.304,
+      "loss_w": {
+        "cond": 0.024,
+        "dcr": 0.012,
+        "sense": 0.0563,
+        "sw": 0.1008,
+        "gate": 0.24,
+        "dead": 0.0224,
+        "core": 0.0074,
+        "fixed": 0.3878,
+        "total": 0.8507
+      }
+    },
+    {
+      "vin": 12.6,
+      "vout": 15.0,
+      "iout": 1.6,
+      "mode": "boost",
+      "eta": 0.962,
+      "loss_total_w": 0.949,
+      "ripple_pp_mv": 9.74,
+      "dI_pp_a": 1.072,
+      "loss_w": {
+        "cond": 0.0241,
+        "dcr": 0.012,
+        "sense": 0.052,
+        "sw": 0.1188,
+        "gate": 0.24,
+        "dead": 0.0222,
+        "core": 0.092,
+        "fixed": 0.3878,
+        "total": 0.9489
+      }
+    },
+    {
+      "vin": 12.6,
+      "vout": 20.0,
+      "iout": 1.2,
+      "mode": "boost",
+      "eta": 0.9452,
+      "loss_total_w": 1.393,
+      "ripple_pp_mv": 14.67,
+      "dI_pp_a": 2.48,
+      "loss_w": {
+        "cond": 0.0274,
+        "dcr": 0.0137,
+        "sense": 0.0478,
+        "sw": 0.1612,
+        "gate": 0.24,
+        "dead": 0.0226,
+        "core": 0.4919,
+        "fixed": 0.3878,
+        "total": 1.3925
+      }
+    },
+    {
+      "vin": 12.6,
+      "vout": 24.0,
+      "iout": 1.0,
+      "mode": "boost",
+      "eta": 0.9321,
+      "loss_total_w": 1.75,
+      "ripple_pp_mv": 16.0,
+      "dI_pp_a": 3.184,
+      "loss_w": {
+        "cond": 0.0301,
+        "dcr": 0.0151,
+        "sense": 0.0468,
+        "sw": 0.1962,
+        "gate": 0.24,
+        "dead": 0.0229,
+        "core": 0.8108,
+        "fixed": 0.3878,
+        "total": 1.7496
+      }
+    }
+  ],
+  "peak_eta": 0.9658,
+  "worst_ripple_mv": 17.7,
+  "worst_loss_point": {
+    "vin": 12.6,
+    "vout": 3.3,
+    "iout": 7.273,
+    "mode": "buck",
+    "eta": 0.9235,
+    "loss_total_w": 1.988,
+    "ripple_pp_mv": 5.03,
+    "dI_pp_a": 1.296,
+    "loss_w": {
+      "cond": 0.3182,
+      "dcr": 0.1591,
+      "sense": 0.3007,
+      "sw": 0.3665,
+      "gate": 0.24,
+      "dead": 0.0815,
+      "core": 0.1343,
+      "fixed": 0.3878,
+      "total": 1.9881
+    }
+  },
+  "thermal": {
+    "ambient_c": 25.0,
+    "rises_c": {
+      "fet_each": 8.04777654228841,
+      "inductor": 8.801821911870363,
+      "sense_out": 11.901719024999998,
+      "board": 43.74030899118388
+    },
+    "hotspot_c": 68.74030899118388,
+    "note": "集中参数估算，非热仿真；NTC 阈值 85°C 对照 hotspot"
+  },
+  "sim_crosscheck": [
+    {
+      "point": [
+        11.1,
+        3.3,
+        7.273
+      ],
+      "vout_mean": 3.238,
+      "ripple_sim_mv": 3.1,
+      "ripple_calc_mv": 4.79,
+      "eta_sim": 0.9812,
+      "eta_calc": 0.9253,
+      "eta_dev_pct": 6.04
+    },
+    {
+      "point": [
+        12.6,
+        12.0,
+        2.0
+      ],
+      "vout_mean": 11.9835,
+      "ripple_sim_mv": 1.0,
+      "ripple_calc_mv": 1.31,
+      "eta_sim": 0.9987,
+      "eta_calc": 0.9658,
+      "eta_dev_pct": 3.41
+    },
+    {
+      "point": [
+        11.1,
+        24.0,
+        1.0
+      ],
+      "vout_mean": 24.0867,
+      "ripple_sim_mv": 13.1,
+      "ripple_calc_mv": 17.7,
+      "eta_sim": 1.0019,
+      "eta_calc": 0.9305,
+      "eta_dev_pct": 7.67
+    }
+  ],
+  "parasitics_note": "占位估算参数；P4 真实 BOM 替换重算",
+  "scope_note": "设计阶段证据；实物测量待打样；仿真不含厂商环路模型"
+}

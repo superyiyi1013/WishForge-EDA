@@ -1,0 +1,8 @@
+{
+  "decision_id": "D-TOPOLOGY",
+  "requirement_refs": ["R-VOUT", "R-POUT", "R-MODE", "R-EFF", "R-ILIM"],
+  "choice": "SC8815QDER(C429908)放电模式同步升降压，外置4×N-FET(≥40V/≤3mΩ@10V)＋4.7µH/≥12A电感；VBUS侧采样5mΩ（限流量程覆盖8A），VBAT侧10mΩ",
+  "basis": "E-DS-SC8815：放电3–36V I2C可编程(10/25mV步进)、双侧限流动态可调(>0.3A)、内置ADC与全套保护；E-LIB-SC8815：系统库官方符号封装在库；E-DS-TPS552882：TPS55288系输出上限22V<OVP阈值24.5V，24V需求排除；E-DS-SC8802：无I2C，PWM设定精度/噪声劣于I2C。EVM IBUS 6A@10mΩ，5mΩ量程翻倍覆盖7.27A额定",
+  "affects": ["M-PWR", "P3效率/纹波/热计算", "P4 FET与电感选型"],
+  "version": 1
+}

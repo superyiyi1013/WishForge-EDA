@@ -1,0 +1,26 @@
+{
+  "wp_id": "c7-buck-boost-t1-P2-02",
+  "status": "pass",
+  "artifacts": [
+    "tasks/c7-buck-boost-t1/stages/P2/scheme.json",
+    "baseline/decisions/D-TOPOLOGY.json",
+    "baseline/decisions/D-CONTROL.json",
+    "baseline/decisions/D-SENSING.json",
+    "baseline/decisions/D-PROTECTION.json",
+    "baseline/decisions/D-AUXPOWER.json"
+  ],
+  "evidence_refs": [
+    "E-WISH-01",
+    "E-DS-SC8815",
+    "E-LIB-SC8815",
+    "E-DS-TPS552882",
+    "E-DS-SC8802",
+    "H2R-01"
+  ],
+  "unresolved": [
+    "P4需真机库查确认：FET(≥40V/≤3mΩ)、4.7µH/≥12A电感、SY8089A1AAC、INA226、STM32F103C8T6、SSD1306排针接口",
+    "SC8815寄存器细节（VBUSREF_I_SET/IBUS/EN_OTG//CE引脚名）P4以datasheet引脚表核实，不凭记忆"
+  ],
+  "next_suggestion": "P3早期验证：效率损耗分项/纹波/热三风险计算（新建buck_boost计算脚本），结论回写方案",
+  "cost_cny": 0.3
+}

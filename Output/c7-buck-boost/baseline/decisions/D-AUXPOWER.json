@@ -1,0 +1,8 @@
+{
+  "decision_id": "D-AUXPOWER",
+  "requirement_refs": ["R-OLED", "R-KEY"],
+  "choice": "SY8089A1AAC(SOT23-5,2A)从输入11.1–12.6V独立降3.3V，供MCU/INA226/OLED；不取输出侧，避免输出设定3.3V时辅助电源跌落",
+  "basis": "输出3.3–24V宽范围，输出侧取电在低压设定下无法保证3.3V轨；输入侧独立供电是数控电源惯例；SY8089为立创常用料，P4库查确认",
+  "affects": ["M-AUX", "P4辅助电源电路", "P6电源分区"],
+  "version": 1
+}

@@ -1,0 +1,33 @@
+{
+  "wp_id": "c7-buck-boost-t1-P2-02",
+  "task_id": "c7-buck-boost-t1",
+  "stage": "P2",
+  "role": "system-design",
+  "goal": "真机证据选型SC8815路线，功能分块与整板预算闭合",
+  "input_versions": {},
+  "read_slice": [],
+  "skill": "common/evidence-cite",
+  "skill_version": "0.1.0",
+  "expected_output": "scheme",
+  "budget_cap": {
+    "model_cost_cap_cny": 0.5
+  },
+  "requirement_refs": [
+    "R-VIN",
+    "R-VOUT",
+    "R-STEP",
+    "R-POUT",
+    "R-MODE",
+    "R-OLED",
+    "R-KEY",
+    "R-ILIM",
+    "R-EFF",
+    "R-RIPPLE",
+    "R-OCP",
+    "R-OVP",
+    "R-SCP",
+    "R-OTP",
+    "R-IIN",
+    "R-CONN"
+  ]
+}

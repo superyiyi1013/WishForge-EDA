@@ -1,6 +1,6 @@
 {
   "task_id": "c7-buck-boost-t1",
-  "stage": "P1",
+  "stage": "P3",
   "status": "done",
   "work_packages": [
     {
@@ -11,6 +11,48 @@
       "status": "pass",
       "input_versions": {},
       "requirement_refs": []
+    },
+    {
+      "wp_id": "c7-buck-boost-t1-P2-02",
+      "stage": "P2",
+      "role": "system-design",
+      "path": "tasks/c7-buck-boost-t1/stages/P2/c7-buck-boost-t1-P2-02.wp.json",
+      "status": "pass",
+      "input_versions": {},
+      "requirement_refs": [
+        "R-VIN",
+        "R-VOUT",
+        "R-STEP",
+        "R-POUT",
+        "R-MODE",
+        "R-OLED",
+        "R-KEY",
+        "R-ILIM",
+        "R-EFF",
+        "R-RIPPLE",
+        "R-OCP",
+        "R-OVP",
+        "R-SCP",
+        "R-OTP",
+        "R-IIN",
+        "R-CONN"
+      ]
+    },
+    {
+      "wp_id": "c7-buck-boost-t1-P3-03",
+      "stage": "P3",
+      "role": "simulation",
+      "path": "tasks/c7-buck-boost-t1/stages/P3/c7-buck-boost-t1-P3-03.wp.json",
+      "status": "pass",
+      "input_versions": {
+        "scheme": 1
+      },
+      "requirement_refs": [
+        "R-EFF",
+        "R-RIPPLE",
+        "R-POUT",
+        "R-OTP"
+      ]
     }
   ],
   "checkpoints": [
@@ -21,10 +63,26 @@
         "status": "pass",
         "result": "tasks/c7-buck-boost-t1/stages/P1/c7-buck-boost-t1-P1-01.result.json"
       }
+    },
+    {
+      "label": "c7-buck-boost-t1-P2-02",
+      "at": "2026-12-18T06:41:15+00:00",
+      "data": {
+        "status": "pass",
+        "result": "tasks/c7-buck-boost-t1/stages/P2/c7-buck-boost-t1-P2-02.result.json"
+      }
+    },
+    {
+      "label": "c7-buck-boost-t1-P3-03",
+      "at": "2026-12-18T06:49:29+00:00",
+      "data": {
+        "status": "pass",
+        "result": "tasks/c7-buck-boost-t1/stages/P3/c7-buck-boost-t1-P3-03.result.json"
+      }
     }
   ],
   "blocked_reason": null,
   "stale": [],
-  "heartbeat": "2026-12-18T06:35:57+00:00",
+  "heartbeat": "2026-12-18T06:49:29+00:00",
   "next_action": "下一工作包"
 }
