@@ -1,0 +1,30 @@
+{
+  "$id": "metrics_report",
+  "type": "object",
+  "required": ["report_id", "requirement_id", "requirement_hash", "checks"],
+  "properties": {
+    "report_id": {"type": "string"},
+    "requirement_id": {"type": "string"},
+    "requirement_hash": {"type": "string"},
+    "generated_at": {"type": "string"},
+    "checks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["check_id", "requirement_id", "status"],
+        "properties": {
+          "check_id": {"type": "string"},
+          "requirement_id": {"type": "string"},
+          "status": {"type": "string", "enum": ["passed", "failed", "missing_evidence", "not_executed", "not_applicable"]},
+          "result": {"type": "string"},
+          "evidence": {"type": "array", "items": {"type": "string"}},
+          "basis": {"type": "string"},
+          "unverified_reason": {"type": "string"},
+          "plan": {"type": "string"},
+          "limitations": {"type": "string"}
+        }
+      }
+    }
+  }
+}

@@ -13,7 +13,7 @@ from .. import layout
 
 from ..artifacts import store
 from ..paths import rel_to_board
-from ..checks import contract
+from ..checks import contract, metrics_evidence
 from ..runtime import workflows
 
 KNOWN_STAGES = set(workflows.load_stages()["stages"])
@@ -85,6 +85,10 @@ def h1(board: Path, requirement: dict, auto: bool = False, answers=None) -> dict
     ids = [m["id"] for m in requirement["metrics"]]
     if len(ids) != len(set(ids)):
         return {"status": "rejected", "errors": ["指标 ID 重复，违反稳定 ID 纪律"]}
+    # ITER-02（F-27）：must 指标必须带结构化验收项 checks，冻结时一并签认
+    chk_errs = metrics_evidence.validate_requirement_checks(requirement)
+    if chk_errs:
+        return {"status": "rejected", "errors": chk_errs}
     open_c = [c for c in requirement.get("contradictions", []) if c.get("status") == "open"]
     if open_c:
         return {"status": "rejected", "errors": [f"矛盾未裁决: {c['id']}" for c in open_c]}
@@ -102,6 +106,7 @@ def h1(board: Path, requirement: dict, auto: bool = False, answers=None) -> dict
         "hash": store.sha256_file(req_dir / "requirement.json"),
         "metric_ids": ids,
         "must_ids": [m["id"] for m in requirement["metrics"] if m["kind"] == "must"],
+        "check_ids": [c["check_id"] for c in metrics_evidence.frozen_checks(requirement)],
         "auto_resolved": auto,
         "answers": answers or [],
     }

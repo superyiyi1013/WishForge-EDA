@@ -16,6 +16,20 @@
       }
     },
     "stages": {"type": "array", "items": {"type": "string"}},
+    "earliest_stage": {"type": "string"},
+    "recheck": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["scope", "return_to", "gate", "note"],
+        "properties": {
+          "scope": {"type": "string"},
+          "return_to": {"type": "string"},
+          "gate": {"type": "string"},
+          "note": {"type": "string"}
+        }
+      }
+    },
     "errors": {"type": "array", "items": {"type": "string"}}
   }
 }

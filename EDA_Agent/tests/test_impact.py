@@ -51,8 +51,32 @@ class TestImpact(unittest.TestCase):
 
     def test_impact_schema_valid(self):
         out = impact.analyze(self.board, ["R-IOUT"])
-        payload = {k: out[k] for k in ("changed_ids", "affected", "stages")}
+        payload = {k: out[k] for k in ("changed_ids", "affected", "stages", "recheck", "earliest_stage")}
         self.assertEqual(contract.validate(payload, contract.load_schema("impact")), [])
+
+    # ---- ITER-02：吸收历史研究「变更按影响重审」矩阵 ----
+    def test_requirement_change_recheck_policy(self):
+        out = impact.analyze(self.board, ["R-IOUT"])
+        scopes = {r["scope"]: r for r in out["recheck"]}
+        self.assertIn("requirements", scopes)
+        self.assertEqual(scopes["requirements"]["return_to"], "P1")
+        self.assertEqual(scopes["requirements"]["gate"], "H1")
+        self.assertEqual(out["earliest_stage"], "P1")
+        # 受影响域全部在矩阵里，且每个都带回退节点与门
+        self.assertTrue(scopes)
+        self.assertTrue(all(r["gate"] and r["note"] for r in out["recheck"]))
+
+    def test_decision_change_recheck_starts_at_p2(self):
+        out = impact.analyze(self.board, ["D-SAMPLING"])
+        scopes = {r["scope"] for r in out["recheck"]}
+        self.assertNotIn("requirements", scopes)  # 未动需求基线不得把返工扩到 H1
+        self.assertIn("decisions", scopes)
+        self.assertEqual(out["earliest_stage"], "P2")
+
+    def test_unknown_id_has_no_recheck(self):
+        out = impact.analyze(self.board, ["R-GHOST"])
+        self.assertEqual(out["recheck"], [])
+        self.assertIsNone(out["earliest_stage"])
 
 
 if __name__ == "__main__":

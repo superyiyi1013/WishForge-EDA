@@ -16,7 +16,21 @@
           "text": {"type": "string"},
           "kind": {"type": "string", "enum": ["must", "prefer"]},
           "source": {"type": "string"},
-          "assumption": {"type": "boolean"}
+          "assumption": {"type": "boolean"},
+          "checks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "stage", "method", "condition", "criterion"],
+              "properties": {
+                "id": {"type": "string"},
+                "stage": {"type": "string", "enum": ["P2", "P3", "P4", "P5", "post_pilot"]},
+                "method": {"type": "string", "enum": ["calculation", "simulation", "inspection", "measurement"]},
+                "condition": {"type": "string"},
+                "criterion": {"type": "string"}
+              }
+            }
+          }
         }
       }
     },

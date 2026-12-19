@@ -48,3 +48,16 @@ def result(wp_id: str, stage: str = "P4", status: str = "pass", **kw) -> dict:
 
 def complete_design() -> dict:
     return store.read_json(FIX / "design-buck-complete.json")
+
+
+def metrics_report(board: Path) -> dict:
+    """ITER-02：按冻结需求生成一份全 passed 的指标证据报告（夹具证据 E-U1）。"""
+    req = store.read_json(board / layout.REQ / "requirement.json")
+    lock = gates.requirement_lock(board)
+    checks = []
+    for m in req.get("metrics", []):
+        for c in m.get("checks", []) or []:
+            checks.append({"check_id": c["id"], "requirement_id": m["id"], "status": "passed",
+                           "result": "fixture", "evidence": ["E-U1"]})
+    return {"report_id": "MER-FIX-1", "requirement_id": req["requirement_id"],
+            "requirement_hash": lock["hash"], "checks": checks}

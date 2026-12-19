@@ -12,7 +12,7 @@ import re
 from pathlib import Path
 
 from ..artifacts import store
-from ..checks import contract, design_check, gates, id_chain
+from ..checks import contract, design_check, gates, id_chain, metrics_evidence
 from ..paths import AGENT_ROOT, rel_to_board, task_dir
 from .. import layout
 from . import budget, state as st
@@ -139,6 +139,16 @@ def _netdiff_evidence(board: Path) -> dict | None:
     return best
 
 
+def _metrics_report(board: Path) -> dict | None:
+    """ITER-02（F-27）：P5 出口的指标—证据报告（03-tasks/*/02-build/metrics-report.json）。"""
+    for p in sorted((Path(board) / layout.TASKS).glob("*/" + layout.BUILD + "/metrics-report.json")):
+        try:
+            return store.read_json(p)
+        except Exception:
+            continue
+    return None
+
+
 def _check_build_plan(board: Path, artifact: dict) -> dict:
     errs = contract.validate(artifact, contract.load_schema("build_plan"))
     if errs:
@@ -169,7 +179,20 @@ def _check_build_plan(board: Path, artifact: dict) -> dict:
     if not nd.get("match"):
         return {"status": "return_upstream",
                 "gap": {"field": "netlist_diff", "reason": "读回比对不为零差", "netdiff": nd}}
-    return {"status": "pass", "gap": None}
+    # ITER-02（F-27）：指标—证据报告必须机验通过（缺证据/造假 passed 不得结案）
+    mr = _metrics_report(board)
+    if mr is None:
+        return {"status": "return_upstream",
+                "gap": {"field": "metrics_evidence",
+                        "reason": "缺指标证据报告 metrics-report.json（先跑 wf.py metrics-check）"}}
+    ev = metrics_evidence.evaluate(board, mr)
+    if not ev["ok"]:
+        reason = ev["errors"] or [f"must 检查项 failed: {ev['blocking_failed']}"]
+        return {"status": "return_upstream",
+                "gap": {"field": "metrics_evidence", "reason": reason,
+                        "blocking_failed": ev.get("blocking_failed", []),
+                        "summary": ev.get("summary", {})}}
+    return {"status": "pass", "gap": None, "metrics_summary": ev.get("summary", {})}
 
 
 def _contract_only(artifact: dict, schema_name: str) -> dict:

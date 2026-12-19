@@ -164,9 +164,11 @@ class TestStageMachine(unittest.TestCase):
 
     # ---- P5–P8 前置 ----
     def _netdiff_ok(self):
-        """F-21：P5 结案必须有读回零差证据。"""
-        store.write_json(self.board / layout.TASKS / self.task / layout.BUILD / "netdiff.json",
+        """F-21：P5 结案必须有读回零差证据；ITER-02：同时给指标证据报告。"""
+        build = self.board / layout.TASKS / self.task / layout.BUILD
+        store.write_json(build / "netdiff.json",
                          {"match": True, "pins": 1, "miss": [], "wrong": [], "extra": []})
+        store.write_json(build / "metrics-report.json", H.metrics_report(self.board))
 
     def test_p6_requires_p5_pass(self):
         self._merge_h4()

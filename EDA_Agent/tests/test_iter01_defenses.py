@@ -174,12 +174,31 @@ class TC10BuildPlanCase(unittest.TestCase):
             json.dumps({"version": 1, "hash": "h"}), encoding="utf-8")
         (b / layout.DESIGN / "authorization.json").write_text(
             json.dumps({"gate": "H4", "design_version": 1, "status": "merged"}), encoding="utf-8")
+        # ITER-02：P5 出口新增指标证据报告（F-27），同权要求冻结需求 + 报告
+        import hashlib
+        req_dir = b / layout.REQ
+        req_dir.mkdir(parents=True)
+        req = {"requirement_id": "REQ-T", "version": 1, "metrics": [
+            {"id": "R-VIN", "text": "t", "kind": "must", "source": "t", "assumption": False,
+             "checks": [{"id": "CK-1", "stage": "P3", "method": "calculation",
+                         "condition": "c", "criterion": "x"}]}]}
+        (req_dir / "requirement.json").write_text(json.dumps(req), encoding="utf-8")
+        h = hashlib.sha256((req_dir / "requirement.json").read_bytes()).hexdigest()
+        (req_dir / "requirement-lock.json").write_text(
+            json.dumps({"version": 1, "hash": h, "check_ids": ["CK-1"]}), encoding="utf-8")
         if netdiff_ok:
             build = b / "03-tasks" / "t1" / "02-build"
             build.mkdir(parents=True)
             (build / "netdiff.json").write_text(
                 json.dumps({"match": True, "pins": 1, "miss": [], "wrong": [], "extra": []}),
                 encoding="utf-8")
+            ev = b / "02-evidence" / "note.txt"
+            ev.parent.mkdir(parents=True)
+            ev.write_text("evidence", encoding="utf-8")
+            report = {"report_id": "MER-1", "requirement_id": "REQ-T", "requirement_hash": h,
+                      "checks": [{"check_id": "CK-1", "requirement_id": "R-VIN", "status": "passed",
+                                  "result": "ok", "evidence": ["02-evidence/note.txt"]}]}
+            (build / "metrics-report.json").write_text(json.dumps(report), encoding="utf-8")
         return b
 
     def _plan(self, expected_nets):

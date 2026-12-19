@@ -2,11 +2,25 @@
 
 确定性脚本，不靠模型通读整板。输入变更 ID（R-x / D-x），输出最小受影响集合与重入阶段。
 只读 baseline 真相；未涉及对象不得进入返工范围。
+
+ITER-02 吸收历史研究「变更按影响重审」矩阵（eda-agent 2026-12-02 五阶段验收规格）：
+每个受影响域给出应回退的节点、需重过的门与复查要点；总原则是回到最早受影响决定，
+只更新受影响的设计与证据（earliest_stage）。
 """
 from pathlib import Path
 
 from ..artifacts import store
 from .. import layout
+
+# (受影响域, 回退节点, 须重过的门, 复查要点)
+REVIEW_POLICY = (
+    ("requirements", "P1", "H1", "需求/验收门槛变更：重过 H1 冻结基线，复查依赖该需求的方案、设计与验收证据"),
+    ("decisions", "P2", "H2S", "决策（拓扑/器件/工况）变更：重算受影响指标，回方案锁重过 H2S"),
+    ("modules", "P4", "H4", "模块实现变更：重做受影响设计，重签设计锁并重过 H4"),
+    ("devices", "P4", "H4", "器件变更：复核引脚/封装/证据链，重过 H4 后重跑受影响检查"),
+    ("nets", "P5", "H4", "电气连接变更：已审图/锁失效，重过 H4 后重跑 P5 回读零差"),
+)
+_STAGE_RANK = {"P1": 1, "P2": 2, "P3": 3, "P4": 4, "P5": 5, "P6": 6, "P7": 7, "P8": 8}
 
 
 def _load_decisions(board: Path) -> list:
@@ -72,5 +86,11 @@ def analyze(board: Path, changed_ids: list[str]) -> dict:
         stages.add("P5")
     if affected["devices"]:
         stages.add("P6")
+    recheck = [{"scope": scope, "return_to": stage, "gate": gate, "note": note}
+               for scope, stage, gate, note in REVIEW_POLICY if affected[scope]]
+    earliest = None
+    if recheck:
+        earliest = min((r["return_to"] for r in recheck), key=lambda s: _STAGE_RANK.get(s, 99))
     return {"changed_ids": list(changed_ids), "affected": affected,
-            "stages": sorted(stages), "errors": errors}
+            "stages": sorted(stages), "earliest_stage": earliest,
+            "recheck": recheck, "errors": errors}

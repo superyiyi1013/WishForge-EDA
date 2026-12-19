@@ -126,6 +126,21 @@ def cmd_netdiff(args):
     return 0 if out["match"] else 1
 
 
+def cmd_metrics_check(args):
+    """ITER-02（F-27）：指标—证据报告机验；ok 才写出 --out，否则非零退出不落盘。"""
+    from .checks import metrics_evidence
+    board = _board(args)
+    report = store.read_json(Path(args.report))
+    out = metrics_evidence.evaluate(board, report)
+    print(json.dumps({"ok": out["ok"], "status": out["status"], "summary": out.get("summary", {}),
+                      "errors": out.get("errors", []), "blocking_failed": out.get("blocking_failed", [])},
+                     ensure_ascii=False, indent=2))
+    if out["ok"] and args.out:
+        store.write_json(Path(args.out), report)
+        print(f"-> {args.out}")
+    return 0 if out["ok"] else 1
+
+
 def cmd_demo(args):
     from .demo import run_demo
     out = run_demo(verbose=True)
@@ -207,6 +222,11 @@ def build_parser():
     sp.add_argument("--netlist", required=True, help="客户端读回网表 json")
     sp.add_argument("--out", required=True, help="netdiff.json 输出路径")
     sp.set_defaults(fn=cmd_netdiff)
+
+    sp = sub.add_parser("metrics-check"); common(sp)
+    sp.add_argument("--report", required=True, help="指标证据报告 metrics-report.json")
+    sp.add_argument("--out", default=None, help="机验通过后写出的报告路径")
+    sp.set_defaults(fn=cmd_metrics_check)
 
     sp = sub.add_parser("demo"); sp.set_defaults(fn=cmd_demo)
     sp = sub.add_parser("selftest"); sp.set_defaults(fn=cmd_selftest)
